@@ -448,23 +448,17 @@ body.gallery-mode .header > * {
     bottom: 24px;
     z-index: 20;
     display: flex;
-    gap: 8px;
+    gap: 0;
 }
 
 .gallery-ctrl button {
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    border: 1px solid #141414;
-    background: rgba(255, 255, 255, 0.85);
+    border: 0;
+    background: none;
     color: #141414;
-    font-size: 18px;
+    font-size: 20px;
     cursor: pointer;
-}
-
-.gallery-ctrl button:hover {
-    background: #141414;
-    color: #ffffff;
 }
 
 @media (max-width: 760px) {
