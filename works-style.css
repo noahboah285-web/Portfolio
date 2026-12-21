@@ -320,7 +320,6 @@ body.gallery-mode .header > * {
     left: 0;
     top: 0;
     transform-origin: 0 0;
-    will-change: transform;
 }
 
 .gallery-wall .piece {
@@ -424,13 +423,6 @@ body.gallery-mode .header > * {
     font-size: 32px;
     font-weight: 400;
     margin-top: 12px;
-}
-
-.wall-title small {
-    display: block;
-    margin-top: 10px;
-    font-size: 18px;
-    color: #8a8a86;
 }
 
 .gallery-hint {
