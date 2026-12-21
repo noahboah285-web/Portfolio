@@ -407,24 +407,6 @@ body.gallery-mode .header > * {
     text-underline-offset: 3px;
 }
 
-.wall-title {
-    position: absolute;
-    color: #111111;
-}
-
-.wall-title h2 {
-    font-size: 88px;
-    line-height: 1;
-    font-weight: 500;
-    letter-spacing: -0.035em;
-}
-
-.wall-title p {
-    font-size: 32px;
-    font-weight: 400;
-    margin-top: 12px;
-}
-
 .gallery-hint {
     position: fixed;
     left: 24px;
