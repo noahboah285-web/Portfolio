@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noah Li Portfolio</title>
+    <meta name="description" content="Portfolio of Noah Li, a Calgary-based filmmaker and engineer. Music videos, short films, graphic design and mechanical engineering projects.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Noah Li">
+    <meta property="og:title" content="Noah Li Portfolio">
+    <meta property="og:description" content="Portfolio of Noah Li, a Calgary-based filmmaker and engineer. Music videos, short films, graphic design and mechanical engineering projects.">
+    <meta property="og:url" content="https://noahliportfolio.com/">
+    <meta property="og:image" content="https://noahliportfolio.com/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,22 +53,14 @@
     <!-- =========================================
          CENTER VIDEO PREVIEW CONTAINER
     ========================================== -->
-<div class="video-preview-container">
-    <video id="video-1" src="assets/videos/jandae/jandae1_1_1.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-2" src="assets/videos/shortfilm/fall short film_1_1_1.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-3" src="assets/videos/her/directed shot_1.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-4" src="assets/videos/angel/angel c1_1_1.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-5" src="assets/videos/milkrun/4_1_1.mp4" muted loop playsinline preload="metadata"></video>
-</div>
+    <div class="video-preview-container">
+        <video id="video-1" src="assets/videos/jandae/jandae1_1_1.mp4" data-lowres="assets/videos/jandae/jandae1_1_1_low.mp4" muted loop playsinline preload="none"></video>
+        <video id="video-2" src="assets/videos/shortfilm/fall short film_1_1_1.mp4" data-lowres="assets/videos/shortfilm/fall short film_1_1_1_low.mp4" muted loop playsinline preload="none"></video>
+        <video id="video-3" src="assets/videos/her/directed shot_1.mp4" data-lowres="assets/videos/her/directed shot_1_low.mp4" muted loop playsinline preload="none"></video>
+        <video id="video-4" src="assets/videos/angel/angel c1_1_1.mp4" data-lowres="assets/videos/angel/angel c1_1_1_low.mp4" muted loop playsinline preload="none"></video>
+        <video id="video-5" src="assets/videos/milkrun/4_1_1.mp4" data-lowres="assets/videos/milkrun/4_1_1_low.mp4" muted loop playsinline preload="none"></video>
+    </div>
 
-<!-- Second Container -->
-<div class="video-preview-container">
-    <video id="video-1-low" src="assets/videos/jandae/jandae1_1_1.mp4" data-lowres="assets/videos/jandae/jandae1_1_1_low.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-2-low" src="assets/videos/shortfilm/fall short film_1_1_1.mp4" data-lowres="assets/videos/shortfilm/fall short film_1_1_1.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-3-low" src="assets/videos/her/directed shot_1.mp4" data-lowres="assets/videos/her/directed shot_1_low.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-4-low" src="assets/videos/angel/angel c1_1_1.mp4" data-lowres="assets/videos/angel/angel c1_1_1_low.mp4" muted loop playsinline preload="metadata"></video>
-    <video id="video-5-low" src="assets/videos/milkrun/4_1_1.mp4" data-lowres="assets/videos/milkrun/4_1_1_low.mp4" muted loop playsinline preload="metadata"></video>
-</div>
     <!-- =========================================
          SELECTED WORKS (FOOTER INLINE LINKS)
     ========================================== -->
@@ -95,80 +100,100 @@
             }
         });
 
-        // 2. Progressive Video Hover Logic (Low-Res First -> High-Res Swap)
-const workLinks = document.querySelectorAll('.work-item[data-video]');
+        // 2. Video previews
+        //    Desktop: hovering a project plays its preview. A small low-res copy
+        //    starts instantly, then swaps to the full-quality video once it can play.
+        //    Phones/tablets (no hover): previews cycle automatically and the
+        //    project being shown is highlighted. Tapping a project opens it.
+        const workLinks = Array.from(document.querySelectorAll('.work-item[data-video]'));
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-workLinks.forEach(link => {
-    const videoId = link.getAttribute('data-video');
-    const mainVideo = document.getElementById(videoId);
+        const previews = workLinks.map(link => {
+            const main = document.getElementById(link.dataset.video);
+            if (!main) return null;
 
-    if (!mainVideo) return;
-
-    const lowResSrc = mainVideo.getAttribute('data-lowres');
-    let lowResVideo = null;
-    let isHovered = false;
-
-    // Create low-res counterpart video dynamically
-    if (lowResSrc) {
-        lowResVideo = document.createElement('video');
-        lowResVideo.src = lowResSrc;
-        lowResVideo.muted = true;
-        lowResVideo.loop = true;
-        lowResVideo.playsInline = true;
-        lowResVideo.preload = 'auto';
-        
-        // Append to container next to main video
-        mainVideo.parentNode.appendChild(lowResVideo);
-    }
-
-    link.addEventListener('mouseenter', () => {
-        isHovered = true;
-
-        // Check if main high-res video is already cached/ready
-        const isMainReady = mainVideo.readyState >= 3; // HAVE_FUTURE_DATA or higher
-
-        if (isMainReady || !lowResVideo) {
-            // High-res ready: Play directly
-            mainVideo.classList.add('active');
-            mainVideo.play().catch(err => console.log(err));
-        } else {
-            // High-res buffering: Play low-res instantly and load high-res in background
-            lowResVideo.classList.add('active');
-            lowResVideo.play().catch(err => console.log(err));
-
-            // Start preloading high-res video
-            mainVideo.load();
-
-            // Swap when high-res is ready to play smoothly
-            const onCanPlay = () => {
-                if (isHovered) {
-                    mainVideo.currentTime = lowResVideo.currentTime; // Sync timestamp
-                    mainVideo.classList.add('active');
-                    lowResVideo.classList.remove('active');
-
-                    mainVideo.play().catch(err => console.log(err));
-                    lowResVideo.pause();
-                }
-                mainVideo.removeEventListener('canplaythrough', onCanPlay);
-            };
-
-            mainVideo.addEventListener('canplaythrough', onCanPlay, { once: true });
-        }
-    });
-
-    link.addEventListener('mouseleave', () => {
-        isHovered = false;
-
-        // Reset and pause both videos
-        [mainVideo, lowResVideo].forEach(vid => {
-            if (vid) {
-                vid.classList.remove('active');
-                vid.pause();
-                vid.currentTime = 0;
+            let low = null;
+            if (main.dataset.lowres) {
+                low = document.createElement('video');
+                low.src = main.dataset.lowres;
+                low.muted = true;
+                low.loop = true;
+                low.playsInline = true;
+                low.setAttribute('playsinline', '');
+                low.preload = canHover ? 'auto' : 'none';
+                main.parentNode.appendChild(low);
             }
-        });
-    });
-});
+            return { link, main, low, active: false };
+        }).filter(Boolean);
+
+        function play(video) {
+            const p = video.play();
+            if (p) p.catch(() => {});
+        }
+
+        function show(preview, { useMain }) {
+            preview.active = true;
+            const { main, low } = preview;
+            const mainReady = main.readyState >= 3; // HAVE_FUTURE_DATA
+
+            if (!low || (useMain && mainReady)) {
+                main.classList.add('active');
+                play(main);
+                return;
+            }
+
+            low.classList.add('active');
+            play(low);
+
+            if (!useMain) return;
+
+            main.preload = 'auto';
+            main.load();
+            main.addEventListener('canplaythrough', () => {
+                if (!preview.active) return;
+                main.currentTime = low.currentTime;
+                main.classList.add('active');
+                play(main);
+                low.classList.remove('active');
+                low.pause();
+            }, { once: true });
+        }
+
+        function hide(preview) {
+            preview.active = false;
+            [preview.main, preview.low].forEach(v => {
+                if (!v) return;
+                v.classList.remove('active');
+                v.pause();
+                v.currentTime = 0;
+            });
+        }
+
+        if (canHover) {
+            previews.forEach(preview => {
+                preview.link.addEventListener('mouseenter', () => show(preview, { useMain: true }));
+                preview.link.addEventListener('mouseleave', () => hide(preview));
+            });
+        } else if (previews.length) {
+            // Touch devices: cycle through previews using the small low-res files.
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let index = 0;
+
+            function cycle() {
+                previews.forEach(p => {
+                    p.link.classList.remove('is-previewing');
+                    if (p.active) hide(p);
+                });
+                const current = previews[index];
+                current.link.classList.add('is-previewing');
+                show(current, { useMain: false });
+                index = (index + 1) % previews.length;
+            }
+
+            document.body.classList.add('auto-preview');
+            cycle();
+            if (!reduceMotion) setInterval(cycle, 4000);
+        }
     </script>
 </body>
 </html>
