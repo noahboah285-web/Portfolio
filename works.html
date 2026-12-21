@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=7">
+    <link rel="stylesheet" href="works-style.css?v=8">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -232,10 +232,14 @@
                 <div class="wall-label"><b>${f.title}</b><span>${f.medium}, ${f.year}</span></div>
             </div>`).join('');
 
-        // Pan and zoom. You can zoom out until the whole cluster fits; the wall never drifts off screen.
+        // Pan and zoom. You can zoom out until the whole cluster fits.
         let s = 1, tx = 0, ty = 0;
         const minScale = () => Math.min(innerWidth / 1800, innerHeight / H);
-        const clampAxis = (t, view, size) => size <= view ? (view - size) / 2 : Math.min(0, Math.max(view - size, t));
+        // You can drag past the art by up to 60% of the screen on every side, so the edges never feel like a wall.
+        const clampAxis = (t, view, size) => {
+            const slack = view * 0.6;
+            return Math.min(slack, Math.max(view - size - slack, t));
+        };
         const apply = () => {
             tx = clampAxis(tx, innerWidth, W * s);
             ty = clampAxis(ty, innerHeight, H * s);
