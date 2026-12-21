@@ -442,24 +442,7 @@ body.gallery-mode .header > * {
     color: #141414;
 }
 
-.gallery-ctrl {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 20;
-    display: flex;
-    gap: 0;
-}
 
-.gallery-ctrl button {
-    width: 44px;
-    height: 44px;
-    border: 0;
-    background: none;
-    color: #141414;
-    font-size: 20px;
-    cursor: pointer;
-}
 
 @media (max-width: 760px) {
     body.gallery-mode .header {
@@ -481,11 +464,6 @@ body.gallery-mode .header > * {
 
     .gallery-hint .long {
         display: none;
-    }
-
-    .gallery-ctrl {
-        flex-direction: column;
-        right: 16px;
     }
 }
 
