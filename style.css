@@ -448,3 +448,15 @@ body.project-body {
     overflow-y: auto;
     overflow-x: hidden;
 }
+/* =========================================
+   TOUCH DEVICES: AUTO-CYCLING PREVIEWS
+   On phones the previews play on their own; the project being
+   shown stays bright and the others are dimmed.
+========================================= */
+.auto-preview .work-item[data-video] {
+    opacity: 0.45;
+}
+
+.auto-preview .work-item.is-previewing {
+    opacity: 1;
+}
