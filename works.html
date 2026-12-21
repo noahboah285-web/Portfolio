@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=8">
+    <link rel="stylesheet" href="works-style.css?v=9">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -203,26 +203,22 @@
         // 2. Film Gallery Wall
         // x and y place each film's top-left corner on the wall; w and h are its size, in wall pixels.
         const films = [
-            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 300, w: 440, h: 330 },
-            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 420, w: 640, h: 480 },
-            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 300, w: 480, h: 270 },
-            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 720, w: 380, h: 285 },
-            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 690, w: 440, h: 248 },
-            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 1010, w: 460, h: 259 }
+            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 160, w: 440, h: 330 },
+            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 280, w: 640, h: 480 },
+            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 160, w: 480, h: 270 },
+            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 580, w: 380, h: 285 },
+            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 550, w: 440, h: 248 },
+            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 870, w: 460, h: 259 }
         ];
 
         const room = document.getElementById('gallery-room');
         const wall = document.getElementById('gallery-wall');
-        const BEZEL = 0, W = 2240, H = 1420;
+        const BEZEL = 0, W = 2240, H = 1280;
         const hung = films.map(f => ({ ...f, left: f.x, top: f.y }));
         wall.style.width = W + 'px';
         wall.style.height = H + 'px';
 
-        wall.innerHTML = `
-            <div class="wall-title" style="left:780px;top:150px;width:640px">
-                <h2>Noah Li</h2>
-                <p>Film</p>
-            </div>` + hung.map((f, i) => `
+        wall.innerHTML = hung.map((f, i) => `
             <div class="piece" tabindex="0" role="button" aria-label="${f.title}" data-i="${i}"
                  style="left:${f.left - BEZEL}px;top:${f.top - BEZEL}px;width:${f.w + BEZEL * 2}px;height:${f.h + BEZEL * 2}px">
                 <div class="frame">
@@ -250,10 +246,10 @@
             tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
         };
         function resetView() {
-            // Desktop shows the whole cluster; phones open on the title and the centre film.
+            // Desktop shows the whole cluster; phones open centred on the middle film.
             s = innerWidth > 760 ? Math.max(innerWidth / W, innerHeight / H) : 0.36;
             tx = innerWidth / 2 - 1100 * s;
-            ty = innerWidth > 760 ? (innerHeight - H * s) / 2 : 110 - 150 * s;
+            ty = innerWidth > 760 ? (innerHeight - H * s) / 2 : innerHeight / 2 - 600 * s;
             apply();
         }
         resetView();
