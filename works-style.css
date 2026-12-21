@@ -302,7 +302,7 @@ body.gallery-mode .header > * {
 .gallery-room {
     position: fixed;
     inset: 0;
-    background: #f7f7f5;
+    background: linear-gradient(#fbfbfa, #f3f3f1);
     cursor: grab;
     touch-action: none;
     user-select: none;
@@ -314,30 +314,13 @@ body.gallery-mode .header > * {
     cursor: grabbing;
 }
 
-/* White cube wall with a light ceiling falloff */
+/* White cube wall. The room carries the colour, so the wall blends in at any zoom. */
 .gallery-wall {
     position: absolute;
     left: 0;
     top: 0;
     transform-origin: 0 0;
     will-change: transform;
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0) 90px),
-        linear-gradient(#fbfbfa, #f4f4f2 70%, #efefec);
-}
-
-/* Shadow-gap reveal and polished concrete floor */
-.gallery-wall::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 200px;
-    background:
-        linear-gradient(#2a2a2a 0 3px, rgba(0, 0, 0, 0.12) 3px, rgba(0, 0, 0, 0) 40px),
-        radial-gradient(ellipse 60% 120% at 50% 0%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%),
-        linear-gradient(#cfcecb, #bdbcb8);
 }
 
 .gallery-wall .piece {

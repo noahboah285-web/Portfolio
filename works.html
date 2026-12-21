@@ -53,7 +53,7 @@
         <div class="gallery-room" id="gallery-room">
             <div class="gallery-wall" id="gallery-wall"></div>
         </div>
-        <div class="gallery-hint">Drag<span class="long"> or scroll</span> to walk the wall · click a film</div>
+        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · click a film</div>
         <div class="gallery-ctrl">
             <button id="g-zin" aria-label="Zoom in">+</button>
             <button id="g-zout" aria-label="Zoom out">−</button>
@@ -212,27 +212,25 @@
         document.body.classList.add('gallery-mode');
 
         // 2. Film Gallery Wall
-        // w and h are the film's size on the wall in wall pixels.
+        // x and y place each film's top-left corner on the wall; w and h are its size, in wall pixels.
         const films = [
-            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', w: 440, h: 330 },
-            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', w: 680, h: 510 },
-            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', w: 520, h: 293 },
-            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', w: 440, h: 330 },
-            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', w: 560, h: 315 },
-            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', w: 520, h: 293 }
+            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 300, w: 440, h: 330 },
+            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 420, w: 640, h: 480 },
+            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 300, w: 480, h: 270 },
+            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 720, w: 380, h: 285 },
+            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 690, w: 440, h: 248 },
+            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 1010, w: 460, h: 259 }
         ];
 
         const room = document.getElementById('gallery-room');
         const wall = document.getElementById('gallery-wall');
-        const EYE = 560, GAP = 220, TITLE_W = 420, BEZEL = 5;
-        let x = 160 + TITLE_W + GAP;
-        const hung = films.map(f => { const left = x; x += f.w + GAP; return { ...f, left, top: EYE - f.h / 2 }; });
-        const W = x - GAP + 260, H = 1300;
+        const BEZEL = 5, W = 2240, H = 1420;
+        const hung = films.map(f => ({ ...f, left: f.x, top: f.y }));
         wall.style.width = W + 'px';
         wall.style.height = H + 'px';
 
         wall.innerHTML = `
-            <div class="wall-title" style="left:160px;top:${EYE - 150}px;width:${TITLE_W}px">
+            <div class="wall-title" style="left:780px;top:150px;width:640px">
                 <h2>Noah Li</h2>
                 <p>Film</p>
                 <small>${films.length} works · 2025 to 2026</small>
@@ -246,12 +244,13 @@
                 <div class="wall-label"><b>${f.title}</b><span>${f.medium}, ${f.year}</span></div>
             </div>`).join('');
 
-        // Pan and zoom. The wall always covers the screen.
+        // Pan and zoom. You can zoom out until the whole cluster fits; the wall never drifts off screen.
         let s = 1, tx = 0, ty = 0;
-        const minScale = () => Math.max(innerWidth / W, innerHeight / H);
+        const minScale = () => Math.min(innerWidth / 1800, innerHeight / H);
+        const clampAxis = (t, view, size) => size <= view ? (view - size) / 2 : Math.min(0, Math.max(view - size, t));
         const apply = () => {
-            tx = Math.min(0, Math.max(innerWidth - W * s, tx));
-            ty = Math.min(0, Math.max(innerHeight - H * s, ty));
+            tx = clampAxis(tx, innerWidth, W * s);
+            ty = clampAxis(ty, innerHeight, H * s);
             wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
         };
         const zoomAt = (f, cx, cy) => {
@@ -259,17 +258,18 @@
             tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
         };
         function resetView() {
-            s = Math.max(minScale(), innerWidth > 760 ? 0.62 : 0.5);
-            tx = 0; ty = innerHeight / 2 - (EYE + 40) * s; apply();
+            // Desktop shows the whole cluster; phones open on the title and the centre film.
+            s = innerWidth > 760 ? Math.max(innerWidth / W, innerHeight / H) : 0.36;
+            tx = innerWidth / 2 - 1100 * s;
+            ty = innerWidth > 760 ? (innerHeight - H * s) / 2 : 110 - 150 * s;
+            apply();
         }
         resetView();
         addEventListener('resize', apply);
 
         room.addEventListener('wheel', e => {
             e.preventDefault();
-            // A plain mouse wheel walks along the wall; ctrl or pinch on a trackpad zooms.
-            if (e.ctrlKey) zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
-            else { tx -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY); apply(); }
+            zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
         }, { passive: false });
 
         const pts = new Map();
@@ -308,7 +308,7 @@
         room.addEventListener('pointercancel', release);
         document.getElementById('g-zin').addEventListener('click', () => zoomAt(1.3, innerWidth / 2, innerHeight / 2));
         document.getElementById('g-zout').addEventListener('click', () => zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2));
-        document.getElementById('g-fit').addEventListener('click', () => { s = minScale(); tx = (innerWidth - W * s) / 2; ty = 0; apply(); });
+        document.getElementById('g-fit').addEventListener('click', resetView);
 
         // Hover a film to play it (mouse only), Enter opens it.
         wall.querySelectorAll('.piece').forEach(piece => {
