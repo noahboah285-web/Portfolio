@@ -436,14 +436,10 @@ body.gallery-mode .header > * {
 .gallery-hint {
     position: fixed;
     left: 24px;
-    bottom: 30px;
+    bottom: 38px;
     z-index: 20;
     font-size: 13px;
     color: #141414;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #e2e2de;
-    padding: 8px 14px;
-    border-radius: 999px;
 }
 
 .gallery-ctrl {
