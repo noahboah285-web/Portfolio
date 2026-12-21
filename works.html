@@ -45,73 +45,28 @@
     </header>
 
     <!-- =========================================
-         SECTION 1: FILM
+         SECTION 1: FILM (GALLERY WALL)
+         The frames are drawn by the script at the
+         bottom from the `films` list.
     ========================================== -->
-    <main id="section-film" class="works-section works-grid">
-        <!-- 1. Jandae SS2026 -->
-        <a href="projects/jandae.html" class="work-card">
-            <div class="card-media">
-                <video src="assets/videos/jandae/jandae1_1_1.mp4" muted loop playsinline preload="auto"></video>
+    <section id="section-film" class="works-section gallery">
+        <div class="gallery-room" id="gallery-room">
+            <div class="gallery-wall" id="gallery-wall"></div>
+        </div>
+        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · click a film</div>
+        <div class="gallery-ctrl">
+            <button id="g-zin" aria-label="Zoom in">+</button>
+            <button id="g-zout" aria-label="Zoom out">−</button>
+            <button id="g-fit" aria-label="See the whole wall">⤢</button>
+        </div>
+        <div class="gallery-view" id="gallery-view" role="dialog" aria-modal="true" aria-label="Film">
+            <button class="gallery-x" id="g-close" aria-label="Close">✕</button>
+            <div class="gallery-view-box">
+                <div class="gallery-view-media" id="g-media"></div>
+                <div class="gallery-view-card" id="g-card"></div>
             </div>
-            <div class="card-info">
-                <span class="card-title">Jandae SS2026</span>
-                <span class="card-category">Film</span>
-            </div>
-        </a>
-        <a href="projects/Homeawayfromhome.html" class="work-card">
-            <div class="card-media">
-                <video src="assets/videos/shortfilm/fall short film_1_1_1.mp4" muted loop playsinline preload="auto"></video>
-            </div>
-            <div class="card-info">
-                <span class="card-title">Home Away from Home</span>
-                <span class="card-category">Film</span>
-            </div>
-        </a>
-
-        <!-- 2. Her -->
-        <a href="projects/her.html" class="work-card">
-            <div class="card-media">
-                <video src="assets/videos/her/directed shot_1.mp4" muted loop playsinline preload="auto"></video>
-            </div>
-            <div class="card-info">
-                <span class="card-title">Her</span>
-                <span class="card-category">Film</span>
-            </div>
-        </a>
-
-        <!-- 3. Milkrun '25 -->
-        <a href="projects/milkrun.html" class="work-card">
-            <div class="card-media">
-                <video src="assets/videos/milkrun/4_1_1.mp4" muted loop playsinline preload="auto"></video>
-            </div>
-            <div class="card-info">
-                <span class="card-title">Milkrun ‘25</span>
-                <span class="card-category">Film</span>
-            </div>
-        </a>
-
-        <!-- 4. Angel -->
-        <a href="projects/angel.html" class="work-card">
-            <div class="card-media">
-                <video src="assets/videos/angel/angel c1_1_1.mp4" muted loop playsinline preload="auto"></video>
-            </div>
-            <div class="card-info">
-                <span class="card-title">Angel</span>
-                <span class="card-category">Film</span>
-            </div>
-        </a>
-
-        <!-- 5. Between Brothers -->
-        <a href="projects/betweenbrothers.html" class="work-card">
-            <div class="card-media">
-                <video src="assets/videos/betweenbrothers/1_1_1.mp4" muted loop playsinline preload="auto"></video>
-            </div>
-            <div class="card-info">
-                <span class="card-title">Between Brothers</span>
-                <span class="card-category">Film</span>
-            </div>
-        </a>
-    </main>
+        </div>
+    </section>
 
     <!-- =========================================
          SECTION 2: VIDEO EDITING
@@ -245,49 +200,149 @@
         const filterBtns = document.querySelectorAll('.filter-btn');
         const allSections = document.querySelectorAll('.works-section');
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+        function showSection(filterValue) {
+            filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === filterValue));
+            allSections.forEach(section => {
+                section.classList.toggle('hidden', section.id !== 'section-' + filterValue);
+            });
+            document.body.classList.toggle('gallery-mode', filterValue === 'film');
+            window.scrollTo(0, 0);
+        }
+        filterBtns.forEach(btn => btn.addEventListener('click', () => showSection(btn.dataset.filter)));
+        document.body.classList.add('gallery-mode');
 
-                const filterValue = btn.getAttribute('data-filter');
+        // 2. Film Gallery Wall
+        // x and y place each film's top-left corner on the wall; w and h are its size, in wall pixels.
+        const films = [
+            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 300, w: 440, h: 330 },
+            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 420, w: 640, h: 480 },
+            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 300, w: 480, h: 270 },
+            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 720, w: 380, h: 285 },
+            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 690, w: 440, h: 248 },
+            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 1010, w: 460, h: 259 }
+        ];
 
-                allSections.forEach(section => {
-                    if (section.id === 'section-' + filterValue) {
-                        section.classList.remove('hidden');
-                    } else {
-                        section.classList.add('hidden');
-                    }
-                });
+        const room = document.getElementById('gallery-room');
+        const wall = document.getElementById('gallery-wall');
+        const BEZEL = 0, W = 2240, H = 1420;
+        const hung = films.map(f => ({ ...f, left: f.x, top: f.y }));
+        wall.style.width = W + 'px';
+        wall.style.height = H + 'px';
 
-                window.scrollTo(0, 0);
+        wall.innerHTML = `
+            <div class="wall-title" style="left:780px;top:150px;width:640px">
+                <h2>Noah Li</h2>
+                <p>Film</p>
+                <small>${films.length} works · 2025 to 2026</small>
+            </div>` + hung.map((f, i) => `
+            <div class="piece" tabindex="0" role="button" aria-label="${f.title}" data-i="${i}"
+                 style="left:${f.left - BEZEL}px;top:${f.top - BEZEL}px;width:${f.w + BEZEL * 2}px;height:${f.h + BEZEL * 2}px">
+                <div class="frame">
+                    <img src="assets/images/film-stills/${f.still}.jpg" alt="" draggable="false">
+                    <video src="${f.video}" muted loop playsinline preload="none"></video>
+                </div>
+                <div class="wall-label"><b>${f.title}</b><span>${f.medium}, ${f.year}</span></div>
+            </div>`).join('');
+
+        // Pan and zoom. You can zoom out until the whole cluster fits; the wall never drifts off screen.
+        let s = 1, tx = 0, ty = 0;
+        const minScale = () => Math.min(innerWidth / 1800, innerHeight / H);
+        const clampAxis = (t, view, size) => size <= view ? (view - size) / 2 : Math.min(0, Math.max(view - size, t));
+        const apply = () => {
+            tx = clampAxis(tx, innerWidth, W * s);
+            ty = clampAxis(ty, innerHeight, H * s);
+            wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+        };
+        const zoomAt = (f, cx, cy) => {
+            const ns = Math.min(2.5, Math.max(minScale(), s * f));
+            tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
+        };
+        function resetView() {
+            // Desktop shows the whole cluster; phones open on the title and the centre film.
+            s = innerWidth > 760 ? Math.max(innerWidth / W, innerHeight / H) : 0.36;
+            tx = innerWidth / 2 - 1100 * s;
+            ty = innerWidth > 760 ? (innerHeight - H * s) / 2 : 110 - 150 * s;
+            apply();
+        }
+        resetView();
+        addEventListener('resize', apply);
+
+        room.addEventListener('wheel', e => {
+            e.preventDefault();
+            zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
+        }, { passive: false });
+
+        const pts = new Map();
+        let moved = 0, last = null, pinch = 0;
+        room.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            room.setPointerCapture(e.pointerId);
+            pts.set(e.pointerId, [e.clientX, e.clientY]);
+            moved = 0; last = [e.clientX, e.clientY];
+            if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+            room.classList.add('drag');
+        });
+        room.addEventListener('pointermove', e => {
+            if (!pts.has(e.pointerId)) return;
+            pts.set(e.pointerId, [e.clientX, e.clientY]);
+            if (pts.size === 2) {
+                const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+                zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 99; return;
+            }
+            const dx = e.clientX - last[0], dy = e.clientY - last[1];
+            last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
+            tx += dx; ty += dy; apply();
+        });
+        const release = e => {
+            pts.delete(e.pointerId);
+            if (!pts.size) room.classList.remove('drag');
+            if (pts.size === 1) last = [...pts.values()][0];
+        };
+        room.addEventListener('pointerup', e => {
+            const wasClick = moved < 6 && pts.size === 1;
+            release(e);
+            if (!wasClick) return;
+            const piece = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains('piece'));
+            if (piece) openFilm(+piece.dataset.i);
+        });
+        room.addEventListener('pointercancel', release);
+        document.getElementById('g-zin').addEventListener('click', () => zoomAt(1.3, innerWidth / 2, innerHeight / 2));
+        document.getElementById('g-zout').addEventListener('click', () => zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2));
+        document.getElementById('g-fit').addEventListener('click', resetView);
+
+        // Hover a film to play it (mouse only), Enter opens it.
+        wall.querySelectorAll('.piece').forEach(piece => {
+            const video = piece.querySelector('video');
+            piece.addEventListener('pointerenter', e => {
+                if (e.pointerType !== 'mouse') return;
+                video.preload = 'auto';
+                video.play().then(() => piece.classList.add('playing')).catch(() => {});
+            });
+            piece.addEventListener('pointerleave', () => {
+                piece.classList.remove('playing');
+                video.pause();
+                video.currentTime = 0;
+            });
+            piece.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm(+piece.dataset.i); }
             });
         });
 
-        // 2. Film Hover Play
-        const workCards = document.querySelectorAll('.work-card');
-        workCards.forEach(card => {
-            const video = card.querySelector('video');
-            if (!video) return;
-
-            let playPromise;
-            card.addEventListener('mouseenter', () => {
-                video.muted = true;
-                playPromise = video.play();
-                if (playPromise !== undefined) playPromise.catch(() => {});
-            });
-
-            card.addEventListener('mouseleave', () => {
-                if (playPromise !== undefined) {
-                    playPromise.then(() => {
-                        video.pause();
-                        video.currentTime = 0;
-                    }).catch(() => video.pause());
-                } else {
-                    video.pause();
-                }
-            });
-        });
+        // Viewing room
+        const view = document.getElementById('gallery-view');
+        const vMedia = document.getElementById('g-media');
+        const vCard = document.getElementById('g-card');
+        function openFilm(i) {
+            const f = films[i];
+            vMedia.innerHTML = `<video src="${f.video}" autoplay loop playsinline controls muted></video>`;
+            vCard.innerHTML = `<h3>${f.title}</h3><p>${f.medium}, ${f.year}</p><p>Noah Li</p><a href="${f.url}">View project →</a>`;
+            view.classList.add('open');
+            document.getElementById('g-close').focus();
+        }
+        function closeFilm() { view.classList.remove('open'); vMedia.innerHTML = ''; }
+        document.getElementById('g-close').addEventListener('click', closeFilm);
+        view.addEventListener('click', e => { if (e.target === view) closeFilm(); });
+        addEventListener('keydown', e => { if (e.key === 'Escape') closeFilm(); });
 
         // 3. Graphic Design Speed Scroll
         const designContainer = document.querySelector('.design-container');

@@ -278,3 +278,322 @@ a {
     scrollbar-width: thin;
     scrollbar-color: #111111 #e5e5e5;
 }
+
+/* =========================================
+   SECTION 1: FILM GALLERY WALL
+========================================= */
+body.gallery-mode {
+    overflow: hidden;
+    height: 100vh;
+}
+
+body.gallery-mode .header {
+    position: fixed;
+    inset: 0 0 auto;
+    padding: 24px 24px 40px;
+    background: linear-gradient(rgba(247, 247, 245, 0.96) 55%, rgba(247, 247, 245, 0));
+    pointer-events: none;
+}
+
+body.gallery-mode .header > * {
+    pointer-events: auto;
+}
+
+.gallery-room {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(#fbfbfa, #f3f3f1);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-room.drag {
+    cursor: grabbing;
+}
+
+/* White cube wall. The room carries the colour, so the wall blends in at any zoom. */
+.gallery-wall {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.gallery-wall .piece {
+    position: absolute;
+    cursor: pointer;
+}
+
+/* Track light wash above each film */
+.gallery-wall .piece::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -180px;
+    width: 150%;
+    height: calc(100% + 240px);
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse 42% 62% at 50% 22%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 72%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.gallery-wall .frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 22px 30px -22px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.gallery-wall .piece:hover .frame,
+.gallery-wall .piece:focus-visible .frame {
+    transform: translateY(-3px);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 34px 40px -24px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-wall .piece:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 14px;
+}
+
+.gallery-wall .frame img,
+.gallery-wall .frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.gallery-wall .frame video {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.gallery-wall .piece.playing video {
+    opacity: 1;
+}
+
+/* Labels printed straight on the wall */
+.wall-label {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 18px);
+    font-size: 17px;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: #141414;
+}
+
+.wall-label b {
+    display: block;
+    font-weight: 600;
+}
+
+.wall-label span {
+    color: #8a8a86;
+}
+
+.gallery-wall .piece:hover .wall-label b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.wall-title {
+    position: absolute;
+    color: #111111;
+}
+
+.wall-title h2 {
+    font-size: 88px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+}
+
+.wall-title p {
+    font-size: 32px;
+    font-weight: 400;
+    margin-top: 12px;
+}
+
+.wall-title small {
+    display: block;
+    margin-top: 10px;
+    font-size: 18px;
+    color: #8a8a86;
+}
+
+.gallery-hint {
+    position: fixed;
+    left: 24px;
+    bottom: 30px;
+    z-index: 20;
+    font-size: 13px;
+    color: #141414;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e2e2de;
+    padding: 8px 14px;
+    border-radius: 999px;
+}
+
+.gallery-ctrl {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+}
+
+.gallery-ctrl button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #141414;
+    background: rgba(255, 255, 255, 0.85);
+    color: #141414;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.gallery-ctrl button:hover {
+    background: #141414;
+    color: #ffffff;
+}
+
+/* Viewing room */
+.gallery-view {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(250, 250, 248, 0.97);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+}
+
+.gallery-view.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.gallery-view-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 40px;
+    align-items: end;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.gallery-view-media {
+    display: grid;
+    place-items: center;
+}
+
+.gallery-view-media video {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    box-shadow: 0 40px 60px -30px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-view-card {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.gallery-view-card h3 {
+    font-size: 24px;
+    line-height: 1.1;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.gallery-view-card p {
+    color: #8a8a86;
+}
+
+.gallery-view-card a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 16px;
+    border: 1px solid #141414;
+    font-weight: 500;
+}
+
+.gallery-view-card a:hover {
+    background: #141414;
+    color: #ffffff;
+}
+
+.gallery-x {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #141414;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+@media (max-width: 760px) {
+    body.gallery-mode .header {
+        flex-wrap: wrap;
+        padding: 16px 16px 32px;
+    }
+
+    body.gallery-mode .filter-nav {
+        order: 3;
+        width: 100%;
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    .gallery-hint {
+        left: 16px;
+        bottom: 22px;
+    }
+
+    .gallery-hint .long {
+        display: none;
+    }
+
+    .gallery-ctrl {
+        flex-direction: column;
+        right: 16px;
+    }
+
+    .gallery-view-box {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .gallery-view-media video {
+        max-height: 62vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-wall .frame,
+    .gallery-view,
+    .gallery-wall .frame video {
+        transition: none;
+    }
+}
