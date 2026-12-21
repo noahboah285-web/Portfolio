@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=2">
+    <link rel="stylesheet" href="works-style.css?v=3">
 </head>
 <body>
 
@@ -58,13 +58,6 @@
             <button id="g-zin" aria-label="Zoom in">+</button>
             <button id="g-zout" aria-label="Zoom out">−</button>
             <button id="g-fit" aria-label="See the whole wall">⤢</button>
-        </div>
-        <div class="gallery-view" id="gallery-view" role="dialog" aria-modal="true" aria-label="Film">
-            <button class="gallery-x" id="g-close" aria-label="Close">✕</button>
-            <div class="gallery-view-box">
-                <div class="gallery-view-media" id="g-media"></div>
-                <div class="gallery-view-card" id="g-card"></div>
-            </div>
         </div>
     </section>
 
@@ -328,21 +321,10 @@
             });
         });
 
-        // Viewing room
-        const view = document.getElementById('gallery-view');
-        const vMedia = document.getElementById('g-media');
-        const vCard = document.getElementById('g-card');
+        // Clicking a film goes straight to its project page.
         function openFilm(i) {
-            const f = films[i];
-            vMedia.innerHTML = `<video src="${f.video}" autoplay loop playsinline controls muted></video>`;
-            vCard.innerHTML = `<h3>${f.title}</h3><p>${f.medium}, ${f.year}</p><p>Noah Li</p><a href="${f.url}">View project →</a>`;
-            view.classList.add('open');
-            document.getElementById('g-close').focus();
+            window.location.href = films[i].url;
         }
-        function closeFilm() { view.classList.remove('open'); vMedia.innerHTML = ''; }
-        document.getElementById('g-close').addEventListener('click', closeFilm);
-        view.addEventListener('click', e => { if (e.target === view) closeFilm(); });
-        addEventListener('keydown', e => { if (e.key === 'Escape') closeFilm(); });
 
         // 3. Graphic Design Speed Scroll
         const designContainer = document.querySelector('.design-container');
