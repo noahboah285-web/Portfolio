@@ -1,0 +1,164 @@
+/* =========================================
+   PHOTOS: THE WALL OF STRIPS
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f7f7f7;
+    color: #111111;
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: none;
+    height: 68px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.header a {
+    color: inherit;
+    text-decoration: none;
+    padding: 12px 0;
+}
+
+.page-title {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.wall {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+#wall-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.photo-keys {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.wall-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.wall-empty[hidden] {
+    display: none;
+}
+
+/* Caption, controls and count under the wall */
+.strip {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: none;
+    height: 64px;
+    font-size: 13px;
+}
+
+.caption {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.controls {
+    display: none;
+    gap: 20px;
+}
+
+.photo-open .controls {
+    display: flex;
+}
+
+.controls button {
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: 500;
+    color: inherit;
+    padding: 14px 0;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.controls button:focus-visible,
+.header a:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+}
+
+.count {
+    color: #6b6b6b;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 0 16px;
+    }
+
+    .header {
+        height: 56px;
+    }
+
+    .strip {
+        gap: 16px;
+    }
+
+    .controls {
+        gap: 16px;
+    }
+
+    .photo-open .caption {
+        display: none;
+    }
+
+    .photo-open .controls {
+        flex: 1;
+    }
+}
