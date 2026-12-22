@@ -4,8 +4,9 @@
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
     const root = document.documentElement;
-    // Things that show the label: films on the All Work wall and the film links on the home page.
-    const FILMS = '.piece, .work-item[data-video]';
+    // Things that show the label: films on the All Work wall, the film links on the home page
+    // and the photos in the book on the Photos page.
+    const FILMS = '.piece, .work-item[data-video], .print, .enlarged';
     const dot = document.createElement('div');
     dot.className = 'cursor cursor-dot';
     dot.innerHTML = '<span></span>';
