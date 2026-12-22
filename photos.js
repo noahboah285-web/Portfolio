@@ -7,43 +7,21 @@
 // color fills the space until the photo has loaded.
 (() => {
     const FOLDER = 'assets/images/photos/';
-    const SHEET_EVERY = 3;    // a coloured sheet after this many photos on a page. 0 for none.
+
+    // How each photo sits on its page, repeating down the page.
+    // full: edge to edge. inner: half width, against the fold. outer: half width, at the outside edge.
+    const LEFT = ['full', 'inner', 'full', 'outer'];
+    const RIGHT = ['inner', 'full', 'outer', 'full'];
 
     const $ = id => document.getElementById(id);
     const pages = [$('page-left'), $('page-right')];
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ---------- Coloured sheets ----------
-    const BLUE = '#2450a4', RED = '#d8432b', YELLOW = '#eeb01f', CREAM = '#efe8d8', GREEN = '#1f6b4a', PINK = '#e9a3b0';
-
-    // Shapes are drawn in a 200 x 200 box centred on 0,0.
-    const ring = (n, draw, offset = 0) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${(i + offset) * 360 / n})">${draw}</g>`).join('');
-    const dot = (r, fill) => `<circle r="${r}" fill="${fill}"/>`;
-    const petal = (len, wide, fill) => `<path d="M0 0C${-wide} ${-len * 0.45} ${-wide * 0.7} ${-len * 0.8} 0 ${-len}C${wide * 0.7} ${-len * 0.8} ${wide} ${-len * 0.45} 0 0" fill="${fill}"/>`;
-    const SHEETS = [
-        { paper: BLUE, art: ring(4, `<path d="M0 0V-96A96 96 0 0 1 96 0Z" fill="${CREAM}"/><path d="M0 0V-64A64 64 0 0 1 64 0Z" fill="${RED}"/><path d="M0 0V-32A32 32 0 0 1 32 0Z" fill="${YELLOW}"/>`) + ring(2, `<path d="M0 0V-96A96 96 0 0 1 96 0Z" fill="${PINK}"/>`) },
-        { paper: RED, art: ring(16, `<path d="M-9 -56L0 -98L9 -56Z" fill="${CREAM}"/>`) + dot(50, YELLOW) + `<path d="M-50 0A50 50 0 0 0 50 0Z" fill="${BLUE}"/>` },
-        { paper: YELLOW, art: ring(12, petal(98, 24, GREEN)) + ring(12, petal(66, 18, PINK), 0.5) + dot(24, CREAM) },
-        { paper: GREEN, art: ring(6, `<circle cy="-60" r="36" fill="${PINK}"/>`) + ring(6, `<circle cy="-60" r="15" fill="${RED}"/>`) + dot(34, CREAM) + dot(14, GREEN) },
-        { paper: PINK, art: ring(8, petal(98, 30, BLUE)) + ring(8, `<circle cy="-62" r="9" fill="${CREAM}"/>`) + dot(26, RED) }
-    ];
-    let sheetCount = 0;
-
-    function sheet() {
-        const { paper, art } = SHEETS[sheetCount++ % SHEETS.length];
-        const el = document.createElement('div');
-        el.className = 'sheet';
-        el.style.background = paper;
-        el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = `<svg viewBox="-100 -100 200 200">${art}</svg>`;
-        return el;
-    }
 
     // ---------- Photos ----------
-    function print(p, number) {
+    function print(p, number, layout) {
         const el = document.createElement('button');
         el.type = 'button';
-        el.className = 'print';
+        el.className = `print ${layout}`;
+        if (layout === 'full' && p.h >= p.w) el.classList.add('tall');
 
         const img = document.createElement('img');
         img.width = p.w;
@@ -55,39 +33,25 @@
         if (p.color) img.style.background = p.color;
         if (p.large) {
             const smallWidth = Math.round(p.w * Math.min(1, 1000 / Math.max(p.w, p.h)));
-            img.sizes = '(max-aspect-ratio: 9/10) 100vw, 50vw';
+            const half = layout !== 'full';
+            img.sizes = half ? '(max-aspect-ratio: 9/10) 62vw, 25vw' : '(max-aspect-ratio: 9/10) 100vw, 50vw';
             img.srcset = `${encodeURI(p.small)} ${smallWidth}w, ${encodeURI(p.large)} ${p.w}w`;
         }
         img.src = p.small;
         el.append(img);
 
-        if (p.title) {
-            const caption = document.createElement('span');
-            caption.textContent = p.title;
-            el.append(caption);
-        }
         el.addEventListener('click', () => enlarge(p, el));
         return el;
     }
 
-    // Each photo goes on whichever page is shorter so far, so both pages last about as long.
+    // Photos go left, right, left, right, in the order of the list.
     function show(list) {
         pages.forEach(page => { page.replaceChildren(); page.scrollTop = 0; });
-        sheetCount = 0;
         $('book-empty').hidden = list.length > 0;
-
-        const length = [1, 0], photos = [0, 0];
-        pages[0].append(sheet());
         list.forEach((p, i) => {
-            const side = length[0] < length[1] ? 0 : 1;
-            const wanted = side === 0 ? 0 : 2;    // the two pages change colour at different moments
-            if (SHEET_EVERY && photos[side] && photos[side] % SHEET_EVERY === wanted) {
-                pages[side].append(sheet());
-                length[side] += 1;
-            }
-            pages[side].append(print(p, i + 1));
-            length[side] += p.h / p.w;
-            photos[side]++;
+            const side = i % 2, place = Math.floor(i / 2);
+            const layouts = side ? RIGHT : LEFT;
+            pages[side].append(print(p, i + 1, layouts[place % layouts.length]));
         });
     }
 
@@ -98,6 +62,7 @@
         openedFrom = from;
         $('enlarged-img').src = p.large || p.small;
         $('enlarged-img').alt = p.title || '';
+        $('enlarged-title').textContent = p.title || '';
         $('enlarged').hidden = false;
         $('enlarged-close').focus({ preventScroll: true });
         if (window.setCursorLabel) window.setCursorLabel('Close');
@@ -120,7 +85,59 @@
     });
 
     // ---------- Scrolling ----------
+    // The small text at the top is black on white paper and light photos, white on dark photos.
+    const labels = [...document.querySelectorAll('.header > *')];
+    const GRID = 24;
+    const tones = new WeakMap();    // photo -> brightness of each cell in a GRID x GRID map
+
+    function brightness(img, across, down) {
+        if (!img.complete || !img.naturalWidth) return 1;
+        if (!tones.has(img)) {
+            const c = document.createElement('canvas');
+            c.width = c.height = GRID;
+            const ctx = c.getContext('2d');
+            let map = null;
+            try {
+                ctx.drawImage(img, 0, 0, GRID, GRID);
+                const d = ctx.getImageData(0, 0, GRID, GRID).data;
+                map = Array.from({ length: GRID * GRID }, (_, i) => (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255);
+            } catch { /* The browser will not let us read this photo: use its average colour below. */ }
+            tones.set(img, map);
+        }
+        const map = tones.get(img);
+        const cell = v => Math.max(0, Math.min(GRID - 1, Math.floor(v * GRID)));
+        if (map) return map[cell(down) * GRID + cell(across)];
+        const rgb = (img.style.backgroundColor.match(/\d+/g) || [255, 255, 255]).map(Number);
+        return (rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11) / 255;
+    }
+
+    function colourLabels() {
+        for (const label of labels) {
+            const box = label.getBoundingClientRect();
+            const y = 18, spots = 7;
+            let light = 0;    // average along the length of the text
+            for (let i = 0; i < spots; i++) {
+                const x = box.left + box.width * (i + 0.5) / spots;
+                const under = document.elementsFromPoint(x, y).find(el => el.classList.contains('print'));
+                if (!under) { light += 1 / spots; continue; }
+                const img = under.firstElementChild, r = img.getBoundingClientRect();
+                light += brightness(img, (x - r.left) / r.width, (y - r.top) / r.height) / spots;
+            }
+            label.style.color = light < 0.45 ? '#ffffff' : '#111111';
+        }
+    }
+
+    let queued = false;
+    function queueLabels() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; colourLabels(); });
+    }
+    addEventListener('resize', queueLabels);
+
     pages.forEach(page => {
+        page.addEventListener('scroll', queueLabels, { passive: true });
+        page.addEventListener('load', queueLabels, true);    // photos finishing loading
         // Arrow keys and Page Up / Down move whichever page the mouse is on.
         page.addEventListener('pointerenter', e => {
             if (e.pointerType !== 'mouse' || document.activeElement === page) return;
@@ -128,12 +145,6 @@
             page.focus({ preventScroll: true });
         });
         page.addEventListener('blur', () => page.classList.remove('by-mouse'));
-        // The cut-out shapes turn as their page moves.
-        if (!reduceMotion) {
-            page.addEventListener('scroll', () => {
-                page.style.setProperty('--turn', `${page.scrollTop * 0.12}deg`);
-            }, { passive: true });
-        }
     });
 
     fetch(FOLDER + 'photos.json', { cache: 'no-cache' })

@@ -26,7 +26,10 @@
 <body>
 
     <h1 class="sr-only">Photos by Noah Li</h1>
-    <a href="index.html" class="home-link">← Home</a>
+    <header class="header">
+        <a href="index.html">Noah Li</a>
+        <nav><a href="index.html">Home</a>, <a href="works.html">All Work</a></nav>
+    </header>
 
     <!-- An open book. Each page scrolls on its own; photos.js fills them
          from assets/images/photos/photos.json -->
@@ -40,7 +43,10 @@
     <!-- One photo, large. Opens when a photo is clicked. -->
     <div class="enlarged" id="enlarged" role="dialog" aria-modal="true" aria-label="Photo" hidden>
         <img id="enlarged-img" alt="">
-        <button type="button" id="enlarged-close">Close</button>
+        <div class="enlarged-bar">
+            <span id="enlarged-title"></span>
+            <button type="button" id="enlarged-close">Close</button>
+        </div>
     </div>
 
     <script src="photos.js"></script>

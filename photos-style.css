@@ -1,18 +1,11 @@
 /* =========================================
    PHOTOS: AN OPEN BOOK
-   Two pages that scroll separately, joined by a hinge.
+   Two white pages that scroll separately, joined by a fold.
 ========================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-:root {
-    --paper: #e9e2d3;
-    --ink: #1b1a17;
-    /* Fine paper grain, used over the whole book */
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 .9 .9 0 0 -.72'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 html,
@@ -22,8 +15,8 @@ body {
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--paper);
-    color: var(--ink);
+    background: #ffffff;
+    color: #111111;
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
 }
@@ -36,24 +29,40 @@ body {
     clip-path: inset(50%);
 }
 
-.home-link {
+/* Small text on top of the pages. photos.js turns it white over dark photos. */
+.header {
     position: fixed;
-    left: 16px;
-    top: 16px;
+    inset: 0 0 auto;
     z-index: 20;
-    padding: 12px 14px;
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1;
-    text-decoration: none;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 13px;
+    line-height: 1.2;
+    color: #111111;
+    pointer-events: none;
 }
 
-.home-link:hover {
+.header > * {
+    transition: color 0.15s;
+}
+
+.header a {
+    display: inline-block;
+    padding: 10px 0 14px;
+    color: inherit;
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+.header a:hover {
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 3px;
+}
+
+.header a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .book {
@@ -63,24 +72,13 @@ body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-/* Grain sits on top of both pages and lets every click and scroll through */
-.book::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    background: var(--grain);
-    opacity: 0.28;
-    pointer-events: none;
-}
-
 .page {
     height: 100%;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    background: var(--paper);
+    background: #ffffff;
 }
 
 .page::-webkit-scrollbar {
@@ -92,155 +90,121 @@ body {
 }
 
 .page:focus-visible:not(.by-mouse) {
-    outline: 3px solid var(--ink);
+    outline: 3px solid #111111;
     outline-offset: -3px;
 }
 
 /* =========================================
-   HINGE
-   Lit from the left. The left page curves away from the light, so it darkens slowly.
-   The right page starts in the left page's shadow, then rises and catches the light.
-   At the outer edges both pages dip towards the spine and show the dark behind the book.
+   FOLD
+   Left page: a soft band of light, then it turns down into the dark.
+   Right page: a short shadow that fades out quickly on the white paper.
 ========================================= */
 .hinge {
-    --lit: linear-gradient(var(--across),
-            rgba(24, 16, 8, 0.000) 0.00%,
-            rgba(223, 216, 201, 0.002) 4.81%,
-            rgba(227, 219, 204, 0.015) 10.58%,
-            rgba(204, 197, 182, 0.029) 17.31%,
-            rgba(119, 112, 101, 0.025) 23.08%,
-            rgba(43, 35, 26, 0.028) 27.88%,
-            rgba(26, 18, 10, 0.040) 31.73%,
-            rgba(24, 16, 8, 0.056) 35.00%,
-            rgba(24, 16, 8, 0.077) 37.88%,
-            rgba(24, 16, 8, 0.102) 40.38%,
-            rgba(24, 16, 8, 0.130) 42.50%,
-            rgba(24, 16, 8, 0.161) 44.23%,
-            rgba(24, 16, 8, 0.192) 45.58%,
-            rgba(24, 16, 8, 0.227) 46.73%,
-            rgba(24, 16, 8, 0.274) 47.69%,
-            rgba(24, 16, 8, 0.344) 48.46%,
-            rgba(24, 16, 8, 0.442) 49.04%,
-            rgba(24, 16, 8, 0.550) 49.42%,
-            rgba(24, 16, 8, 0.670) 49.71%,
-            rgba(24, 16, 8, 0.840) 50.00%,
-            rgba(24, 16, 8, 0.780) 50.00%,
-            rgba(25, 17, 9, 0.632) 50.29%,
-            rgba(25, 17, 9, 0.521) 50.58%,
-            rgba(25, 17, 9, 0.415) 50.96%,
-            rgba(26, 18, 10, 0.313) 51.54%,
-            rgba(27, 19, 11, 0.234) 52.31%,
-            rgba(30, 22, 14, 0.177) 53.27%,
-            rgba(37, 29, 20, 0.135) 54.42%,
-            rgba(49, 42, 33, 0.103) 55.77%,
-            rgba(78, 70, 60, 0.080) 57.50%,
-            rgba(127, 120, 108, 0.068) 59.62%,
-            rgba(180, 173, 159, 0.070) 62.12%,
-            rgba(213, 206, 192, 0.078) 65.00%,
-            rgba(228, 221, 206, 0.079) 68.27%,
-            rgba(232, 225, 210, 0.060) 72.12%,
-            rgba(226, 219, 204, 0.027) 76.92%,
-            rgba(190, 182, 169, 0.006) 82.69%,
-            rgba(88, 80, 70, 0.001) 89.42%,
-            rgba(24, 16, 8, 0.000) 95.19%,
-            rgba(24, 16, 8, 0.000) 100.00%);
     --across: 90deg;
     position: absolute;
-    z-index: 4;    /* under the grain, so the shading looks like it is on the paper */
+    z-index: 4;
     top: 0;
     bottom: 0;
     left: 50%;
-    width: clamp(300px, 38vw, 640px);
+    width: 80px;
     transform: translateX(-50%);
     pointer-events: none;
-    background: var(--lit);
-}
-
-.hinge::before,
-.hinge::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 16px;
-    background: #14100b;
-}
-
-.hinge::before {
-    top: 0;
-    clip-path: polygon(0.0% 0.0%, 8.0% 0.7%, 16.0% 2.1%, 24.0% 5.5%, 31.0% 12.0%, 37.0% 23.5%, 41.0% 36.7%, 44.0% 51.3%, 46.5% 67.8%, 48.5% 84.6%, 50.0% 100.0%, 51.5% 84.6%, 53.5% 67.8%, 56.0% 51.3%, 59.0% 36.7%, 63.0% 23.5%, 69.0% 12.0%, 76.0% 5.5%, 84.0% 2.1%, 92.0% 0.7%, 100.0% 0.0%);
-}
-
-.hinge::after {
-    bottom: 0;
-    clip-path: polygon(0.0% 100.0%, 8.0% 99.3%, 16.0% 97.9%, 24.0% 94.5%, 31.0% 88.0%, 37.0% 76.5%, 41.0% 63.3%, 44.0% 48.7%, 46.5% 32.2%, 48.5% 15.4%, 50.0% 0.0%, 51.5% 15.4%, 53.5% 32.2%, 56.0% 48.7%, 59.0% 63.3%, 63.0% 76.5%, 69.0% 88.0%, 76.0% 94.5%, 84.0% 97.9%, 92.0% 99.3%, 100.0% 100.0%);
+    background: linear-gradient(var(--across),
+        rgba(255, 255, 255, 0) calc(50% - 36px),
+        rgba(255, 255, 255, 0.03) calc(50% - 30px),
+        rgba(255, 255, 255, 0.08) calc(50% - 24px),
+        rgba(255, 255, 255, 0.155) calc(50% - 18px),
+        rgba(255, 255, 255, 0.21) calc(50% - 13px),
+        rgba(255, 255, 255, 0.225) calc(50% - 10px),
+        rgba(255, 255, 255, 0.17) calc(50% - 8px),
+        rgba(12, 11, 10, 0.05) calc(50% - 6.5px),
+        rgba(12, 11, 10, 0.17) calc(50% - 5px),
+        rgba(12, 11, 10, 0.28) calc(50% - 4px),
+        rgba(12, 11, 10, 0.38) calc(50% - 3px),
+        rgba(12, 11, 10, 0.48) calc(50% - 2px),
+        rgba(12, 11, 10, 0.6) calc(50% - 1px),
+        rgba(12, 11, 10, 0.62) calc(50% + 0px),
+        rgba(12, 11, 10, 0.47) calc(50% + 1px),
+        rgba(12, 11, 10, 0.39) calc(50% + 2px),
+        rgba(12, 11, 10, 0.33) calc(50% + 3px),
+        rgba(12, 11, 10, 0.27) calc(50% + 4px),
+        rgba(12, 11, 10, 0.22) calc(50% + 5px),
+        rgba(12, 11, 10, 0.18) calc(50% + 6px),
+        rgba(12, 11, 10, 0.15) calc(50% + 7px),
+        rgba(12, 11, 10, 0.12) calc(50% + 8px),
+        rgba(12, 11, 10, 0.09) calc(50% + 10px),
+        rgba(12, 11, 10, 0.055) calc(50% + 13px),
+        rgba(12, 11, 10, 0.035) calc(50% + 16px),
+        rgba(12, 11, 10, 0.012) calc(50% + 22px),
+        rgba(12, 11, 10, 0) calc(50% + 32px));
 }
 
 /* =========================================
-   WHAT IS PRINTED ON THE PAGES
+   PHOTOS ON THE PAGES
 ========================================= */
 .print {
     display: block;
-    width: 100%;
-    padding: 18px 0 0;
     border: none;
     background: none;
-    font: inherit;
-    color: inherit;
-    text-align: left;
     cursor: pointer;
 }
 
+.print + .print {
+    margin-top: 18vh;
+}
+
 .print:last-child {
-    padding-bottom: 18px;
+    margin-bottom: 18vh;
 }
 
 .print img {
     display: block;
     width: 100%;
     height: auto;
-    /* A little paper shows through, like ink on an uncoated page */
-    opacity: 0.94;
 }
 
-.print span {
-    display: block;
-    padding: 10px 24px 0;
-    font-size: 13px;
-    line-height: 1.3;
+.full {
+    width: 100%;
+}
+
+/* An upright photo fills its whole page */
+.full.tall {
+    height: 100%;
+}
+
+.full.tall img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.inner,
+.outer {
+    width: 50%;
+}
+
+#page-left .inner,
+#page-right .outer {
+    margin-left: 50%;
+}
+
+.inner:first-child,
+.outer:first-child {
+    margin-top: 32px;
 }
 
 .print:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid #111111;
     outline-offset: -6px;
-}
-
-/* Sheets of coloured paper with a cut-out shape */
-.sheet {
-    display: grid;
-    place-items: center;
-    height: 100%;
-    overflow: hidden;
-}
-
-.print + .sheet {
-    margin-top: 18px;
-}
-
-.sheet svg {
-    width: min(52%, 60vh);
-    height: auto;
-    transform: rotate(var(--turn, 0deg));
 }
 
 .book-empty {
     position: absolute;
     inset: 0;
-    z-index: 7;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     text-align: center;
+    font-size: 13px;
     pointer-events: none;
 }
 
@@ -261,8 +225,8 @@ body {
     z-index: 30;
     display: grid;
     place-items: center;
-    padding: 24px 24px 64px;
-    background: var(--paper);
+    padding: 24px 12px 56px;
+    background: #ffffff;
     cursor: pointer;
 }
 
@@ -272,26 +236,32 @@ body {
 
 .enlarged img {
     max-width: 100%;
-    max-height: calc(100vh - 88px);
-    max-height: calc(100dvh - 88px);
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+}
+
+.enlarged-bar {
+    position: absolute;
+    inset: auto 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+    font-size: 13px;
 }
 
 .enlarged button {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 14px 20px;
+    padding: 14px 0;
     border: none;
     background: none;
     color: inherit;
-    font: 500 14px/1 'Inter', sans-serif;
+    font: inherit;
     cursor: pointer;
 }
 
 .enlarged button:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: -4px;
+    outline: 2px solid #111111;
+    outline-offset: 2px;
 }
 
 /* =========================================
@@ -307,34 +277,26 @@ body {
         --across: 180deg;
         inset: 50% 0 auto;
         width: auto;
-        height: 250px;
+        height: 80px;
         transform: translateY(-50%);
     }
 
-    .hinge::before,
-    .hinge::after {
-        top: 0;
-        bottom: 0;
-        width: 9px;
-        height: auto;
+    .inner,
+    .outer {
+        width: 62%;
     }
 
-    .hinge::before {
-        right: auto;
-        clip-path: polygon(0.0% 0.0%, 0.7% 8.0%, 2.1% 16.0%, 5.5% 24.0%, 12.0% 31.0%, 23.5% 37.0%, 36.7% 41.0%, 51.3% 44.0%, 67.8% 46.5%, 84.6% 48.5%, 100.0% 50.0%, 84.6% 51.5%, 67.8% 53.5%, 51.3% 56.0%, 36.7% 59.0%, 23.5% 63.0%, 12.0% 69.0%, 5.5% 76.0%, 2.1% 84.0%, 0.7% 92.0%, 0.0% 100.0%);
+    #page-left .inner,
+    #page-right .outer {
+        margin-left: 38%;
     }
 
-    .hinge::after {
-        left: auto;
-        clip-path: polygon(100.0% 0.0%, 99.3% 8.0%, 97.9% 16.0%, 94.5% 24.0%, 88.0% 31.0%, 76.5% 37.0%, 63.3% 41.0%, 48.7% 44.0%, 32.2% 46.5%, 15.4% 48.5%, 0.0% 50.0%, 15.4% 51.5%, 32.2% 53.5%, 48.7% 56.0%, 63.3% 59.0%, 76.5% 63.0%, 88.0% 69.0%, 94.5% 76.0%, 97.9% 84.0%, 99.3% 92.0%, 100.0% 100.0%);
+    .print + .print {
+        margin-top: 10vh;
     }
 
-    .sheet svg {
-        width: min(52%, 30vh);
-    }
-
-    .print span {
-        padding-inline: 16px;
+    .print:last-child {
+        margin-bottom: 10vh;
     }
 
     .book-empty {
