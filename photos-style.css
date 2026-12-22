@@ -307,6 +307,15 @@ body {
         transform: translateY(-50%);
     }
 
+    /* Keep the small text on white paper until you scroll */
+    #page-left .full:first-child {
+        margin-top: 34px;
+    }
+
+    #page-left .full.tall:first-child {
+        height: calc(100% - 34px);
+    }
+
     .inner,
     .outer {
         width: 62%;
