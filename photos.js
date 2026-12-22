@@ -121,7 +121,10 @@
                 const under = document.elementsFromPoint(x, y).find(el => el.classList.contains('print'));
                 if (!under) { light += 1 / spots; continue; }
                 const img = under.firstElementChild, r = img.getBoundingClientRect();
-                light += brightness(img, (x - r.left) / r.width, (y - r.top) / r.height) / spots;
+                // Full-page photos are cropped to fit, so find the spot on the whole photo.
+                const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+                const scale = Math.max(r.width / nw, r.height / nh), w = nw * scale, h = nh * scale;
+                light += brightness(img, (x - r.left + (w - r.width) / 2) / w, (y - r.top + (h - r.height) / 2) / h) / spots;
             }
             label.style.color = light < 0.45 ? '#ffffff' : '#111111';
         }
