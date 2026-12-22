@@ -64,14 +64,6 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
-.photo-keys {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-}
-
 .wall-empty {
     position: absolute;
     inset: 0;
@@ -83,40 +75,59 @@ body {
     display: none;
 }
 
-/* Caption, controls and count under the wall */
+/* Count, hint and buttons under the wall */
 .strip {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 24px;
     flex: none;
-    height: 64px;
-    font-size: 13px;
+    height: 68px;
+    font-size: 14px;
+    visibility: hidden;
+}
+
+.has-photos .strip {
+    visibility: visible;
+}
+
+.now {
+    display: flex;
+    gap: 14px;
+    min-width: 0;
+}
+
+.count {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .caption {
-    flex: 1;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.controls {
-    display: none;
-    gap: 20px;
+.hint {
+    color: #6b6b6b;
 }
 
-.photo-open .controls {
+.controls {
     display: flex;
+    justify-content: flex-end;
+    gap: 24px;
 }
 
 .controls button {
     background: none;
     border: none;
     font: inherit;
-    font-weight: 500;
+    font-weight: 600;
     color: inherit;
     padding: 14px 0;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -125,16 +136,16 @@ body {
     text-underline-offset: 4px;
 }
 
+.controls button:disabled {
+    color: #a8a8a8;
+    text-decoration: none;
+    cursor: default;
+}
+
 .controls button:focus-visible,
 .header a:focus-visible {
     outline: 2px solid #111111;
     outline-offset: 2px;
-}
-
-.count {
-    color: #6b6b6b;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
 }
 
 @media (max-width: 760px) {
@@ -147,18 +158,11 @@ body {
     }
 
     .strip {
+        grid-template-columns: 1fr auto;
         gap: 16px;
     }
 
-    .controls {
-        gap: 16px;
-    }
-
-    .photo-open .caption {
+    .hint {
         display: none;
-    }
-
-    .photo-open .controls {
-        flex: 1;
     }
 }

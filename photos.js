@@ -1,14 +1,15 @@
-// Photos page: every photo is cut into strips and the strips are shuffled into one wall.
-// Point at a strip and its photo pulls itself back together; click it to see it full size.
+// Photos page: one photo is whole, and every other photo waits beside it cut into thin strips.
+// Scroll, drag, swipe, or use the arrow keys and the photo falls into strips while the next one
+// comes together. Click any strip to jump to that photo.
 //
-// Photos come from assets/images/photos/photos.json, a list of:
+// Photos come from assets/images/photos/photos.json, shown in this order:
 //   { "small": "small/lake.jpg", "large": "large/lake.jpg", "w": 2400, "h": 1600,
 //     "title": "Lake Louise", "color": "#64788a" }
 // title and color are optional. color fills the strips until the photo has loaded.
 (() => {
     const FOLDER = 'assets/images/photos/';
-    const EDGE = 26;      // room left at each end for the other strips while a photo is open
-    const GAP = 10;       // space around an assembled photo
+    const GAP = 10;               // space on each side of the whole photo
+    const WHEEL_PER_PHOTO = 500;  // scroll distance that moves one photo
 
     const $ = id => document.getElementById(id);
     const wall = $('wall'), canvas = $('wall-canvas'), ctx = canvas.getContext('2d');
@@ -17,12 +18,15 @@
 
     let photos = [], strips = [];
     let W = 0, H = 0, dpr = 1;
-    let across = true;    // true: strips stand side by side. false (tall screens): strips are stacked.
-    let active = -1;      // photo being assembled, or -1
-    let open = false;     // true when the active photo is full size
-    let anchor = 0;       // where along the wall the photo assembles
-    let rect = null;      // target position of the assembled photo
-    let frame = 0, lastTime = 0, leaveTimer = 0;
+    let across = true;            // true: strips stand side by side. false (tall screens): stacked.
+    let pos = 0, goal = 0;        // where we are and where we are heading; 2.5 is halfway from photo 2 to 3
+    let shown = -1;               // photo named in the caption
+    let grow = 0;                 // opening animation, 0 to 1
+    let frame = 0, lastTime = 0, snapTimer = 0;
+
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const smooth = t => t * t * (3 - 2 * t);
+    const last = () => photos.length - 1;
 
     // Same shuffle on every visit, so the wall keeps its look.
     function random(seed) {
@@ -34,101 +38,68 @@
         };
     }
 
-    function shuffled(list, rnd) {
-        const a = list.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-            const j = Math.floor(rnd() * (i + 1));
-            [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-    }
-
-    // Each round deals one strip of every photo, so a photo's strips spread over the whole wall.
+    // Photos keep their order. Inside each photo the strips are shuffled.
     function cut() {
-        strips = [];
-        if (!photos.length) return;
         const rnd = random(7);
-        const wanted = across ? 110 : 76;
-        const parts = Math.max(3, Math.min(12, Math.round(wanted / photos.length)));
-        const partOrder = photos.map(() => shuffled([...Array(parts).keys()], rnd));
-        for (let round = 0; round < parts; round++) {
-            const deal = shuffled(photos.map((_, i) => i), rnd);
-            if (deal.length > 1 && strips.length && strips[strips.length - 1].photo === deal[0]) {
-                deal.push(deal.shift());
+        const parts = clamp(Math.round(160 / Math.max(1, photos.length)), 5, 11);
+        strips = photos.flatMap((_, photo) => {
+            const slots = [...Array(parts).keys()];
+            for (let i = parts - 1; i > 0; i--) {
+                const j = Math.floor(rnd() * (i + 1));
+                [slots[i], slots[j]] = [slots[j], slots[i]];
             }
-            for (const photo of deal) {
-                strips.push({
-                    photo, parts, part: partOrder[photo][round],
-                    speed: 6 + rnd() * 6, phase: rnd() * 6.283,
-                    pos: 0, len: 0, off: 0, thick: 0,
-                    to: { pos: 0, len: 0, off: 0, thick: 0 }
-                });
-            }
-        }
-    }
-
-    // Work out where every strip should be. "pos/len" run along the wall, "off/thick" across it.
-    function aim(time) {
-        const M = across ? W : H, C = across ? H : W;
-
-        if (active < 0) {
-            rect = null;
-            let total = 0;
-            const weights = strips.map((s, i) => {
-                const wave = reduceMotion ? 0 : time * 0.00035;
-                const w = 1 + 0.55 * Math.sin(i * 0.21 + wave) + 0.35 * Math.sin(s.phase + wave * 1.7);
-                total += w;
-                return w;
-            });
-            let pos = 0;
-            strips.forEach((s, i) => {
-                const len = weights[i] / total * M;
-                Object.assign(s.to, { pos, len, off: 0, thick: C });
-                pos += len;
-            });
-            return;
-        }
-
-        const p = photos[active];
-        const roomM = open ? M - (EDGE + GAP) * 2 : M * (across ? 0.56 : 0.5);
-        const roomC = open ? C : C * (across ? 0.88 : 1);
-        const scale = Math.min(roomM / (across ? p.w : p.h), roomC / (across ? p.h : p.w));
-        const len = (across ? p.w : p.h) * scale, thick = (across ? p.h : p.w) * scale;
-        const start = open
-            ? (M - len) / 2
-            : Math.max(0, Math.min(M - len, anchor - len / 2));
-        rect = { pos: start, len, off: (C - thick) / 2, thick };
-
-        // Everyone else is squeezed into what is left, or right out to the ends when open.
-        const others = strips.filter(s => s.photo !== active);
-        const before = open ? EDGE : Math.max(0, start - GAP);
-        const after = open ? EDGE : Math.max(0, M - start - len - GAP);
-        const nBefore = Math.round(others.length * before / Math.max(1, before + after));
-        others.forEach((s, i) => {
-            const first = i < nBefore;
-            const each = first ? before / nBefore : after / (others.length - nBefore);
-            Object.assign(s.to, {
-                pos: first ? i * each : M - after + (i - nBefore) * each,
-                len: each, off: 0, thick: C
-            });
+            return slots.map((slot, part) => ({ photo, part, parts, slot, late: rnd() }));
         });
-        for (const s of strips) {
-            if (s.photo !== active) continue;
-            const each = len / s.parts;
-            Object.assign(s.to, { pos: start + s.part * each, len: each, off: rect.off, thick });
-        }
     }
+
+    // The layout when photo k is whole. Photos further away get thinner strips.
+    function layout(k) {
+        const M = across ? W : H, C = across ? H : W;
+        const p = photos[k];
+        const scale = Math.min(M * 0.72 / (across ? p.w : p.h), C / (across ? p.h : p.w));
+        const len = (across ? p.w : p.h) * scale, thick = (across ? p.h : p.w) * scale;
+        const weight = photos.map((_, i) => (i === k ? 0 : 1 / Math.pow(Math.abs(i - k), 0.8)));
+        const left = weight.slice(0, k).reduce((a, b) => a + b, 0);
+        const right = weight.slice(k + 1).reduce((a, b) => a + b, 0);
+        const gaps = (left ? GAP : 0) + (right ? GAP : 0);
+        const unit = left + right ? (M - len - gaps) / (left + right) : 0;
+        const start = left + right ? left * unit + (left ? GAP : 0) : (M - len) / 2;
+
+        const size = photos.map((_, i) => (i === k ? len : weight[i] * unit));
+        const from = [];
+        let at = 0;
+        photos.forEach((_, i) => {
+            if (i === k) at = start;
+            from.push(at);
+            at += size[i];
+            if (i === k) at += GAP;
+        });
+        return { k, from, size, len, thick, off: (C - thick) / 2, C };
+    }
+
+    function place(s, l) {
+        const whole = s.photo === l.k, each = l.size[s.photo] / s.parts;
+        return {
+            pos: l.from[s.photo] + (whole ? s.part : s.slot) * each,
+            len: each,
+            off: whole ? l.off : 0,
+            thick: whole ? l.thick : l.C
+        };
+    }
+
+    const picture = p => p.full || p.img;
 
     // Draw one strip. It shows as much of the photo as fits, centred on its own slice, never stretched.
-    function drawStrip(s, snap) {
+    function drawStrip(s, r) {
         const p = photos[s.photo];
-        const round = v => Math.round(v * dpr) / dpr;
-        const a = snap ? round(s.pos) : s.pos;
-        const len = (snap ? round(s.pos + s.len) : s.pos + s.len) - a;
-        if (len <= 0 || s.thick <= 0) return;
-        const x = across ? a : s.off, y = across ? s.off : a;
-        const w = across ? len : s.thick, h = across ? s.thick : len;
-        const img = s.photo === active && p.full ? p.full : p.img;
+        const g = grow >= 1 ? 1 : smooth(clamp(grow * 1.8 - s.late * 0.8, 0, 1));
+        const thick = r.thick * g, off = r.off + (r.thick - thick) / 2;
+        const a = Math.round(r.pos * dpr) / dpr, b = Math.round((r.pos + r.len) * dpr) / dpr;
+        const len = Math.max(b - a, 1 / dpr);
+        if (thick <= 0) return;
+        const x = across ? a : off, y = across ? off : a;
+        const w = across ? len : thick, h = across ? thick : len;
+        const img = picture(p);
         if (!img) {
             ctx.fillStyle = p.color || '#d9d9d9';
             ctx.fillRect(x, y, w, h);
@@ -136,8 +107,8 @@
         }
         const iw = img.naturalWidth, ih = img.naturalHeight;
         const alongImg = across ? iw : ih, acrossImg = across ? ih : iw;
-        const take = Math.min(alongImg, len / s.thick * acrossImg);
-        const from = Math.max(0, Math.min(alongImg - take, (s.part + 0.5) / s.parts * alongImg - take / 2));
+        const take = Math.min(alongImg, len / r.thick * acrossImg);
+        const from = clamp((s.part + 0.5) / s.parts * alongImg - take / 2, 0, alongImg - take);
         if (across) ctx.drawImage(img, from, 0, take, ih, x, y, w, h);
         else ctx.drawImage(img, 0, from, iw, take, x, y, w, h);
     }
@@ -145,219 +116,200 @@
     function draw() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
-        let settled = active >= 0;
+        if (!photos.length) return;
+
+        const here = reduceMotion ? Math.round(pos) : pos;
+        const k = clamp(Math.floor(here), 0, last()), t = here - k;
+        const a = layout(k), b = t > 0 && k < last() ? layout(k + 1) : null;
+        const moving = [];
         for (const s of strips) {
-            if (s.photo !== active) drawStrip(s, false);
-            else if (Math.abs(s.pos - s.to.pos) + Math.abs(s.len - s.to.len) + Math.abs(s.thick - s.to.thick) > 0.6) settled = false;
+            const near = s.photo === k || s.photo === k + 1;
+            let r = place(s, a);
+            if (b) {
+                // The two photos changing places let go of their strips one by one.
+                const f = smooth(near ? clamp(t * 1.5 - s.late * 0.5, 0, 1) : t);
+                const to = place(s, b);
+                for (const key in r) r[key] += (to[key] - r[key]) * f;
+            }
+            if (near) moving.push([s, r]);
+            else drawStrip(s, r);
         }
-        if (active < 0) return;
-        const p = photos[active], img = p.full || p.img;
-        if (settled && img) {
-            // Everything has landed: draw the photo in one piece so no seams show.
-            if (across) ctx.drawImage(img, rect.pos, rect.off, rect.len, rect.thick);
-            else ctx.drawImage(img, rect.off, rect.pos, rect.thick, rect.len);
-        } else {
-            for (const s of strips) if (s.photo === active) drawStrip(s, true);
+        const img = picture(photos[k]);
+        for (const [s, r] of moving) {
+            if (!b && grow >= 1 && img && s.photo === k) continue;
+            drawStrip(s, r);
+        }
+        if (!b && grow >= 1 && img) {
+            // At rest the photo is drawn in one piece so no seams show.
+            if (across) ctx.drawImage(img, a.from[k], a.off, a.len, a.thick);
+            else ctx.drawImage(img, a.off, a.from[k], a.thick, a.len);
         }
     }
 
     function tick(time) {
-        const dt = Math.min(0.05, (time - lastTime) / 1000);
+        const dt = clamp((time - lastTime) / 1000, 0, 0.05);
         lastTime = time;
-        aim(time);
-        for (const s of strips) {
-            const k = reduceMotion ? 1 : 1 - Math.exp(-dt * s.speed);
-            for (const key of ['pos', 'len', 'off', 'thick']) s[key] += (s.to[key] - s[key]) * k;
-        }
+        grow = reduceMotion ? 1 : Math.min(1, grow + dt / 1.1);
+        pos += (goal - pos) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 8));
+        if (Math.abs(goal - pos) < 0.002) pos = goal;
+        describe();
         draw();
-        frame = reduceMotion ? 0 : requestAnimationFrame(tick);
+        frame = pos !== goal || grow < 1 ? requestAnimationFrame(tick) : 0;
     }
 
-    // With reduced motion nothing runs on its own; redraw only when something changes.
+    // Nothing runs while the wall is still.
     function refresh() {
-        if (!frame) frame = requestAnimationFrame(tick);
+        if (frame) return;
+        lastTime = performance.now();
+        frame = requestAnimationFrame(tick);
     }
+
+    function describe() {
+        const i = clamp(Math.round(goal), 0, Math.max(0, last()));
+        if (i === shown || !photos.length) return;
+        shown = i;
+        $('caption').textContent = photos[i].title || '';
+        $('count').textContent = `${i + 1} / ${photos.length}`;
+        $('prev').disabled = i === 0;
+        $('next').disabled = i === last();
+        [i, i + 1, i - 1].forEach(loadLarge);
+    }
+
+    function loadLarge(i) {
+        const p = photos[i];
+        if (!p || !p.large || p.asked) return;
+        p.asked = true;
+        const img = new Image();
+        img.onload = () => { p.full = img; refresh(); };
+        img.src = p.large;
+    }
+
+    function go(i) {
+        clearTimeout(snapTimer);
+        goal = clamp(i, 0, Math.max(0, last()));
+        refresh();
+    }
+
+    const step = d => go(Math.round(goal) + d);
+
+    // Free movement from a scroll or a drag. Once it stops, finish on the photo it was heading for.
+    let restedAt = 0;
+    function nudge(amount) {
+        goal = clamp(goal + amount, 0, Math.max(0, last()));
+        refresh();
+    }
+    function settle() {
+        const moved = goal - restedAt;
+        const target = moved > 0.08 ? Math.ceil(goal - 0.08) : moved < -0.08 ? Math.floor(goal + 0.08) : Math.round(restedAt);
+        go(target);
+        restedAt = goal;
+    }
+
+    wall.addEventListener('wheel', e => {
+        if (e.ctrlKey) return;    // leave browser zoom alone
+        e.preventDefault();
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (!snapTimer) restedAt = Math.round(goal);
+        nudge(d * (e.deltaMode ? 33 : 1) / WHEEL_PER_PHOTO);
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(() => { snapTimer = 0; settle(); }, 140);
+    }, { passive: false });
+
+    // Which photo is under the pointer?
+    function photoAt(e) {
+        if (!photos.length) return -1;
+        const box = canvas.getBoundingClientRect();
+        const m = across ? e.clientX - box.left : e.clientY - box.top;
+        const l = layout(clamp(Math.round(pos), 0, last()));
+        return photos.findIndex((_, i) => m >= l.from[i] && m <= l.from[i] + l.size[i]);
+    }
+
+    let down = null;
+
+    canvas.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        canvas.setPointerCapture(e.pointerId);
+        clearTimeout(snapTimer);
+        snapTimer = 0;
+        restedAt = Math.round(goal);
+        down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0 };
+    });
+
+    canvas.addEventListener('pointermove', e => {
+        if (!down) {
+            const i = photoAt(e), current = Math.round(goal);
+            canvas.classList.toggle('photo-ready', i >= 0 && !(i === current && current === last()));
+            // The square cursor's label says what a click will do.
+            if (window.setCursorLabel) window.setCursorLabel(i === current ? 'Next' : 'View');
+            return;
+        }
+        if (!e.isPrimary) return;
+        down.moved = Math.max(down.moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
+        const dx = e.clientX - down.lx, dy = e.clientY - down.ly;
+        down.lx = e.clientX;
+        down.ly = e.clientY;
+        // On a phone the wall runs downwards, but a sideways swipe works too.
+        const d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+        if (down.moved > 6) nudge(-d / ((across ? W : H) * 0.4));
+    });
+
+    canvas.addEventListener('pointerup', e => {
+        if (!down || !e.isPrimary) return;
+        const click = down.moved <= 6;
+        down = null;
+        if (!click) return settle();
+        const i = photoAt(e);
+        if (i === Math.round(goal)) step(1);
+        else if (i >= 0) go(i);
+    });
+
+    canvas.addEventListener('pointercancel', () => {
+        if (down) settle();
+        down = null;
+    });
+
+    $('prev').addEventListener('click', () => step(-1));
+    $('next').addEventListener('click', () => step(1));
+
+    addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const onButton = e.target.closest && e.target.closest('a, button');
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') step(1);
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') step(-1);
+        else if (e.key === ' ' && !onButton) step(e.shiftKey ? -1 : 1);
+        else if (e.key === 'Home') go(0);
+        else if (e.key === 'End') go(last());
+        else return;
+        e.preventDefault();
+    });
 
     function resize() {
         const box = wall.getBoundingClientRect();
         if (!box.width || !box.height) return;
-        const wasAcross = across, first = !W;
         W = box.width;
         H = box.height;
         dpr = Math.min(2, devicePixelRatio || 1);
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         across = W >= H * 0.9;
-        if (first || across !== wasAcross || !strips.length) {
-            cut();
-            enter();
-        }
+        draw();
         refresh();
     }
-
-    // Opening move: the strips grow out of the middle line.
-    function enter() {
-        aim(performance.now());
-        for (const s of strips) {
-            Object.assign(s, s.to);
-            s.off = (across ? H : W) / 2;
-            s.thick = 0;
-        }
-    }
-
-    function describe() {
-        const p = photos[active];
-        $('caption').textContent = !photos.length ? ''
-            : p ? p.title || ''
-            : touch ? 'Slide a finger over the strips' : 'Move over the strips, click to open';
-        $('count').textContent = !photos.length ? ''
-            : p ? `${active + 1} / ${photos.length}`
-            : `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`;
-        document.body.classList.toggle('photo-open', open);
-        // The square cursor's label says what a click will do.
-        if (window.setCursorLabel) window.setCursorLabel(open ? 'Close' : 'View');
-    }
-
-    function assemble(i, at) {
-        clearTimeout(leaveTimer);
-        if (i !== active) {
-            active = i;
-            anchor = at;
-        }
-        describe();
-        refresh();
-    }
-
-    function openPhoto(i) {
-        active = i;
-        open = true;
-        const p = photos[i];
-        if (!p.full && !p.loadingFull && p.large) {
-            p.loadingFull = true;
-            const img = new Image();
-            img.onload = () => { p.full = img; refresh(); };
-            img.onerror = () => { p.loadingFull = false; };
-            img.src = p.large;
-        }
-        describe();
-        refresh();
-    }
-
-    function scatter() {
-        clearTimeout(leaveTimer);
-        active = -1;
-        open = false;
-        canvas.classList.remove('photo-ready');
-        describe();
-        refresh();
-    }
-
-    function closePhoto() {
-        open = false;
-        anchor = (across ? W : H) / 2;
-        scatter();
-    }
-
-    const step = d => openPhoto((active + d + photos.length) % photos.length);
-
-    // Which photo is at this spot? Uses where strips are heading, so moving strips never flicker.
-    function photoAt(m, c) {
-        if (rect && m >= rect.pos && m <= rect.pos + rect.len) return active;
-        const s = strips.find(s => s.photo !== active && m >= s.to.pos && m <= s.to.pos + s.to.len);
-        return s ? s.photo : active;
-    }
-
-    const inPhoto = (m, c) => !!rect && m >= rect.pos && m <= rect.pos + rect.len && c >= rect.off && c <= rect.off + rect.thick;
-
-    function spot(e) {
-        const box = canvas.getBoundingClientRect();
-        const x = e.clientX - box.left, y = e.clientY - box.top;
-        return across ? [x, y] : [y, x];
-    }
-
-    let down = null;
-
-    function follow(e) {
-        const [m, c] = spot(e);
-        if (!open) {
-            const i = photoAt(m, c);
-            if (i >= 0) assemble(i, m);
-        }
-        canvas.classList.toggle('photo-ready', active >= 0);
-    }
-
-    canvas.addEventListener('pointerdown', e => {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        const [m, c] = spot(e);
-        down = { x: e.clientX, y: e.clientY, moved: 0, ready: !open && active >= 0 && inPhoto(m, c) };
-        if (e.pointerType !== 'mouse') {
-            canvas.setPointerCapture(e.pointerId);
-            follow(e);
-        }
-    });
-
-    canvas.addEventListener('pointermove', e => {
-        if (down) down.moved = Math.max(down.moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
-        if (e.pointerType === 'mouse' || down) follow(e);
-    });
-
-    canvas.addEventListener('pointerup', e => {
-        if (!down) return;
-        const { x, moved, ready } = down;
-        const dx = e.clientX - x;
-        down = null;
-        if (open) {
-            if (e.pointerType !== 'mouse' && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
-            else if (moved < 10) closePhoto();
-            return;
-        }
-        // A mouse has already assembled the photo by hovering. On touch the first tap assembles, the second opens.
-        if (moved < 10 && active >= 0 && (e.pointerType === 'mouse' || ready)) openPhoto(active);
-    });
-
-    canvas.addEventListener('pointercancel', () => { down = null; });
-
-    canvas.addEventListener('pointerleave', e => {
-        if (e.pointerType !== 'mouse' || open) return;
-        down = null;
-        leaveTimer = setTimeout(scatter, 250);
-    });
-
-    $('prev').addEventListener('click', () => step(-1));
-    $('next').addEventListener('click', () => step(1));
-    $('close').addEventListener('click', closePhoto);
-
-    addEventListener('keydown', e => {
-        if (!photos.length) return;
-        if (e.key === 'Escape' && active >= 0) closePhoto();
-        else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-            const d = e.key === 'ArrowRight' ? 1 : -1;
-            if (open) step(d);
-            else assemble(active < 0 ? 0 : (active + d + photos.length) % photos.length, (across ? W : H) / 2);
-        } else if (e.key === 'Enter' && !open && active >= 0 && e.target === document.body) openPhoto(active);
-    });
 
     // Load a list of photos and rebuild the wall.
     function show(list) {
         photos = list.map(p => ({ ...p }));
-        active = -1;
-        open = false;
+        pos = goal = grow = 0;
+        shown = -1;
+        document.body.classList.toggle('has-photos', photos.length > 0);
         $('wall-empty').hidden = photos.length > 0;
-        $('photo-keys').replaceChildren(...photos.map((p, i) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = p.title || `Photo ${i + 1}`;
-            b.addEventListener('focus', () => { if (!open) assemble(i, (across ? W : H) * (i + 0.5) / photos.length); });
-            b.addEventListener('click', () => openPhoto(i));
-            return b;
-        }));
+        $('hint').textContent = touch ? 'Swipe to go through' : 'Scroll, drag or use the arrow keys';
         photos.forEach(p => {
             const img = new Image();
             img.onload = () => { p.img = img; refresh(); };
             img.src = p.small;
         });
-        strips = [];
-        describe();
+        cut();
         resize();
     }
 
