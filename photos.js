@@ -85,7 +85,59 @@
     });
 
     // ---------- Scrolling ----------
+    // The small text at the top is black on white paper and light photos, white on dark photos.
+    const labels = [...document.querySelectorAll('.header > *')];
+    const GRID = 24;
+    const tones = new WeakMap();    // photo -> brightness of each cell in a GRID x GRID map
+
+    function brightness(img, across, down) {
+        if (!img.complete || !img.naturalWidth) return 1;
+        if (!tones.has(img)) {
+            const c = document.createElement('canvas');
+            c.width = c.height = GRID;
+            const ctx = c.getContext('2d');
+            let map = null;
+            try {
+                ctx.drawImage(img, 0, 0, GRID, GRID);
+                const d = ctx.getImageData(0, 0, GRID, GRID).data;
+                map = Array.from({ length: GRID * GRID }, (_, i) => (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255);
+            } catch { /* The browser will not let us read this photo: use its average colour below. */ }
+            tones.set(img, map);
+        }
+        const map = tones.get(img);
+        const cell = v => Math.max(0, Math.min(GRID - 1, Math.floor(v * GRID)));
+        if (map) return map[cell(down) * GRID + cell(across)];
+        const rgb = (img.style.backgroundColor.match(/\d+/g) || [255, 255, 255]).map(Number);
+        return (rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11) / 255;
+    }
+
+    function colourLabels() {
+        for (const label of labels) {
+            const box = label.getBoundingClientRect();
+            const y = 18, spots = 7;
+            let light = 0;    // average along the length of the text
+            for (let i = 0; i < spots; i++) {
+                const x = box.left + box.width * (i + 0.5) / spots;
+                const under = document.elementsFromPoint(x, y).find(el => el.classList.contains('print'));
+                if (!under) { light += 1 / spots; continue; }
+                const img = under.firstElementChild, r = img.getBoundingClientRect();
+                light += brightness(img, (x - r.left) / r.width, (y - r.top) / r.height) / spots;
+            }
+            label.style.color = light < 0.45 ? '#ffffff' : '#111111';
+        }
+    }
+
+    let queued = false;
+    function queueLabels() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; colourLabels(); });
+    }
+    addEventListener('resize', queueLabels);
+
     pages.forEach(page => {
+        page.addEventListener('scroll', queueLabels, { passive: true });
+        page.addEventListener('load', queueLabels, true);    // photos finishing loading
         // Arrow keys and Page Up / Down move whichever page the mouse is on.
         page.addEventListener('pointerenter', e => {
             if (e.pointerType !== 'mouse' || document.activeElement === page) return;
