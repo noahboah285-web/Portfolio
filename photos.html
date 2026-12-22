@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noah Li Photos</title>
-    <meta name="description" content="Favourite photographs by Noah Li, cut into strips and shown as one wall of colour.">
+    <meta name="description" content="Favourite photographs by Noah Li, laid out as an open book.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Noah Li">
     <meta property="og:title" content="Noah Li Photos">
-    <meta property="og:description" content="Favourite photographs by Noah Li, cut into strips and shown as one wall of colour.">
+    <meta property="og:description" content="Favourite photographs by Noah Li, laid out as an open book.">
     <meta property="og:url" content="https://noahliportfolio.com/photos.html">
     <meta property="og:image" content="https://noahliportfolio.com/assets/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -25,28 +25,23 @@
 </head>
 <body>
 
-    <header class="header">
-        <a href="index.html" class="home-link">← HOME</a>
-        <h1 class="page-title">PHOTOS</h1>
-    </header>
+    <h1 class="sr-only">Photos by Noah Li</h1>
+    <a href="index.html" class="home-link">← Home</a>
 
-    <!-- The wall is drawn by photos.js from assets/images/photos/photos.json -->
-    <main class="wall" id="wall">
-        <canvas id="wall-canvas" aria-hidden="true"></canvas>
-        <p class="wall-empty" id="wall-empty" hidden>Photos coming soon.</p>
+    <!-- An open book. Each page scrolls on its own; photos.js fills them
+         from assets/images/photos/photos.json -->
+    <main class="book" id="book">
+        <section class="page" id="page-left" tabindex="0" aria-label="Left page"></section>
+        <section class="page" id="page-right" tabindex="0" aria-label="Right page"></section>
+        <div class="hinge" aria-hidden="true"></div>
+        <p class="book-empty" id="book-empty" hidden>Photos coming soon.</p>
     </main>
 
-    <footer class="strip">
-        <div class="now" aria-live="polite">
-            <span class="count" id="count"></span>
-            <span class="caption" id="caption"></span>
-        </div>
-        <p class="hint" id="hint"></p>
-        <div class="controls">
-            <button type="button" id="prev">← Previous</button>
-            <button type="button" id="next">Next →</button>
-        </div>
-    </footer>
+    <!-- One photo, large. Opens when a photo is clicked. -->
+    <div class="enlarged" id="enlarged" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+        <img id="enlarged-img" alt="">
+        <button type="button" id="enlarged-close">Close</button>
+    </div>
 
     <script src="photos.js"></script>
     <script src="cursor.js?v=3"></script>
