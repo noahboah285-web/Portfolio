@@ -23,14 +23,18 @@ a {
     display: none !important;
 }
 
-/* HEADER & FILTER NAVIGATION */
+/* HEADER & FILTER NAVIGATION
+   Small text, the same on every tab. It sits flush with the top of the
+   window; the film wall floats it over the wall with no background. */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 40px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    margin: -24px -24px 24px;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
     letter-spacing: 0.05em;
     position: sticky;
     top: 0;
@@ -38,17 +42,22 @@ a {
     z-index: 100;
 }
 
+.header > * {
+    padding: 10px 0 14px;
+}
+
 .filter-nav {
     display: flex;
-    gap: 32px;
+    gap: 16px;
 }
 
 .filter-btn {
     background: none;
     border: none;
     font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
     letter-spacing: 0.05em;
     color: #888888;
     cursor: pointer;
@@ -63,7 +72,19 @@ a {
 .filter-btn.active {
     color: #000000;
     text-decoration: underline;
-    text-underline-offset: 6px;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .filter-nav {
+        order: 3;
+        width: 100%;
+        padding-top: 0;
+    }
 }
 
 /* SECTION 1: FILM (2-COLUMN GRID) */
@@ -288,34 +309,17 @@ body.gallery-mode {
     height: 100vh;
 }
 
-/* Small text floating over the wall, no bar behind it */
+/* The header floats over the wall with no bar behind it */
 body.gallery-mode .header {
     position: fixed;
     inset: 0 0 auto;
-    padding: 0 12px;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 14px;
+    margin: 0;
     background: none;
     pointer-events: none;
 }
 
 body.gallery-mode .header > * {
     pointer-events: auto;
-    padding: 10px 0 14px;
-}
-
-body.gallery-mode .filter-nav {
-    gap: 16px;
-}
-
-body.gallery-mode .filter-btn {
-    font-size: 11px;
-    font-weight: 500;
-}
-
-body.gallery-mode .filter-btn.active {
-    text-underline-offset: 3px;
 }
 
 .gallery-room {
@@ -414,16 +418,6 @@ body.gallery-mode .filter-btn.active {
 }
 
 @media (max-width: 760px) {
-    body.gallery-mode .header {
-        flex-wrap: wrap;
-    }
-
-    body.gallery-mode .filter-nav {
-        order: 3;
-        width: 100%;
-        padding-top: 0;
-    }
-
     .gallery-hint .long {
         display: none;
     }
