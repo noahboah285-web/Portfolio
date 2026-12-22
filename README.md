@@ -10,6 +10,8 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | --- | --- |
 | Home (hover / auto-playing video previews) | `index.html`, `style.css` |
 | All work | `works.html`, `works-style.css` |
+| Photo gallery (an open book) | `photos.html`, `photos-style.css`, `photos.js` |
+| Adding photos (private tool) | `add-photos.html`, `add-photos.css`, `add-photos.js` |
 | Engineering portfolio | `engineering.html` |
 | Individual projects | `projects/*.html`, `projects/project-style.css` |
 
@@ -18,6 +20,7 @@ Media lives in `assets/`:
 - `assets/videos/<project>/` holds the project clips. Clips are 1080p H.264 with "fast start" enabled so they begin playing before they finish downloading.
 - Files ending in `_low.mp4` are small 540p copies used by the home page so previews start instantly.
 - `assets/images/graphics/` holds the graphic design pieces as JPGs.
+- `assets/images/photos/` holds the gallery photos. `photos.json` lists them in order.
 - `assets/Assembly_gltf/` and `assets/Pressure_Vessel/` hold the 3D models for the engineering pages.
 
 ## Preview locally
@@ -29,6 +32,12 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Adding photos to the gallery
+
+Open [noahliportfolio.com/add-photos.html](https://noahliportfolio.com/add-photos.html). The first visit on each device asks for a GitHub key: a fine-grained personal access token limited to this repository, with Contents set to read and write. After that, choose photos and press Publish.
+
+The page shrinks each photo and removes its location data before uploading. It is not linked from the site, and it can't change anything without the key. Removing a photo takes it off the site, but it stays in this repository's public history.
 
 ## Adding a new video
 

@@ -1,0 +1,194 @@
+/* Add photos: a private tool page, linked from nowhere on the site. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font: 16px/1.5 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #111111;
+    background: #ffffff;
+    padding-bottom: 96px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header,
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+#setup ol {
+    margin: 16px 0 24px 20px;
+}
+
+#setup li {
+    margin-bottom: 8px;
+}
+
+#key-form {
+    display: grid;
+    gap: 8px;
+    max-width: 420px;
+}
+
+input[type=password],
+.photos input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #8a8a8a;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+}
+
+button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+button:disabled {
+    color: #8a8a8a;
+    text-decoration: none;
+    cursor: default;
+}
+
+.main-btn {
+    padding: 0 24px;
+    background: #111111;
+    color: #ffffff;
+}
+
+.main-btn:disabled {
+    background: #dddddd;
+    color: #666666;
+}
+
+:focus-visible,
+.drop:focus-within {
+    outline: 2px solid #2450a4;
+    outline-offset: 2px;
+}
+
+.drop {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+    border: 2px dashed #8a8a8a;
+    cursor: pointer;
+}
+
+.drop.over {
+    background: #eef2fb;
+    border-color: #2450a4;
+}
+
+.drop input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.note {
+    margin: 12px 0 24px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.photos {
+    list-style: none;
+}
+
+.photos li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 4px 16px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid #dddddd;
+}
+
+.photos img {
+    grid-row: span 2;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    background: #eeeeee;
+}
+
+.photos .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: -12px;
+    font-size: 14px;
+}
+
+.photos .new {
+    margin-left: auto;
+    color: #2450a4;
+    font-weight: 500;
+}
+
+footer {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px max(16px, calc(50% - 364px));
+    background: #ffffff;
+    border-top: 1px solid #dddddd;
+}
+
+#status {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+#status.bad {
+    color: #b3261e;
+}

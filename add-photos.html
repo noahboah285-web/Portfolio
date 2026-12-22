@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add photos</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <!-- This page holds a GitHub key, so it may only run its own script and only talk to GitHub. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="add-photos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Add photos</h1>
+        <a href="photos.html">View gallery</a>
+    </header>
+
+    <main>
+        <!-- Step 1: shown until a key is saved in this browser -->
+        <section id="setup" hidden>
+            <h2>Connect this browser once</h2>
+            <p>This page needs a key from your GitHub account to change the site. The key stays in this browser and is only sent to GitHub.</p>
+            <ol>
+                <li><a id="key-link" target="_blank" rel="noopener noreferrer">Open the key page on GitHub</a> and sign in.</li>
+                <li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then pick <b>Portfolio</b>.</li>
+                <li>Under <b>Permissions</b>, check that <b>Contents</b> is set to <b>Read and write</b>. If it isn't there, add it.</li>
+                <li>Press <b>Generate token</b>, copy it, and paste it here.</li>
+            </ol>
+            <form id="key-form">
+                <label for="key">GitHub key</label>
+                <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+                <button type="submit" class="main-btn">Connect</button>
+            </form>
+        </section>
+
+        <!-- Step 2: the photos -->
+        <section id="editor" hidden>
+            <label class="drop" id="drop" for="files">
+                <span><b>Choose photos</b> or drop them here</span>
+                <input id="files" type="file" accept="image/*" multiple>
+            </label>
+            <p class="note">Photos are made smaller and their location data is removed before they leave this device. The site's files are public, so only add photos you're happy for anyone to see.</p>
+            <ol class="photos" id="photos"></ol>
+            <p class="note" id="none" hidden>No photos yet.</p>
+        </section>
+    </main>
+
+    <footer id="bar" hidden>
+        <p id="status" role="status"></p>
+        <button type="button" id="forget">Disconnect</button>
+        <button type="button" id="publish" class="main-btn" disabled>Publish</button>
+    </footer>
+
+    <script src="add-photos.js"></script>
+</body>
+</html>
