@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=11">
+    <link rel="stylesheet" href="works-style.css?v=12">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -47,7 +47,8 @@
 
     <!-- =========================================
          SECTION 1: FILM (GALLERY WALL)
-         The frames are drawn by the script at the
+         The frames, and the scrolling list shown on
+         phones, are drawn by the script at the
          bottom from the `films` list.
     ========================================== -->
     <section id="section-film" class="works-section gallery">
@@ -55,6 +56,8 @@
             <div class="gallery-wall" id="gallery-wall"></div>
         </div>
         <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · click a film</div>
+        <!-- Phones get a plain scrolling list instead of the wall -->
+        <div class="film-list" id="film-list"></div>
     </section>
 
     <!-- =========================================
@@ -227,6 +230,12 @@
                 </div>
                 <div class="wall-label"><b>${f.title}</b><span>${f.year}</span></div>
             </div>`).join('');
+
+        document.getElementById('film-list').innerHTML = films.map(f => `
+            <a class="film-item" href="${f.url}">
+                <img src="assets/images/film-stills/${f.still}.jpg" alt="${f.title}" loading="lazy">
+                <span class="film-cap">${f.title}<span>${f.year}</span></span>
+            </a>`).join('');
 
         // Pan and zoom. You can zoom out until the whole cluster fits.
         let s = 1, tx = 0, ty = 0;
