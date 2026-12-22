@@ -11,12 +11,14 @@ body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #f7f7f7;
     color: #111111;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh; /* Phones: stop above the browser's address bar so the links stay tappable */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 24px;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto; /* Only scrolls when the text is taller than the screen */
     position: relative; /* REQUIRED for centering the video container */
     -webkit-font-smoothing: antialiased;
 }
