@@ -281,28 +281,47 @@ a {
 
 /* =========================================
    SECTION 1: FILM GALLERY WALL
+   Minimal: plain white, no shadows or lighting, small text.
 ========================================= */
 body.gallery-mode {
     overflow: hidden;
     height: 100vh;
 }
 
+/* Small text floating over the wall, no bar behind it */
 body.gallery-mode .header {
     position: fixed;
     inset: 0 0 auto;
-    padding: 24px 24px 40px;
-    background: linear-gradient(rgba(247, 247, 245, 0.96) 55%, rgba(247, 247, 245, 0));
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    background: none;
     pointer-events: none;
 }
 
 body.gallery-mode .header > * {
     pointer-events: auto;
+    padding: 10px 0 14px;
+}
+
+body.gallery-mode .filter-nav {
+    gap: 16px;
+}
+
+body.gallery-mode .filter-btn {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+body.gallery-mode .filter-btn.active {
+    text-underline-offset: 3px;
 }
 
 .gallery-room {
     position: fixed;
     inset: 0;
-    background: linear-gradient(#fbfbfa, #f3f3f1);
+    background: #ffffff;
     cursor: grab;
     touch-action: none;
     user-select: none;
@@ -314,7 +333,6 @@ body.gallery-mode .header > * {
     cursor: grabbing;
 }
 
-/* White cube wall. The room carries the colour, so the wall blends in at any zoom. */
 .gallery-wall {
     position: absolute;
     left: 0;
@@ -327,38 +345,16 @@ body.gallery-mode .header > * {
     cursor: pointer;
 }
 
-/* Track light wash above each film */
-.gallery-wall .piece::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -180px;
-    width: 150%;
-    height: calc(100% + 240px);
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse 42% 62% at 50% 22%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 72%);
-    pointer-events: none;
-    z-index: -1;
-}
-
 .gallery-wall .frame {
     position: relative;
     width: 100%;
     height: 100%;
-    background: #000000;
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 22px 30px -22px rgba(0, 0, 0, 0.35);
-    transition: transform 0.4s, box-shadow 0.4s;
-}
-
-.gallery-wall .piece:hover .frame,
-.gallery-wall .piece:focus-visible .frame {
-    transform: translateY(-3px);
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 34px 40px -24px rgba(0, 0, 0, 0.4);
+    background: #f2f2f2;
 }
 
 .gallery-wall .piece:focus-visible {
     outline: 2px solid #111111;
-    outline-offset: 14px;
+    outline-offset: 8px;
 }
 
 .gallery-wall .frame img,
@@ -382,24 +378,24 @@ body.gallery-mode .header > * {
     opacity: 1;
 }
 
-/* Labels printed straight on the wall */
+/* One small line under each film */
 .wall-label {
     position: absolute;
     left: 0;
-    top: calc(100% + 18px);
-    font-size: 17px;
-    line-height: 1.35;
+    top: calc(100% + 8px);
+    font-size: 15px;
+    line-height: 1.3;
     white-space: nowrap;
-    color: #141414;
+    color: #111111;
 }
 
 .wall-label b {
-    display: block;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .wall-label span {
-    color: #8a8a86;
+    color: #9a9a9a;
+    margin-left: 8px;
 }
 
 .gallery-wall .piece:hover .wall-label b {
@@ -409,31 +405,23 @@ body.gallery-mode .header > * {
 
 .gallery-hint {
     position: fixed;
-    left: 24px;
-    bottom: 38px;
+    left: 12px;
+    bottom: 10px;
     z-index: 20;
-    font-size: 13px;
-    color: #141414;
+    font-size: 11px;
+    line-height: 14px;
+    color: #9a9a9a;
 }
-
-
 
 @media (max-width: 760px) {
     body.gallery-mode .header {
         flex-wrap: wrap;
-        padding: 16px 16px 32px;
     }
 
     body.gallery-mode .filter-nav {
         order: 3;
         width: 100%;
-        gap: 16px;
-        margin-top: 12px;
-    }
-
-    .gallery-hint {
-        left: 16px;
-        bottom: 22px;
+        padding-top: 0;
     }
 
     .gallery-hint .long {
@@ -442,7 +430,6 @@ body.gallery-mode .header > * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .gallery-wall .frame,
     .gallery-wall .frame video {
         transition: none;
     }
