@@ -84,6 +84,40 @@
         if (e.key === 'Tab') e.preventDefault();
     });
 
+    // ---------- Hidden video ----------
+    // One click on 부산 plays it, with sound. It closes itself at the end.
+    function playClip() {
+        const video = $('clip-video');
+        $('clip').hidden = false;
+        $('clip-close').focus({ preventScroll: true });
+        if (window.setCursorLabel) window.setCursorLabel('Close');
+        video.currentTime = 0;
+        // Refused with sound (some phone settings): play it silently instead.
+        video.muted = false;
+        video.play().catch(e => {
+            if (e.name !== 'NotAllowedError' || $('clip').hidden) return;
+            video.muted = true;
+            video.play().catch(() => {});
+        });
+    }
+
+    function closeClip() {
+        if ($('clip').hidden) return;
+        $('clip-video').pause();
+        $('clip').hidden = true;
+        $('busan').focus({ preventScroll: true });
+        if (window.setCursorLabel) window.setCursorLabel('View');
+    }
+
+    $('busan').addEventListener('click', playClip);
+    $('clip').addEventListener('click', closeClip);
+    $('clip-video').addEventListener('ended', closeClip);
+    addEventListener('keydown', e => {
+        if ($('clip').hidden) return;
+        if (e.key === 'Escape') closeClip();
+        if (e.key === 'Tab') e.preventDefault();
+    });
+
     // ---------- Scrolling ----------
     // The small text at the top is black on white paper and light photos, white on dark photos.
     const labels = [...document.querySelectorAll('.header > *')];

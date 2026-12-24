@@ -74,6 +74,23 @@ body {
     font-family: 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif;
 }
 
+/* 부산 plays a hidden video, so it looks just like its neighbours. The padding makes it easier to tap. */
+.places button {
+    margin: -10px -5px;
+    padding: 10px 5px;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.places button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
 .header a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -257,6 +274,14 @@ body {
     max-width: 100%;
     max-height: calc(100vh - 80px);
     max-height: calc(100dvh - 80px);
+}
+
+.enlarged video {
+    display: block;
+    width: min(100%, calc((100vh - 80px) * 16 / 9));
+    width: min(100%, calc((100dvh - 80px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: #111111;
 }
 
 .enlarged-bar {
