@@ -346,6 +346,7 @@ body.gallery-mode .header > * {
 
 .gallery-wall .piece {
     position: absolute;
+    transform-origin: 50% 0; /* hangs from a nail, for the shake easter egg */
     cursor: pointer;
 }
 
