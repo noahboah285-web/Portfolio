@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=12">
+    <link rel="stylesheet" href="works-style.css?v=13">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -217,6 +217,10 @@
         const room = document.getElementById('gallery-room');
         const wall = document.getElementById('gallery-wall');
         const BEZEL = 0, W = 2240, H = 1280;
+        // Easter egg: a photo gallery link hidden far past the bottom-right of the cluster.
+        // It starts off screen, so you only find it by dragging the wall that way.
+        const EGG_X = W + 900, EGG_Y = H + 650;
+        const EW = EGG_X + 260, EH = EGG_Y + 160;
         const hung = films.map(f => ({ ...f, left: f.x, top: f.y }));
         wall.style.width = W + 'px';
         wall.style.height = H + 'px';
@@ -229,7 +233,8 @@
                     <video src="${f.video}" muted loop playsinline preload="none"></video>
                 </div>
                 <div class="wall-label"><b>${f.title}</b><span>${f.year}</span></div>
-            </div>`).join('');
+            </div>`).join('') + `
+            <a class="wall-egg" href="photos.html" style="left:${EGG_X}px;top:${EGG_Y}px">Photos</a>`;
 
         document.getElementById('film-list').innerHTML = films.map(f => `
             <a class="film-item" href="${f.url}">
@@ -246,8 +251,8 @@
             return Math.min(slack, Math.max(view - size - slack, t));
         };
         const apply = () => {
-            tx = clampAxis(tx, innerWidth, W * s);
-            ty = clampAxis(ty, innerHeight, H * s);
+            tx = clampAxis(tx, innerWidth, EW * s);
+            ty = clampAxis(ty, innerHeight, EH * s);
             wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
         };
         const zoomAt = (f, cx, cy) => {
@@ -299,6 +304,8 @@
             const wasClick = moved < 6 && pts.size === 1;
             release(e);
             if (!wasClick) return;
+            const hits = document.elementsFromPoint(e.clientX, e.clientY);
+            if (hits.some(n => n.classList && n.classList.contains('wall-egg'))) { window.location.href = 'photos.html'; return; }
             const piece = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains('piece'));
             if (piece) openFilm(+piece.dataset.i);
         });
