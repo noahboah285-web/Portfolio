@@ -20,6 +20,7 @@ Media lives in `assets/`:
 - `assets/videos/<project>/` holds the project clips. Clips are 1080p H.264 with "fast start" enabled so they begin playing before they finish downloading.
 - Files ending in `_low.mp4` are small 540p copies used by the home page so previews start instantly.
 - `assets/images/graphics/` holds the graphic design pieces as JPGs.
+- `assets/videos/photos/busan.mp4` is the hidden video that plays when you click 부산 on the photo gallery.
 - `assets/images/photos/` holds the gallery photos. `photos.json` lists them in order.
 - `assets/Assembly_gltf/` and `assets/Pressure_Vessel/` hold the 3D models for the engineering pages.
 

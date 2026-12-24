@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="photos-style.css?v=3">
+    <link rel="stylesheet" href="photos-style.css?v=4">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -32,7 +32,7 @@
         <ul class="places" aria-label="Places in these photos">
             <li lang="zh-Hans">上海</li>
             <li lang="zh-Hans">北京</li>
-            <li lang="ko">부산</li>
+            <li lang="ko"><button type="button" id="busan">부산</button></li>
             <li lang="ko">서울</li>
             <li>Vancouver</li>
         </ul>
@@ -57,7 +57,16 @@
         </div>
     </div>
 
-    <script src="photos.js?v=3"></script>
+    <!-- Hidden extra: clicking 부산 at the top plays this -->
+    <div class="enlarged" id="clip" role="dialog" aria-modal="true" aria-label="Busan video" hidden>
+        <video id="clip-video" src="assets/videos/photos/busan.mp4" playsinline preload="none"></video>
+        <div class="enlarged-bar">
+            <span lang="ko">부산</span>
+            <button type="button" id="clip-close">Close</button>
+        </div>
+    </div>
+
+    <script src="photos.js?v=4"></script>
     <script src="cursor.js?v=3"></script>
 </body>
 </html>
