@@ -407,6 +407,21 @@ body.gallery-mode .header > * {
     text-underline-offset: 3px;
 }
 
+/* Hidden photo gallery link, far out on the wall */
+.wall-egg {
+    position: absolute;
+    font-size: 15px;
+    line-height: 1.3;
+    color: #111111;
+    white-space: nowrap;
+}
+
+.wall-egg:hover,
+.wall-egg:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .gallery-hint {
     position: fixed;
     left: 12px;
