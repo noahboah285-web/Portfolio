@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=13">
+    <link rel="stylesheet" href="works-style.css?v=14">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -271,6 +271,69 @@
             zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
         }, { passive: false });
 
+        // Easter egg: shake the wall. Dragging quickly back and forth knocks the frames crooked;
+        // once the shaking stops they swing back level, one after another.
+        const SHAKE_STROKE = 50;   // px the pointer must travel one way for it to count
+        const SHAKE_TIME = 320;    // ms: a slower stroke than this is ordinary dragging
+        const SHAKE_TURNS = 3;     // quick changes of direction in a row before anything moves
+        const MAX_TILT = 5;        // degrees, for the smallest frame; bigger ones tilt less
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const smallest = Math.min(...films.map(f => f.w));
+        const tilts = [...wall.querySelectorAll('.piece')].map((el, i) => (
+            { el, max: MAX_TILT * Math.sqrt(smallest / films[i].w), angle: 0, speed: 0, rest: 0, levelAt: 0 }));
+        let swinging = 0, swungAt = 0;
+
+        function swing(now) {
+            // Small fixed steps keep the spring steady on any refresh rate.
+            const steps = Math.min(12, Math.max(1, Math.round((now - swungAt) / 4)));
+            swungAt = now;
+            let busy = false;
+            tilts.forEach(p => {
+                if (p.rest && now > p.levelAt) p.rest = 0;
+                for (let n = 0; n < steps; n++) {
+                    p.speed += ((p.rest - p.angle) * 110 - p.speed * 5) * 0.004;
+                    p.angle += p.speed * 0.004;
+                }
+                if (p.rest || Math.abs(p.angle) > 0.02 || Math.abs(p.speed) > 0.2) {
+                    busy = true;
+                    p.el.style.transform = `rotate(${p.angle.toFixed(3)}deg)`;
+                } else {
+                    p.angle = p.speed = 0;
+                    p.el.style.transform = '';
+                }
+            });
+            swinging = busy ? requestAnimationFrame(swing) : 0;
+        }
+
+        function knock() {
+            if (calm.matches) return;
+            const now = performance.now();
+            tilts.forEach(p => {
+                p.rest = p.max * (0.45 + Math.random() * 0.55) * (Math.random() < 0.5 ? -1 : 1);
+                p.levelAt = now + 700 + Math.random() * 700;
+            });
+            if (!swinging) { swungAt = now; swinging = requestAnimationFrame(swing); }
+        }
+
+        // Follows the drag along one axis and calls knock() on each quick turn once there are enough in a row.
+        function shakeAxis() {
+            let dir, from, far, fromT, farT, turns;
+            return {
+                start(v, t) { dir = 0; from = far = v; fromT = farT = t; turns = 0; },
+                move(v, t) {
+                    if (!dir) { if (v !== from) { dir = Math.sign(v - from); far = v; farT = t; } return; }
+                    if ((v - far) * dir >= 0) { if (v !== far) { far = v; farT = t; } return; }
+                    if (Math.abs(v - far) < 8) return;   // ignore a wobble of the hand
+                    const quick = Math.abs(far - from) >= SHAKE_STROKE && farT - fromT <= SHAKE_TIME && t - farT <= SHAKE_TIME;
+                    turns = quick ? turns + 1 : 0;
+                    dir = -dir; from = far; fromT = farT; far = v; farT = t;
+                    if (turns >= SHAKE_TURNS) knock();
+                }
+            };
+        }
+        const shakeX = shakeAxis(), shakeY = shakeAxis();
+        const shakeStart = e => { shakeX.start(e.clientX, e.timeStamp); shakeY.start(e.clientY, e.timeStamp); };
+
         const pts = new Map();
         let moved = 0, last = null, pinch = 0;
         room.addEventListener('pointerdown', e => {
@@ -278,6 +341,7 @@
             room.setPointerCapture(e.pointerId);
             pts.set(e.pointerId, [e.clientX, e.clientY]);
             moved = 0; last = [e.clientX, e.clientY];
+            shakeStart(e);
             if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
             room.classList.add('drag');
         });
@@ -286,11 +350,12 @@
             pts.set(e.pointerId, [e.clientX, e.clientY]);
             if (pts.size === 2) {
                 const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-                zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 99; return;
+                zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 99; shakeStart(e); return;
             }
             const dx = e.clientX - last[0], dy = e.clientY - last[1];
             last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
             tx += dx; ty += dy; apply();
+            shakeX.move(e.clientX, e.timeStamp); shakeY.move(e.clientY, e.timeStamp);
         });
         const release = e => {
             pts.delete(e.pointerId);
