@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="project-style.css">
+    <link rel="stylesheet" href="project-style.css?v=2">
     <link rel="stylesheet" href="../cursor.css?v=2">
 </head>
 <body>
@@ -62,18 +62,19 @@
         <!-- RIGHT COLUMN: Scrolling Video/Image Feed -->
         <main class="project-gallery">
             <div class="media-item">
-                <video src="../assets/videos/angel/angel c1_1_1.mp4" autoplay muted loop playsinline preload="auto"></video>
+                <video src="../assets/videos/angel/angel c1_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
             </div>
             <div class="media-item">
-                <video src="../assets/videos/angel/angel c2_1_1.mp4" autoplay muted loop playsinline preload="auto"></video>
+                <video src="../assets/videos/angel/angel c2_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
             </div>
             <div class="media-item">
-                <video src="../assets/videos/angel/angel c3_1_1.mp4" autoplay muted loop playsinline preload="auto"></video>
+                <video src="../assets/videos/angel/angel c3_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
             </div>
         </main>
 
     </div>
 
+    <script src="../lazy-video.js"></script>
     <script src="../cursor.js?v=2"></script>
 </body>
 </html>
