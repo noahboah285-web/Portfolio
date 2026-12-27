@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=18">
+    <link rel="stylesheet" href="works-style.css?v=19">
     <link rel="stylesheet" href="home-link.css">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
@@ -226,25 +226,25 @@
         // below, and the phone-only blocks in the markup).
         // Where each cluster sits on the wall (its top-left corner) and how big it is.
         const clusters = {
-            film: { left: 0, top: 900, w: 2780, h: 1620 },
-            editing: { left: 3900, top: 0, w: 2440, h: 1520 },
-            design: { left: 2500, top: 3150, w: 2540, h: 1580 }
+            film: { left: 0, top: 1100, w: 2240, h: 1280 },
+            editing: { left: 4200, top: 0, w: 2440, h: 1280 },
+            design: { left: 2600, top: 3300, w: 2240, h: 1280 }
         };
         const WALL_W = Math.max(...Object.values(clusters).map(c => c.left + c.w));
         const WALL_H = Math.max(...Object.values(clusters).map(c => c.top + c.h));
         const centreOf = c => [c.left + c.w / 2, c.top + c.h / 2];
         const films = [
-            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 120, y: 260, w: 460, h: 345 },
-            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 820, y: 90, w: 680, h: 510 },
-            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1820, y: 330, w: 500, h: 281 },
-            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 300, y: 1000, w: 380, h: 285 },
-            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 2180, y: 1060, w: 460, h: 259 },
-            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 1080, y: 1180, w: 520, h: 293 }
+            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 160, w: 440, h: 330 },
+            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 280, w: 640, h: 480 },
+            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 160, w: 480, h: 270 },
+            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 580, w: 380, h: 285 },
+            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 550, w: 440, h: 248 },
+            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 870, w: 460, h: 259 }
         ];
         const reels = [
-            { title: 'VFX', still: 'heist', video: 'assets/videos/edits/HEIST FINAL CUT_1.mp4', x: 140, y: 200, w: 640, h: 360 },
-            { title: 'Motion Graphics', still: 'motion', video: 'assets/videos/edits/final_1.mp4', x: 1160, y: 520, w: 600, h: 338 },
-            { title: 'Video Editing', still: 'reel', video: 'assets/videos/edits/mvshowreel_1.mp4', x: 380, y: 1040, w: 560, h: 315 }
+            { title: 'VFX', still: 'heist', video: 'assets/videos/edits/HEIST FINAL CUT_1.mp4', x: 300, y: 180, w: 640, h: 360 },
+            { title: 'Motion Graphics', still: 'motion', video: 'assets/videos/edits/final_1.mp4', x: 1040, y: 320, w: 600, h: 338 },
+            { title: 'Video Editing', still: 'reel', video: 'assets/videos/edits/mvshowreel_1.mp4', x: 500, y: 700, w: 560, h: 315 }
         ];
         const credits = [
             ['Yung Bambi', 'TORO', 'https://www.youtube.com/watch?v=9Z1qNGOzgLw'],
@@ -253,12 +253,12 @@
             ['6lennyboy', 'WIDE AWAKE (ft. Jett)', 'https://www.youtube.com/watch?v=9NfJc-1VLHI']
         ];
         const posters = [
-            { title: 'Arisa / Yuta', file: 'arisa yuta', x: 160, y: 300, w: 320, h: 400 },
-            { title: 'Yuta / Maya', file: 'Yuta Maya', x: 760, y: 120, w: 360, h: 480 },
-            { title: 'Jason Robertson', file: 'Jason Robertson', x: 1460, y: 380, w: 320, h: 400 },
-            { title: 'Seo Chae', file: 'seo chae', x: 2100, y: 150, w: 280, h: 350 },
-            { title: 'Chen Jia', file: 'chen jia', x: 420, y: 1000, w: 280, h: 350 },
-            { title: 'J. Lin', file: 'jlin', x: 1180, y: 1100, w: 280, h: 350 }
+            { title: 'Arisa / Yuta', file: 'arisa yuta', x: 380, y: 220, w: 320, h: 400 },
+            { title: 'Yuta / Maya', file: 'Yuta Maya', x: 800, y: 140, w: 360, h: 480 },
+            { title: 'Jason Robertson', file: 'Jason Robertson', x: 1260, y: 200, w: 320, h: 400 },
+            { title: 'Seo Chae', file: 'seo chae', x: 1680, y: 320, w: 280, h: 350 },
+            { title: 'Chen Jia', file: 'chen jia', x: 480, y: 700, w: 280, h: 350 },
+            { title: 'J. Lin', file: 'jlin', x: 1000, y: 700, w: 280, h: 350 }
         ];
 
         // Hangs pieces on the wall and makes it draggable, zoomable and shakeable.
@@ -493,11 +493,11 @@
                     open: () => { viewerImg.src = `assets/images/graphics/${p.file}.jpg`; viewerImg.alt = p.title; viewer.hidden = false; } }))
             ],
             extra: `
-                <div class="wall-text" style="left:${ed.left + 1880}px;top:${ed.top + 1120}px;width:420px">
+                <div class="wall-text" style="left:${ed.left + 1720}px;top:${ed.top + 240}px;width:420px">
                     <p class="wall-text-title">Music video edits</p>
                     ${credits.map(c => `<p>${c[0]}, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]} ↗</a><span>2025</span></p>`).join('')}
                 </div>
-                <div class="wall-text" style="left:${de.left + 1800}px;top:${de.top + 1050}px;width:440px">
+                <div class="wall-text" style="left:${de.left + 1400}px;top:${de.top + 800}px;width:440px">
                     <p class="wall-text-title">Noah Li</p>
                     <p><a href="mailto:znlxins@gmail.com">znlxins@gmail.com</a></p>
                     <p><a href="https://www.instagram.com/shuttledesigns/" target="_blank" rel="noopener">Instagram ↗</a></p>
