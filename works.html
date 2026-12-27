@@ -273,9 +273,10 @@
                 </div>`).join('') + extra;
             const els = [...wall.querySelectorAll('.piece')];
 
-            // Pan and zoom. You can zoom out until the whole cluster fits.
+            // Pan and zoom.
             let s = 1, tx = 0, ty = 0;
-            const minScale = () => Math.min(innerWidth / 1800, innerHeight / H);
+            // Zoom runs from far out (the whole wall is a small patch on screen) to close up on a detail.
+            const MIN_ZOOM = 0.08, MAX_ZOOM = 8;
             // You can drag past the art by up to 60% of the screen on every side, so the edges never feel like a wall.
             const clampAxis = (t, view, size) => {
                 const slack = view * 0.6;
@@ -287,7 +288,7 @@
                 wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
             };
             const zoomAt = (f, cx, cy) => {
-                const ns = Math.min(2.5, Math.max(minScale(), s * f));
+                const ns = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s * f));
                 tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
             };
             function reset() {
