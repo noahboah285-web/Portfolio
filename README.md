@@ -17,6 +17,8 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 
 The "← HOME" link in the top left corner is styled in one place, `home-link.css`, for All Work, the photo gallery and the film project pages.
 
+The pen scribble that appears under clickable text on hover is `scribble.js`, loaded by every page except the photo tool. Its speed and thickness are set at the top of the file.
+
 Media lives in `assets/`:
 
 - `assets/videos/<project>/` holds the project clips. Clips are 1080p H.264 with "fast start" enabled so they begin playing before they finish downloading.

@@ -192,10 +192,6 @@ body {
     transition: opacity 0.2s ease;
 }
 
-.work-item:hover {
-    opacity: 0.6; /* Keeps subtle hover dimming */
-}
-
 .work-item.static {
     color: #ffffff;
 }
