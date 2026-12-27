@@ -379,8 +379,13 @@ body.gallery-mode .header > * {
     transition: opacity 0.3s;
 }
 
-.gallery-wall .piece.playing video {
+.gallery-wall .piece.playing video,
+.gallery-wall .piece.autoplay video {
     opacity: 1;
+}
+
+.gallery-wall .piece.autoplay {
+    cursor: inherit;
 }
 
 /* One small line under each film */

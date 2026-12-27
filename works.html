@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=15">
+    <link rel="stylesheet" href="works-style.css?v=16">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -64,7 +64,7 @@
         <div class="gallery-room" id="editing-room">
             <div class="gallery-wall" id="editing-wall"></div>
         </div>
-        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · hover a reel to play it</div>
+        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> </div>
 
         <!-- Phones keep this plain layout instead of the wall -->
         <div class="editing-split-container phone-only">
@@ -263,11 +263,11 @@
             wall.style.width = W + 'px';
             wall.style.height = H + 'px';
             wall.innerHTML = pieces.map((p, i) => `
-                <div class="piece" tabindex="0" role="button" aria-label="${p.title}" data-i="${i}"
+                <div class="piece${p.autoplay ? ' autoplay' : ''}" ${p.autoplay ? '' : 'tabindex="0" role="button"'} aria-label="${p.title}" data-i="${i}"
                      style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px">
                     <div class="frame">
                         <img src="${p.still}" alt="" draggable="false">
-                        ${p.video ? `<video src="${p.video}" muted loop playsinline preload="none"></video>` : ''}
+                        ${p.video ? `<video src="${p.video}" ${p.autoplay ? 'data-lazy ' : ''}muted loop playsinline preload="none"></video>` : ''}
                     </div>
                     ${p.label ? `<div class="wall-label">${p.label}</div>` : ''}
                 </div>`).join('') + extra;
@@ -407,13 +407,15 @@
                     else window.location.href = link.href;
                     return;
                 }
-                const piece = hits.find(n => n.classList && n.classList.contains('piece'));
+                const piece = hits.find(n => n.classList && n.classList.contains('piece') && !n.classList.contains('autoplay'));
                 if (piece) onOpen(+piece.dataset.i, piece);
             });
             room.addEventListener('pointercancel', release);
 
             // Hover a piece with a video to play it (mouse only), Enter opens it.
+            // Autoplay pieces just loop on their own (lazy-video.js plays them while on screen).
             els.forEach((piece, i) => {
+                if (piece.classList.contains('autoplay')) return;
                 const video = piece.querySelector('video');
                 if (video) {
                     piece.addEventListener('pointerenter', e => {
@@ -449,22 +451,17 @@
             onOpen: i => { window.location.href = films[i].url; }
         });
 
-        // Video editing wall. Hover a reel to play it; clicking it turns the sound on.
+        // Video editing wall. The reels loop on their own, muted.
         const editingWall = hangWall({
             room: document.getElementById('editing-room'),
             wall: document.getElementById('editing-wall'),
-            pieces: reels.map(r => ({ ...r, still: `assets/images/edit-stills/${r.still}.jpg`, label: `<b>${r.title}</b>` })),
+            pieces: reels.map(r => ({ ...r, still: `assets/images/edit-stills/${r.still}.jpg`, label: `<b>${r.title}</b>`, autoplay: true })),
             extra: `
                 <div class="wall-text" style="left:1720px;top:240px;width:420px">
                     <p class="wall-text-title">Music video edits</p>
                     ${credits.map(c => `<p>${c[0]}, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]} ↗</a><span>2025</span></p>`).join('')}
                 </div>`,
-            onOpen: (i, piece) => {
-                const video = piece.querySelector('video');
-                video.muted = !video.muted;
-                video.preload = 'auto';
-                video.play().then(() => piece.classList.add('playing')).catch(() => {});
-            }
+            onOpen: () => {}
         });
 
         // Graphic design wall. Clicking a poster shows it large.
@@ -512,6 +509,6 @@
         }
     </script>
     <script src="lazy-video.js"></script>
-    <script src="cursor.js?v=2"></script>
+    <script src="cursor.js?v=4"></script>
 </body>
 </html>
