@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=17">
+    <link rel="stylesheet" href="works-style.css?v=18">
     <link rel="stylesheet" href="home-link.css">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
@@ -221,29 +221,30 @@
 
         // 2. Gallery Wall
         // On desktop all the work hangs on one wall you drag and zoom around, in three clusters
-        // side by side. Inside each cluster x and y place a piece's top-left corner and w and h
-        // are its size, in wall pixels. Phones get plain layouts instead (the film list below,
-        // and the phone-only blocks in the markup).
-        const W = 2240, H = 1280;    // the size of one cluster
-        // Where each cluster starts along the wall, and the x inside it to centre on.
+        // scattered across it. Inside each cluster x and y place a piece's top-left corner and
+        // w and h are its size, in wall pixels. Phones get plain layouts instead (the film list
+        // below, and the phone-only blocks in the markup).
+        // Where each cluster sits on the wall (its top-left corner) and how big it is.
         const clusters = {
-            film: { left: 0, centre: 1120 },
-            editing: { left: 2700, centre: 1220 },
-            design: { left: 5400, centre: 1170 }
+            film: { left: 0, top: 900, w: 2780, h: 1620 },
+            editing: { left: 3900, top: 0, w: 2440, h: 1520 },
+            design: { left: 2500, top: 3150, w: 2540, h: 1580 }
         };
-        const WALL_W = clusters.design.left + W;
+        const WALL_W = Math.max(...Object.values(clusters).map(c => c.left + c.w));
+        const WALL_H = Math.max(...Object.values(clusters).map(c => c.top + c.h));
+        const centreOf = c => [c.left + c.w / 2, c.top + c.h / 2];
         const films = [
-            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 160, w: 440, h: 330 },
-            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 280, w: 640, h: 480 },
-            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 160, w: 480, h: 270 },
-            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 580, w: 380, h: 285 },
-            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 550, w: 440, h: 248 },
-            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 870, w: 460, h: 259 }
+            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 120, y: 260, w: 460, h: 345 },
+            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 820, y: 90, w: 680, h: 510 },
+            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1820, y: 330, w: 500, h: 281 },
+            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 300, y: 1000, w: 380, h: 285 },
+            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 2180, y: 1060, w: 460, h: 259 },
+            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 1080, y: 1180, w: 520, h: 293 }
         ];
         const reels = [
-            { title: 'VFX', still: 'heist', video: 'assets/videos/edits/HEIST FINAL CUT_1.mp4', x: 300, y: 180, w: 640, h: 360 },
-            { title: 'Motion Graphics', still: 'motion', video: 'assets/videos/edits/final_1.mp4', x: 1040, y: 320, w: 600, h: 338 },
-            { title: 'Video Editing', still: 'reel', video: 'assets/videos/edits/mvshowreel_1.mp4', x: 500, y: 700, w: 560, h: 315 }
+            { title: 'VFX', still: 'heist', video: 'assets/videos/edits/HEIST FINAL CUT_1.mp4', x: 140, y: 200, w: 640, h: 360 },
+            { title: 'Motion Graphics', still: 'motion', video: 'assets/videos/edits/final_1.mp4', x: 1160, y: 520, w: 600, h: 338 },
+            { title: 'Video Editing', still: 'reel', video: 'assets/videos/edits/mvshowreel_1.mp4', x: 380, y: 1040, w: 560, h: 315 }
         ];
         const credits = [
             ['Yung Bambi', 'TORO', 'https://www.youtube.com/watch?v=9Z1qNGOzgLw'],
@@ -252,19 +253,19 @@
             ['6lennyboy', 'WIDE AWAKE (ft. Jett)', 'https://www.youtube.com/watch?v=9NfJc-1VLHI']
         ];
         const posters = [
-            { title: 'Arisa / Yuta', file: 'arisa yuta', x: 380, y: 220, w: 320, h: 400 },
-            { title: 'Yuta / Maya', file: 'Yuta Maya', x: 800, y: 140, w: 360, h: 480 },
-            { title: 'Jason Robertson', file: 'Jason Robertson', x: 1260, y: 200, w: 320, h: 400 },
-            { title: 'Seo Chae', file: 'seo chae', x: 1680, y: 320, w: 280, h: 350 },
-            { title: 'Chen Jia', file: 'chen jia', x: 480, y: 700, w: 280, h: 350 },
-            { title: 'J. Lin', file: 'jlin', x: 1000, y: 700, w: 280, h: 350 }
+            { title: 'Arisa / Yuta', file: 'arisa yuta', x: 160, y: 300, w: 320, h: 400 },
+            { title: 'Yuta / Maya', file: 'Yuta Maya', x: 760, y: 120, w: 360, h: 480 },
+            { title: 'Jason Robertson', file: 'Jason Robertson', x: 1460, y: 380, w: 320, h: 400 },
+            { title: 'Seo Chae', file: 'seo chae', x: 2100, y: 150, w: 280, h: 350 },
+            { title: 'Chen Jia', file: 'chen jia', x: 420, y: 1000, w: 280, h: 350 },
+            { title: 'J. Lin', file: 'jlin', x: 1180, y: 1100, w: 280, h: 350 }
         ];
 
         // Hangs pieces on the wall and makes it draggable, zoomable and shakeable.
         // extent is how far you can drag. Each piece's open() runs when it is clicked.
         function hangWall({ room, wall, pieces, extra = '', extent, onMove }) {
             wall.style.width = WALL_W + 'px';
-            wall.style.height = H + 'px';
+            wall.style.height = WALL_H + 'px';
             wall.innerHTML = pieces.map((p, i) => `
                 <div class="piece${p.autoplay ? ' autoplay' : ''}" ${p.autoplay ? '' : 'tabindex="0" role="button"'} aria-label="${p.title}" data-i="${i}"
                      style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px">
@@ -289,35 +290,36 @@
                 tx = clampAxis(tx, innerWidth, extent[0] * s);
                 ty = clampAxis(ty, innerHeight, extent[1] * s);
                 wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
-                onMove((innerWidth / 2 - tx) / s);
+                onMove((innerWidth / 2 - tx) / s, (innerHeight / 2 - ty) / s);
             };
             const zoomAt = (f, cx, cy) => {
                 const ns = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s * f));
                 tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
             };
-            // The view that frames one cluster.
+            // The view that frames one cluster: the whole cluster fits on screen, centred.
             function framing(name) {
-                const fs = Math.max(innerWidth / W, innerHeight / H);
-                const c = clusters[name];
-                return { s: fs, tx: innerWidth / 2 - (c.left + c.centre) * fs, ty: (innerHeight - H * fs) / 2 };
+                const c = clusters[name], [cx, cy] = centreOf(c);
+                return { s: Math.min(innerWidth / c.w, innerHeight / c.h), cx, cy };
             }
+            const place = (zoom, cx, cy) => { s = zoom; tx = innerWidth / 2 - cx * s; ty = innerHeight / 2 - cy * s; apply(); };
             const to = framing('film');
-            s = to.s; tx = to.tx; ty = to.ty;
-            apply();
+            place(to.s, to.cx, to.cy);
 
-            // Glide to a cluster, easing out.
+            // Glide to a cluster: pull back a little, travel across the wall, settle in.
             let gliding = 0;
             function glideTo(name) {
                 cancelAnimationFrame(gliding);
-                const from = { s, tx, ty }, end = framing(name);
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) { s = end.s; tx = end.tx; ty = end.ty; apply(); return; }
-                const start = performance.now(), TIME = 900;
+                const end = framing(name);
+                const from = { s, cx: (innerWidth / 2 - tx) / s, cy: (innerHeight / 2 - ty) / s };
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) { place(end.s, end.cx, end.cy); return; }
+                const dist = Math.hypot(end.cx - from.cx, end.cy - from.cy);
+                const dip = Math.min(0.55, dist / 8000);   // further away, pull back further
+                const start = performance.now(), TIME = dist > 100 ? 1300 : 600;
                 const step = now => {
-                    const k = Math.min(1, (now - start) / TIME), e = 1 - Math.pow(1 - k, 3);
-                    s = from.s + (end.s - from.s) * e;
-                    tx = from.tx + (end.tx - from.tx) * e;
-                    ty = from.ty + (end.ty - from.ty) * e;
-                    apply();
+                    const k = Math.min(1, (now - start) / TIME);
+                    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+                    const zoom = (from.s + (end.s - from.s) * e) * (1 - dip * Math.sin(Math.PI * e));
+                    place(zoom, from.cx + (end.cx - from.cx) * e, from.cy + (end.cy - from.cy) * e);
                     if (k < 1) gliding = requestAnimationFrame(step);
                 };
                 gliding = requestAnimationFrame(step);
@@ -472,11 +474,11 @@
         viewer.addEventListener('click', closeViewer);
         addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) closeViewer(); });
 
-        const at = (name, p) => ({ ...p, x: clusters[name].left + p.x });
-        const ed = clusters.editing.left, de = clusters.design.left;
+        const at = (name, p) => ({ ...p, x: clusters[name].left + p.x, y: clusters[name].top + p.y });
+        const ed = clusters.editing, de = clusters.design;
         // Easter egg: a photo gallery link hidden far past the bottom-right of the wall.
         // It starts off screen, so you only find it by dragging the wall that way.
-        const EGG_X = WALL_W + 900, EGG_Y = H + 650;
+        const EGG_X = WALL_W + 900, EGG_Y = WALL_H + 650;
         const wall = hangWall({
             room: document.getElementById('gallery-room'),
             wall: document.getElementById('gallery-wall'),
@@ -491,11 +493,11 @@
                     open: () => { viewerImg.src = `assets/images/graphics/${p.file}.jpg`; viewerImg.alt = p.title; viewer.hidden = false; } }))
             ],
             extra: `
-                <div class="wall-text" style="left:${ed + 1720}px;top:240px;width:420px">
+                <div class="wall-text" style="left:${ed.left + 1880}px;top:${ed.top + 1120}px;width:420px">
                     <p class="wall-text-title">Music video edits</p>
                     ${credits.map(c => `<p>${c[0]}, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]} ↗</a><span>2025</span></p>`).join('')}
                 </div>
-                <div class="wall-text" style="left:${de + 1400}px;top:800px;width:440px">
+                <div class="wall-text" style="left:${de.left + 1800}px;top:${de.top + 1050}px;width:440px">
                     <p class="wall-text-title">Noah Li</p>
                     <p><a href="mailto:znlxins@gmail.com">znlxins@gmail.com</a></p>
                     <p><a href="https://www.instagram.com/shuttledesigns/" target="_blank" rel="noopener">Instagram ↗</a></p>
@@ -504,11 +506,10 @@
                 <a class="wall-egg" href="photos.html" style="left:${EGG_X}px;top:${EGG_Y}px">Photos</a>`,
             extent: [EGG_X + 260, EGG_Y + 160],
             // The button for the cluster nearest the middle of the screen stays underlined as you drag.
-            onMove: x => {
+            onMove: (x, y) => {
                 if (!desktop.matches) return;
-                const near = Object.keys(clusters).reduce((a, b) =>
-                    Math.abs(clusters[a].left + clusters[a].centre - x) < Math.abs(clusters[b].left + clusters[b].centre - x) ? a : b);
-                markActive(near);
+                const d = name => { const [cx, cy] = centreOf(clusters[name]); return Math.hypot(cx - x, cy - y); };
+                markActive(Object.keys(clusters).reduce((a, b) => d(a) < d(b) ? a : b));
             }
         });
 
