@@ -49,6 +49,12 @@ ffmpeg -i input.mp4 -vf "scale='min(1920,iw)':-2" -c:v libx264 -preset slow -crf
   -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart output.mp4
 ```
 
+On the All Work and project pages, add the clip like this. `lazy-video.js` then loads and plays it only when it is about to come on screen. `width` and `height` are the clip's own size, so the page doesn't jump while it loads.
+
+```html
+<video src="output.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
+```
+
 For a home page preview, also make a `_low.mp4` copy next to it:
 
 ```sh
