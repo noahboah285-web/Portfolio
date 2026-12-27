@@ -46,6 +46,11 @@ a {
     padding: 10px 0 14px;
 }
 
+/* The home link brings its own padding (home-link.css) */
+.header > .nav-left {
+    padding: 0;
+}
+
 .filter-nav {
     display: flex;
     gap: 16px;

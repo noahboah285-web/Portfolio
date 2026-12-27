@@ -1,0 +1,13 @@
+/* The "← HOME" link in the top left corner: the same wording, size and place on
+   All Work, the photo gallery and every film project page. */
+.home-link {
+    display: inline-block;
+    padding: 10px 0 14px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    letter-spacing: 0.05em;
+    color: #111111;
+    text-decoration: none;
+}
