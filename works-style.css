@@ -423,6 +423,62 @@ body.gallery-mode .header > * {
     text-underline-offset: 3px;
 }
 
+/* Small text hung on the wall: the edit credits and the design contact */
+.wall-text {
+    position: absolute;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #111111;
+}
+
+.wall-text-title {
+    margin-bottom: 6px;
+}
+
+.wall-text span {
+    margin-left: 8px;
+    color: #9a9a9a;
+}
+
+.wall-text-body {
+    margin-top: 10px;
+    color: #9a9a9a;
+}
+
+.wall-text a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* One poster, large, over a white page */
+.wall-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 40px;
+    background: #ffffff;
+    cursor: zoom-out;
+}
+
+.wall-viewer[hidden] {
+    display: none;
+}
+
+.wall-viewer img {
+    max-width: calc(100vw - 80px);
+    max-height: calc(100vh - 80px);
+    display: block;
+}
+
+/* The plain layouts are for phones only; desktop has the walls */
+@media (min-width: 761px) {
+    .phone-only {
+        display: none !important;
+    }
+}
+
 .gallery-hint {
     position: fixed;
     left: 12px;

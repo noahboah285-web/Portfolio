@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=14">
+    <link rel="stylesheet" href="works-style.css?v=15">
     <link rel="stylesheet" href="cursor.css?v=2">
 </head>
 <body>
@@ -60,125 +60,147 @@
     <!-- =========================================
          SECTION 2: VIDEO EDITING
     ========================================== -->
-    <div id="section-editing" class="works-section editing-split-container hidden">
-        <aside class="editing-list-column">
-            <table class="editing-table">
-                <thead>
-                    <tr>
-                        <th>Client</th>
-                        <th>Project</th>
-                        <th class="text-right">Year</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Yung Bambi</td>
-                        <td><a href="https://www.youtube.com/watch?v=9Z1qNGOzgLw" target="_blank" rel="noopener">TORO ↗</a></td>
-                        <td class="text-right">2025</td>
-                    </tr>
-                    <tr>
-                        <td>HTP</td>
-                        <td><a href="https://www.youtube.com/watch?v=QHUf3i87vjg" target="_blank" rel="noopener">pour me up (official music video) ↗</a></td>
-                        <td class="text-right">2025</td>
-                    </tr>
-                    <tr>
-                        <td>HTP</td>
-                        <td><a href="https://www.youtube.com/watch?v=7ahweSbLUpg" target="_blank" rel="noopener">soul (official music video) ↗</a></td>
-                        <td class="text-right">2025</td>
-                    </tr>
-                    <tr>
-                        <td>6lennyboy</td>
-                        <td><a href="https://www.youtube.com/watch?v=9NfJc-1VLHI" target="_blank" rel="noopener">WIDE AWAKE (ft. Jett) [Official Music Video] ↗</a></td>
-                        <td class="text-right">2025</td>
-                    </tr>
-                </tbody>
-            </table>
-        </aside>
+    <section id="section-editing" class="works-section gallery hidden">
+        <div class="gallery-room" id="editing-room">
+            <div class="gallery-wall" id="editing-wall"></div>
+        </div>
+        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · hover a reel to play it</div>
 
-        <main class="editing-gallery-column">
-            <article class="editing-card">
-                <div class="card-meta-bar">
-                    <span>VFX</span>
-                </div>
-                <div class="card-media-box">
-                    <video src="assets/videos/edits/HEIST FINAL CUT_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-                </div>
-            </article>
+        <!-- Phones keep this plain layout instead of the wall -->
+        <div class="editing-split-container phone-only">
+            <aside class="editing-list-column">
+                <table class="editing-table">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Project</th>
+                            <th class="text-right">Year</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Yung Bambi</td>
+                            <td><a href="https://www.youtube.com/watch?v=9Z1qNGOzgLw" target="_blank" rel="noopener">TORO ↗</a></td>
+                            <td class="text-right">2025</td>
+                        </tr>
+                        <tr>
+                            <td>HTP</td>
+                            <td><a href="https://www.youtube.com/watch?v=QHUf3i87vjg" target="_blank" rel="noopener">pour me up (official music video) ↗</a></td>
+                            <td class="text-right">2025</td>
+                        </tr>
+                        <tr>
+                            <td>HTP</td>
+                            <td><a href="https://www.youtube.com/watch?v=7ahweSbLUpg" target="_blank" rel="noopener">soul (official music video) ↗</a></td>
+                            <td class="text-right">2025</td>
+                        </tr>
+                        <tr>
+                            <td>6lennyboy</td>
+                            <td><a href="https://www.youtube.com/watch?v=9NfJc-1VLHI" target="_blank" rel="noopener">WIDE AWAKE (ft. Jett) [Official Music Video] ↗</a></td>
+                            <td class="text-right">2025</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </aside>
 
-            <article class="editing-card">
-                <div class="card-meta-bar">
-                    <span>Motion Graphics</span>
-                </div>
-                <div class="card-media-box">
-                    <video src="assets/videos/edits/final_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-                </div>
-            </article>
-                        <article class="editing-card">
-                <div class="card-meta-bar">
-                    <span>Video Editing</span>
-                </div>
-                <div class="card-media-box">
-                    <video src="assets/videos/edits/mvshowreel_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-                </div>
-            </article>
-        </main>
-    </div>
+            <main class="editing-gallery-column">
+                <article class="editing-card">
+                    <div class="card-meta-bar">
+                        <span>VFX</span>
+                    </div>
+                    <div class="card-media-box">
+                        <video src="assets/videos/edits/HEIST FINAL CUT_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
+                    </div>
+                </article>
+
+                <article class="editing-card">
+                    <div class="card-meta-bar">
+                        <span>Motion Graphics</span>
+                    </div>
+                    <div class="card-media-box">
+                        <video src="assets/videos/edits/final_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
+                    </div>
+                </article>
+
+                <article class="editing-card">
+                    <div class="card-meta-bar">
+                        <span>Video Editing</span>
+                    </div>
+                    <div class="card-media-box">
+                        <video src="assets/videos/edits/mvshowreel_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
+                    </div>
+                </article>
+            </main>
+        </div>
+    </section>
 
     <!-- =========================================
          SECTION 3: GRAPHIC DESIGN
     ========================================== -->
-    <div id="section-design" class="works-section hidden design-container">
-        <div class="design-scroll-gallery">
-            <div class="design-item">
-                <div class="design-media-box">
-                    <img src="assets/images/graphics/Yuta Maya.jpg" alt="Graphic Design 1" loading="lazy">
-                </div>
-            </div>
-            <div class="design-item">
-                <div class="design-media-box">
-                    <img src="assets/images/graphics/arisa yuta.jpg" alt="Graphic Design 2" loading="lazy">
-                </div>
-            </div>
-            <div class="design-item">
-                <div class="design-media-box">
-                    <img src="assets/images/graphics/Jason Robertson.jpg" alt="Graphic Design 3" loading="lazy">
-                </div>
-            </div>
-            <div class="design-item">
-                <div class="design-media-box">
-                    <img src="assets/images/graphics/seo chae.jpg" alt="Graphic Design 4" loading="lazy">
-                </div>
-            </div>
-            <div class="design-item">
-                <div class="design-media-box">
-                    <img src="assets/images/graphics/chen jia.jpg" alt="Graphic Design 4" loading="lazy">
-                </div>
-            </div>
-            <div class="design-item">
-                <div class="design-media-box">
-                    <img src="assets/images/graphics/jlin.jpg" alt="Graphic Design 4" loading="lazy">
-                </div>
-            </div>
+    <section id="section-design" class="works-section gallery hidden">
+        <div class="gallery-room" id="design-room">
+            <div class="gallery-wall" id="design-wall"></div>
         </div>
+        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · click a poster to see it large</div>
 
-        <footer class="design-info-footer">
-            <div class="footer-col col-left">
-                <p><strong>Noah Li</strong></p>
-                <p><a href="mailto:znlxins@gmail.com">znlxins@gmail.com</a></p>
-                <p><a href="https://www.instagram.com/shuttledesigns/" target="_blank" rel="noopener">Instagram</a></p>
+        <!-- Phones keep this plain layout instead of the wall -->
+        <div class="design-container phone-only">
+            <div class="design-scroll-gallery">
+                <div class="design-item">
+                    <div class="design-media-box">
+                        <img src="assets/images/graphics/Yuta Maya.jpg" alt="Graphic Design 1" loading="lazy">
+                    </div>
+                </div>
+                <div class="design-item">
+                    <div class="design-media-box">
+                        <img src="assets/images/graphics/arisa yuta.jpg" alt="Graphic Design 2" loading="lazy">
+                    </div>
+                </div>
+                <div class="design-item">
+                    <div class="design-media-box">
+                        <img src="assets/images/graphics/Jason Robertson.jpg" alt="Graphic Design 3" loading="lazy">
+                    </div>
+                </div>
+                <div class="design-item">
+                    <div class="design-media-box">
+                        <img src="assets/images/graphics/seo chae.jpg" alt="Graphic Design 4" loading="lazy">
+                    </div>
+                </div>
+                <div class="design-item">
+                    <div class="design-media-box">
+                        <img src="assets/images/graphics/chen jia.jpg" alt="Graphic Design 4" loading="lazy">
+                    </div>
+                </div>
+                <div class="design-item">
+                    <div class="design-media-box">
+                        <img src="assets/images/graphics/jlin.jpg" alt="Graphic Design 4" loading="lazy">
+                    </div>
+                </div>
             </div>
 
-            <div class="footer-col col-mid-1">
-                <p class="col-title">OVERVIEW</p>
-                <p>Specializing in high-impact sports graphics, poster design, and visual identity for athletes and athletic brands. Built in Photoshop with a focus on lighting, texture, and dynamic motion.</p>
-            </div>
+            <footer class="design-info-footer">
+                <div class="footer-col col-left">
+                    <p><strong>Noah Li</strong></p>
+                    <p><a href="mailto:znlxins@gmail.com">znlxins@gmail.com</a></p>
+                    <p><a href="https://www.instagram.com/shuttledesigns/" target="_blank" rel="noopener">Instagram</a></p>
+                </div>
 
-            <div class="footer-col col-mid-2">
-                <p class="col-title">PROCESS</p>
-                <p>From game-day key art to social campaign assets, each piece explores compositional energy, player cutout manipulation, and refined typography to bring athletic storytelling to life.</p>
-            </div>
+                <div class="footer-col col-mid-1">
+                    <p class="col-title">OVERVIEW</p>
+                    <p>Specializing in high-impact sports graphics, poster design, and visual identity for athletes and athletic brands. Built in Photoshop with a focus on lighting, texture, and dynamic motion.</p>
+                </div>
 
-        </footer>
+                <div class="footer-col col-mid-2">
+                    <p class="col-title">PROCESS</p>
+                    <p>From game-day key art to social campaign assets, each piece explores compositional energy, player cutout manipulation, and refined typography to bring athletic storytelling to life.</p>
+                </div>
+
+            </footer>
+        </div>
+    </section>
+
+    <!-- One poster, large. Opens when a poster on the design wall is clicked. -->
+    <div class="wall-viewer" id="wall-viewer" role="dialog" aria-modal="true" aria-label="Poster" hidden>
+        <img id="wall-viewer-img" alt="">
     </div>
 
     <!-- =========================================
@@ -194,14 +216,19 @@
             allSections.forEach(section => {
                 section.classList.toggle('hidden', section.id !== 'section-' + filterValue);
             });
-            document.body.classList.toggle('gallery-mode', filterValue === 'film');
+            document.body.classList.add('gallery-mode');
+            const view = walls[filterValue];
+            if (view) view.reset();
             window.scrollTo(0, 0);
         }
         filterBtns.forEach(btn => btn.addEventListener('click', () => showSection(btn.dataset.filter)));
         document.body.classList.add('gallery-mode');
 
-        // 2. Film Gallery Wall
-        // x and y place each film's top-left corner on the wall; w and h are its size, in wall pixels.
+        // 2. Gallery Walls
+        // On desktop every tab is a wall you drag and zoom around. x and y place each piece's
+        // top-left corner on the wall; w and h are its size, in wall pixels. Phones get plain
+        // layouts instead (the film list below, and the phone-only blocks in the markup).
+        const W = 2240, H = 1280;
         const films = [
             { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 160, w: 440, h: 330 },
             { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 280, w: 640, h: 480 },
@@ -210,191 +237,267 @@
             { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 550, w: 440, h: 248 },
             { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 870, w: 460, h: 259 }
         ];
+        const reels = [
+            { title: 'VFX', still: 'heist', video: 'assets/videos/edits/HEIST FINAL CUT_1.mp4', x: 300, y: 180, w: 640, h: 360 },
+            { title: 'Motion Graphics', still: 'motion', video: 'assets/videos/edits/final_1.mp4', x: 1040, y: 320, w: 600, h: 338 },
+            { title: 'Video Editing', still: 'reel', video: 'assets/videos/edits/mvshowreel_1.mp4', x: 500, y: 700, w: 560, h: 315 }
+        ];
+        const credits = [
+            ['Yung Bambi', 'TORO', 'https://www.youtube.com/watch?v=9Z1qNGOzgLw'],
+            ['HTP', 'pour me up', 'https://www.youtube.com/watch?v=QHUf3i87vjg'],
+            ['HTP', 'soul', 'https://www.youtube.com/watch?v=7ahweSbLUpg'],
+            ['6lennyboy', 'WIDE AWAKE (ft. Jett)', 'https://www.youtube.com/watch?v=9NfJc-1VLHI']
+        ];
+        const posters = [
+            { title: 'Arisa / Yuta', file: 'arisa yuta', x: 380, y: 220, w: 320, h: 400 },
+            { title: 'Yuta / Maya', file: 'Yuta Maya', x: 800, y: 140, w: 360, h: 480 },
+            { title: 'Jason Robertson', file: 'Jason Robertson', x: 1260, y: 200, w: 320, h: 400 },
+            { title: 'Seo Chae', file: 'seo chae', x: 1680, y: 320, w: 280, h: 350 },
+            { title: 'Chen Jia', file: 'chen jia', x: 480, y: 700, w: 280, h: 350 },
+            { title: 'J. Lin', file: 'jlin', x: 1000, y: 700, w: 280, h: 350 }
+        ];
 
-        const room = document.getElementById('gallery-room');
-        const wall = document.getElementById('gallery-wall');
-        const BEZEL = 0, W = 2240, H = 1280;
+        // Hangs pieces on one wall and makes it draggable, zoomable and shakeable.
+        // extent widens how far you can drag (for the film wall's hidden link).
+        function hangWall({ room, wall, pieces, extra = '', extent = [W, H], onOpen }) {
+            wall.style.width = W + 'px';
+            wall.style.height = H + 'px';
+            wall.innerHTML = pieces.map((p, i) => `
+                <div class="piece" tabindex="0" role="button" aria-label="${p.title}" data-i="${i}"
+                     style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px">
+                    <div class="frame">
+                        <img src="${p.still}" alt="" draggable="false">
+                        ${p.video ? `<video src="${p.video}" muted loop playsinline preload="none"></video>` : ''}
+                    </div>
+                    ${p.label ? `<div class="wall-label">${p.label}</div>` : ''}
+                </div>`).join('') + extra;
+            const els = [...wall.querySelectorAll('.piece')];
+
+            // Pan and zoom. You can zoom out until the whole cluster fits.
+            let s = 1, tx = 0, ty = 0;
+            const minScale = () => Math.min(innerWidth / 1800, innerHeight / H);
+            // You can drag past the art by up to 60% of the screen on every side, so the edges never feel like a wall.
+            const clampAxis = (t, view, size) => {
+                const slack = view * 0.6;
+                return Math.min(slack, Math.max(view - size - slack, t));
+            };
+            const apply = () => {
+                tx = clampAxis(tx, innerWidth, extent[0] * s);
+                ty = clampAxis(ty, innerHeight, extent[1] * s);
+                wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+            };
+            const zoomAt = (f, cx, cy) => {
+                const ns = Math.min(2.5, Math.max(minScale(), s * f));
+                tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
+            };
+            function reset() {
+                s = Math.max(innerWidth / W, innerHeight / H);
+                tx = innerWidth / 2 - 1100 * s;
+                ty = (innerHeight - H * s) / 2;
+                apply();
+            }
+            reset();
+            addEventListener('resize', apply);
+
+            room.addEventListener('wheel', e => {
+                e.preventDefault();
+                zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
+            }, { passive: false });
+
+            // Easter egg: shake the wall. Dragging quickly back and forth knocks the frames crooked;
+            // once the shaking stops they swing back level, one after another.
+            const SHAKE_STROKE = 50;   // px the pointer must travel one way for it to count
+            const SHAKE_TIME = 320;    // ms: a slower stroke than this is ordinary dragging
+            const SHAKE_TURNS = 3;     // quick changes of direction in a row before anything moves
+            const MAX_TILT = 5;        // degrees, for the smallest frame; bigger ones tilt less
+            const calm = matchMedia('(prefers-reduced-motion: reduce)');
+            const smallest = Math.min(...pieces.map(p => p.w));
+            const tilts = els.map((el, i) => (
+                { el, max: MAX_TILT * Math.sqrt(smallest / pieces[i].w), angle: 0, speed: 0, rest: 0, levelAt: 0 }));
+            let swinging = 0, swungAt = 0;
+
+            function swing(now) {
+                // Small fixed steps keep the spring steady on any refresh rate.
+                const steps = Math.min(12, Math.max(1, Math.round((now - swungAt) / 4)));
+                swungAt = now;
+                let busy = false;
+                tilts.forEach(p => {
+                    if (p.rest && now > p.levelAt) p.rest = 0;
+                    for (let n = 0; n < steps; n++) {
+                        p.speed += ((p.rest - p.angle) * 110 - p.speed * 5) * 0.004;
+                        p.angle += p.speed * 0.004;
+                    }
+                    if (p.rest || Math.abs(p.angle) > 0.02 || Math.abs(p.speed) > 0.2) {
+                        busy = true;
+                        p.el.style.transform = `rotate(${p.angle.toFixed(3)}deg)`;
+                    } else {
+                        p.angle = p.speed = 0;
+                        p.el.style.transform = '';
+                    }
+                });
+                swinging = busy ? requestAnimationFrame(swing) : 0;
+            }
+
+            function knock() {
+                if (calm.matches) return;
+                const now = performance.now();
+                tilts.forEach(p => {
+                    p.rest = p.max * (0.45 + Math.random() * 0.55) * (Math.random() < 0.5 ? -1 : 1);
+                    p.levelAt = now + 700 + Math.random() * 700;
+                });
+                if (!swinging) { swungAt = now; swinging = requestAnimationFrame(swing); }
+            }
+
+            // Follows the drag along one axis and calls knock() on each quick turn once there are enough in a row.
+            function shakeAxis() {
+                let dir, from, far, fromT, farT, turns;
+                return {
+                    start(v, t) { dir = 0; from = far = v; fromT = farT = t; turns = 0; },
+                    move(v, t) {
+                        if (!dir) { if (v !== from) { dir = Math.sign(v - from); far = v; farT = t; } return; }
+                        if ((v - far) * dir >= 0) { if (v !== far) { far = v; farT = t; } return; }
+                        if (Math.abs(v - far) < 8) return;   // ignore a wobble of the hand
+                        const quick = Math.abs(far - from) >= SHAKE_STROKE && farT - fromT <= SHAKE_TIME && t - farT <= SHAKE_TIME;
+                        turns = quick ? turns + 1 : 0;
+                        dir = -dir; from = far; fromT = farT; far = v; farT = t;
+                        if (turns >= SHAKE_TURNS) knock();
+                    }
+                };
+            }
+            const shakeX = shakeAxis(), shakeY = shakeAxis();
+            const shakeStart = e => { shakeX.start(e.clientX, e.timeStamp); shakeY.start(e.clientY, e.timeStamp); };
+
+            const pts = new Map();
+            let moved = 0, last = null, pinch = 0;
+            room.addEventListener('pointerdown', e => {
+                e.preventDefault();
+                room.setPointerCapture(e.pointerId);
+                pts.set(e.pointerId, [e.clientX, e.clientY]);
+                moved = 0; last = [e.clientX, e.clientY];
+                shakeStart(e);
+                if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+                room.classList.add('drag');
+            });
+            room.addEventListener('pointermove', e => {
+                if (!pts.has(e.pointerId)) return;
+                pts.set(e.pointerId, [e.clientX, e.clientY]);
+                if (pts.size === 2) {
+                    const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+                    zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 99; shakeStart(e); return;
+                }
+                const dx = e.clientX - last[0], dy = e.clientY - last[1];
+                last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
+                tx += dx; ty += dy; apply();
+                shakeX.move(e.clientX, e.timeStamp); shakeY.move(e.clientY, e.timeStamp);
+            });
+            const release = e => {
+                pts.delete(e.pointerId);
+                if (!pts.size) room.classList.remove('drag');
+                if (pts.size === 1) last = [...pts.values()][0];
+            };
+            room.addEventListener('pointerup', e => {
+                const wasClick = moved < 6 && pts.size === 1;
+                release(e);
+                if (!wasClick) return;
+                // The room captures the pointer, so links on the wall are followed by hand here.
+                const hits = document.elementsFromPoint(e.clientX, e.clientY);
+                const link = hits.find(n => n.tagName === 'A');
+                if (link) {
+                    if (link.target === '_blank') window.open(link.href, '_blank', 'noopener');
+                    else window.location.href = link.href;
+                    return;
+                }
+                const piece = hits.find(n => n.classList && n.classList.contains('piece'));
+                if (piece) onOpen(+piece.dataset.i, piece);
+            });
+            room.addEventListener('pointercancel', release);
+
+            // Hover a piece with a video to play it (mouse only), Enter opens it.
+            els.forEach((piece, i) => {
+                const video = piece.querySelector('video');
+                if (video) {
+                    piece.addEventListener('pointerenter', e => {
+                        if (e.pointerType !== 'mouse') return;
+                        video.preload = 'auto';
+                        video.play().then(() => piece.classList.add('playing')).catch(() => {});
+                    });
+                    piece.addEventListener('pointerleave', () => {
+                        piece.classList.remove('playing');
+                        video.pause();
+                        video.muted = true;
+                        video.currentTime = 0;
+                    });
+                }
+                piece.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(i, piece); }
+                });
+            });
+
+            return { reset };
+        }
+
+        // Film wall. Clicking a film goes straight to its project page.
         // Easter egg: a photo gallery link hidden far past the bottom-right of the cluster.
         // It starts off screen, so you only find it by dragging the wall that way.
         const EGG_X = W + 900, EGG_Y = H + 650;
-        const EW = EGG_X + 260, EH = EGG_Y + 160;
-        const hung = films.map(f => ({ ...f, left: f.x, top: f.y }));
-        wall.style.width = W + 'px';
-        wall.style.height = H + 'px';
+        const filmWall = hangWall({
+            room: document.getElementById('gallery-room'),
+            wall: document.getElementById('gallery-wall'),
+            pieces: films.map(f => ({ ...f, still: `assets/images/film-stills/${f.still}.jpg`, label: `<b>${f.title}</b><span>${f.year}</span>` })),
+            extra: `<a class="wall-egg" href="photos.html" style="left:${EGG_X}px;top:${EGG_Y}px">Photos</a>`,
+            extent: [EGG_X + 260, EGG_Y + 160],
+            onOpen: i => { window.location.href = films[i].url; }
+        });
 
-        wall.innerHTML = hung.map((f, i) => `
-            <div class="piece" tabindex="0" role="button" aria-label="${f.title}" data-i="${i}"
-                 style="left:${f.left - BEZEL}px;top:${f.top - BEZEL}px;width:${f.w + BEZEL * 2}px;height:${f.h + BEZEL * 2}px">
-                <div class="frame">
-                    <img src="assets/images/film-stills/${f.still}.jpg" alt="" draggable="false">
-                    <video src="${f.video}" muted loop playsinline preload="none"></video>
-                </div>
-                <div class="wall-label"><b>${f.title}</b><span>${f.year}</span></div>
-            </div>`).join('') + `
-            <a class="wall-egg" href="photos.html" style="left:${EGG_X}px;top:${EGG_Y}px">Photos</a>`;
+        // Video editing wall. Hover a reel to play it; clicking it turns the sound on.
+        const editingWall = hangWall({
+            room: document.getElementById('editing-room'),
+            wall: document.getElementById('editing-wall'),
+            pieces: reels.map(r => ({ ...r, still: `assets/images/edit-stills/${r.still}.jpg`, label: `<b>${r.title}</b>` })),
+            extra: `
+                <div class="wall-text" style="left:1720px;top:240px;width:420px">
+                    <p class="wall-text-title">Music video edits</p>
+                    ${credits.map(c => `<p>${c[0]}, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]} ↗</a><span>2025</span></p>`).join('')}
+                </div>`,
+            onOpen: (i, piece) => {
+                const video = piece.querySelector('video');
+                video.muted = !video.muted;
+                video.preload = 'auto';
+                video.play().then(() => piece.classList.add('playing')).catch(() => {});
+            }
+        });
+
+        // Graphic design wall. Clicking a poster shows it large.
+        const viewer = document.getElementById('wall-viewer');
+        const viewerImg = document.getElementById('wall-viewer-img');
+        const closeViewer = () => { viewer.hidden = true; viewerImg.removeAttribute('src'); };
+        viewer.addEventListener('click', closeViewer);
+        addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) closeViewer(); });
+        const designWall = hangWall({
+            room: document.getElementById('design-room'),
+            wall: document.getElementById('design-wall'),
+            pieces: posters.map(p => ({ ...p, still: `assets/images/graphics/${p.file}.jpg` })),
+            extra: `
+                <div class="wall-text" style="left:1400px;top:800px;width:440px">
+                    <p class="wall-text-title">Noah Li</p>
+                    <p><a href="mailto:znlxins@gmail.com">znlxins@gmail.com</a></p>
+                    <p><a href="https://www.instagram.com/shuttledesigns/" target="_blank" rel="noopener">Instagram ↗</a></p>
+                    <p class="wall-text-body">Sports graphics, posters and visual identity for athletes and athletic brands, made in Photoshop.</p>
+                </div>`,
+            onOpen: i => {
+                viewerImg.src = `assets/images/graphics/${posters[i].file}.jpg`;
+                viewerImg.alt = posters[i].title;
+                viewer.hidden = false;
+            }
+        });
+
+        const walls = { film: filmWall, editing: editingWall, design: designWall };
 
         document.getElementById('film-list').innerHTML = films.map(f => `
             <a class="film-item" href="${f.url}">
                 <img src="assets/images/film-stills/${f.still}.jpg" alt="${f.title}" loading="lazy">
                 <span class="film-cap">${f.title}<span>${f.year}</span></span>
             </a>`).join('');
-
-        // Pan and zoom. You can zoom out until the whole cluster fits.
-        let s = 1, tx = 0, ty = 0;
-        const minScale = () => Math.min(innerWidth / 1800, innerHeight / H);
-        // You can drag past the art by up to 60% of the screen on every side, so the edges never feel like a wall.
-        const clampAxis = (t, view, size) => {
-            const slack = view * 0.6;
-            return Math.min(slack, Math.max(view - size - slack, t));
-        };
-        const apply = () => {
-            tx = clampAxis(tx, innerWidth, EW * s);
-            ty = clampAxis(ty, innerHeight, EH * s);
-            wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
-        };
-        const zoomAt = (f, cx, cy) => {
-            const ns = Math.min(2.5, Math.max(minScale(), s * f));
-            tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
-        };
-        function resetView() {
-            // Desktop shows the whole cluster; phones open centred on the middle film.
-            s = innerWidth > 760 ? Math.max(innerWidth / W, innerHeight / H) : 0.36;
-            tx = innerWidth / 2 - 1100 * s;
-            ty = innerWidth > 760 ? (innerHeight - H * s) / 2 : innerHeight / 2 - 600 * s;
-            apply();
-        }
-        resetView();
-        addEventListener('resize', apply);
-
-        room.addEventListener('wheel', e => {
-            e.preventDefault();
-            zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
-        }, { passive: false });
-
-        // Easter egg: shake the wall. Dragging quickly back and forth knocks the frames crooked;
-        // once the shaking stops they swing back level, one after another.
-        const SHAKE_STROKE = 50;   // px the pointer must travel one way for it to count
-        const SHAKE_TIME = 320;    // ms: a slower stroke than this is ordinary dragging
-        const SHAKE_TURNS = 3;     // quick changes of direction in a row before anything moves
-        const MAX_TILT = 5;        // degrees, for the smallest frame; bigger ones tilt less
-        const calm = matchMedia('(prefers-reduced-motion: reduce)');
-        const smallest = Math.min(...films.map(f => f.w));
-        const tilts = [...wall.querySelectorAll('.piece')].map((el, i) => (
-            { el, max: MAX_TILT * Math.sqrt(smallest / films[i].w), angle: 0, speed: 0, rest: 0, levelAt: 0 }));
-        let swinging = 0, swungAt = 0;
-
-        function swing(now) {
-            // Small fixed steps keep the spring steady on any refresh rate.
-            const steps = Math.min(12, Math.max(1, Math.round((now - swungAt) / 4)));
-            swungAt = now;
-            let busy = false;
-            tilts.forEach(p => {
-                if (p.rest && now > p.levelAt) p.rest = 0;
-                for (let n = 0; n < steps; n++) {
-                    p.speed += ((p.rest - p.angle) * 110 - p.speed * 5) * 0.004;
-                    p.angle += p.speed * 0.004;
-                }
-                if (p.rest || Math.abs(p.angle) > 0.02 || Math.abs(p.speed) > 0.2) {
-                    busy = true;
-                    p.el.style.transform = `rotate(${p.angle.toFixed(3)}deg)`;
-                } else {
-                    p.angle = p.speed = 0;
-                    p.el.style.transform = '';
-                }
-            });
-            swinging = busy ? requestAnimationFrame(swing) : 0;
-        }
-
-        function knock() {
-            if (calm.matches) return;
-            const now = performance.now();
-            tilts.forEach(p => {
-                p.rest = p.max * (0.45 + Math.random() * 0.55) * (Math.random() < 0.5 ? -1 : 1);
-                p.levelAt = now + 700 + Math.random() * 700;
-            });
-            if (!swinging) { swungAt = now; swinging = requestAnimationFrame(swing); }
-        }
-
-        // Follows the drag along one axis and calls knock() on each quick turn once there are enough in a row.
-        function shakeAxis() {
-            let dir, from, far, fromT, farT, turns;
-            return {
-                start(v, t) { dir = 0; from = far = v; fromT = farT = t; turns = 0; },
-                move(v, t) {
-                    if (!dir) { if (v !== from) { dir = Math.sign(v - from); far = v; farT = t; } return; }
-                    if ((v - far) * dir >= 0) { if (v !== far) { far = v; farT = t; } return; }
-                    if (Math.abs(v - far) < 8) return;   // ignore a wobble of the hand
-                    const quick = Math.abs(far - from) >= SHAKE_STROKE && farT - fromT <= SHAKE_TIME && t - farT <= SHAKE_TIME;
-                    turns = quick ? turns + 1 : 0;
-                    dir = -dir; from = far; fromT = farT; far = v; farT = t;
-                    if (turns >= SHAKE_TURNS) knock();
-                }
-            };
-        }
-        const shakeX = shakeAxis(), shakeY = shakeAxis();
-        const shakeStart = e => { shakeX.start(e.clientX, e.timeStamp); shakeY.start(e.clientY, e.timeStamp); };
-
-        const pts = new Map();
-        let moved = 0, last = null, pinch = 0;
-        room.addEventListener('pointerdown', e => {
-            e.preventDefault();
-            room.setPointerCapture(e.pointerId);
-            pts.set(e.pointerId, [e.clientX, e.clientY]);
-            moved = 0; last = [e.clientX, e.clientY];
-            shakeStart(e);
-            if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
-            room.classList.add('drag');
-        });
-        room.addEventListener('pointermove', e => {
-            if (!pts.has(e.pointerId)) return;
-            pts.set(e.pointerId, [e.clientX, e.clientY]);
-            if (pts.size === 2) {
-                const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-                zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 99; shakeStart(e); return;
-            }
-            const dx = e.clientX - last[0], dy = e.clientY - last[1];
-            last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
-            tx += dx; ty += dy; apply();
-            shakeX.move(e.clientX, e.timeStamp); shakeY.move(e.clientY, e.timeStamp);
-        });
-        const release = e => {
-            pts.delete(e.pointerId);
-            if (!pts.size) room.classList.remove('drag');
-            if (pts.size === 1) last = [...pts.values()][0];
-        };
-        room.addEventListener('pointerup', e => {
-            const wasClick = moved < 6 && pts.size === 1;
-            release(e);
-            if (!wasClick) return;
-            const hits = document.elementsFromPoint(e.clientX, e.clientY);
-            if (hits.some(n => n.classList && n.classList.contains('wall-egg'))) { window.location.href = 'photos.html'; return; }
-            const piece = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains('piece'));
-            if (piece) openFilm(+piece.dataset.i);
-        });
-        room.addEventListener('pointercancel', release);
-
-        // Hover a film to play it (mouse only), Enter opens it.
-        wall.querySelectorAll('.piece').forEach(piece => {
-            const video = piece.querySelector('video');
-            piece.addEventListener('pointerenter', e => {
-                if (e.pointerType !== 'mouse') return;
-                video.preload = 'auto';
-                video.play().then(() => piece.classList.add('playing')).catch(() => {});
-            });
-            piece.addEventListener('pointerleave', () => {
-                piece.classList.remove('playing');
-                video.pause();
-                video.currentTime = 0;
-            });
-            piece.addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm(+piece.dataset.i); }
-            });
-        });
-
-        // Clicking a film goes straight to its project page.
-        function openFilm(i) {
-            window.location.href = films[i].url;
-        }
 
         // 3. Graphic Design Speed Scroll
         const designContainer = document.querySelector('.design-container');
