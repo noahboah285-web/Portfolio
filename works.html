@@ -53,7 +53,7 @@
         <div class="gallery-room" id="gallery-room">
             <div class="gallery-wall" id="gallery-wall"></div>
         </div>
-        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · click a film</div>
+        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · click a piece</div>
         <!-- Phones get a plain scrolling list instead of the wall -->
         <div class="film-list" id="film-list"></div>
     </section>
@@ -62,11 +62,6 @@
          SECTION 2: VIDEO EDITING
     ========================================== -->
     <section id="section-editing" class="works-section gallery hidden">
-        <div class="gallery-room" id="editing-room">
-            <div class="gallery-wall" id="editing-wall"></div>
-        </div>
-        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> </div>
-
         <!-- Phones keep this plain layout instead of the wall -->
         <div class="editing-split-container phone-only">
             <aside class="editing-list-column">
@@ -138,11 +133,6 @@
          SECTION 3: GRAPHIC DESIGN
     ========================================== -->
     <section id="section-design" class="works-section gallery hidden">
-        <div class="gallery-room" id="design-room">
-            <div class="gallery-wall" id="design-wall"></div>
-        </div>
-        <div class="gallery-hint">Drag to look around<span class="long"> · scroll or pinch to zoom</span> · click a poster to see it large</div>
-
         <!-- Phones keep this plain layout instead of the wall -->
         <div class="design-container phone-only">
             <div class="design-scroll-gallery">
@@ -212,24 +202,36 @@
         const filterBtns = document.querySelectorAll('.filter-btn');
         const allSections = document.querySelectorAll('.works-section');
 
+        // On desktop all the work hangs on one wall (in the Film section), and the buttons glide
+        // the view to each cluster. Phones switch between plain sections instead.
+        const desktop = matchMedia('(min-width: 761px)');
+        const markActive = filterValue => filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === filterValue));
         function showSection(filterValue) {
-            filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === filterValue));
+            markActive(filterValue);
+            const shown = desktop.matches ? 'film' : filterValue;
             allSections.forEach(section => {
-                section.classList.toggle('hidden', section.id !== 'section-' + filterValue);
+                section.classList.toggle('hidden', section.id !== 'section-' + shown);
             });
             document.body.classList.add('gallery-mode');
-            const view = walls[filterValue];
-            if (view) view.reset();
-            window.scrollTo(0, 0);
+            if (desktop.matches) wall.glideTo(filterValue);
+            else window.scrollTo(0, 0);
         }
         filterBtns.forEach(btn => btn.addEventListener('click', () => showSection(btn.dataset.filter)));
         document.body.classList.add('gallery-mode');
 
-        // 2. Gallery Walls
-        // On desktop every tab is a wall you drag and zoom around. x and y place each piece's
-        // top-left corner on the wall; w and h are its size, in wall pixels. Phones get plain
-        // layouts instead (the film list below, and the phone-only blocks in the markup).
-        const W = 2240, H = 1280;
+        // 2. Gallery Wall
+        // On desktop all the work hangs on one wall you drag and zoom around, in three clusters
+        // side by side. Inside each cluster x and y place a piece's top-left corner and w and h
+        // are its size, in wall pixels. Phones get plain layouts instead (the film list below,
+        // and the phone-only blocks in the markup).
+        const W = 2240, H = 1280;    // the size of one cluster
+        // Where each cluster starts along the wall, and the x inside it to centre on.
+        const clusters = {
+            film: { left: 0, centre: 1120 },
+            editing: { left: 2700, centre: 1220 },
+            design: { left: 5400, centre: 1170 }
+        };
+        const WALL_W = clusters.design.left + W;
         const films = [
             { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 160, w: 440, h: 330 },
             { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 280, w: 640, h: 480 },
@@ -258,10 +260,10 @@
             { title: 'J. Lin', file: 'jlin', x: 1000, y: 700, w: 280, h: 350 }
         ];
 
-        // Hangs pieces on one wall and makes it draggable, zoomable and shakeable.
-        // extent widens how far you can drag (for the film wall's hidden link).
-        function hangWall({ room, wall, pieces, extra = '', extent = [W, H], onOpen }) {
-            wall.style.width = W + 'px';
+        // Hangs pieces on the wall and makes it draggable, zoomable and shakeable.
+        // extent is how far you can drag. Each piece's open() runs when it is clicked.
+        function hangWall({ room, wall, pieces, extra = '', extent, onMove }) {
+            wall.style.width = WALL_W + 'px';
             wall.style.height = H + 'px';
             wall.innerHTML = pieces.map((p, i) => `
                 <div class="piece${p.autoplay ? ' autoplay' : ''}" ${p.autoplay ? '' : 'tabindex="0" role="button"'} aria-label="${p.title}" data-i="${i}"
@@ -287,18 +289,39 @@
                 tx = clampAxis(tx, innerWidth, extent[0] * s);
                 ty = clampAxis(ty, innerHeight, extent[1] * s);
                 wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+                onMove((innerWidth / 2 - tx) / s);
             };
             const zoomAt = (f, cx, cy) => {
                 const ns = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s * f));
                 tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
             };
-            function reset() {
-                s = Math.max(innerWidth / W, innerHeight / H);
-                tx = innerWidth / 2 - 1100 * s;
-                ty = (innerHeight - H * s) / 2;
-                apply();
+            // The view that frames one cluster.
+            function framing(name) {
+                const fs = Math.max(innerWidth / W, innerHeight / H);
+                const c = clusters[name];
+                return { s: fs, tx: innerWidth / 2 - (c.left + c.centre) * fs, ty: (innerHeight - H * fs) / 2 };
             }
-            reset();
+            const to = framing('film');
+            s = to.s; tx = to.tx; ty = to.ty;
+            apply();
+
+            // Glide to a cluster, easing out.
+            let gliding = 0;
+            function glideTo(name) {
+                cancelAnimationFrame(gliding);
+                const from = { s, tx, ty }, end = framing(name);
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) { s = end.s; tx = end.tx; ty = end.ty; apply(); return; }
+                const start = performance.now(), TIME = 900;
+                const step = now => {
+                    const k = Math.min(1, (now - start) / TIME), e = 1 - Math.pow(1 - k, 3);
+                    s = from.s + (end.s - from.s) * e;
+                    tx = from.tx + (end.tx - from.tx) * e;
+                    ty = from.ty + (end.ty - from.ty) * e;
+                    apply();
+                    if (k < 1) gliding = requestAnimationFrame(step);
+                };
+                gliding = requestAnimationFrame(step);
+            }
             addEventListener('resize', apply);
 
             room.addEventListener('wheel', e => {
@@ -373,6 +396,7 @@
             let moved = 0, last = null, pinch = 0;
             room.addEventListener('pointerdown', e => {
                 e.preventDefault();
+                cancelAnimationFrame(gliding);
                 room.setPointerCapture(e.pointerId);
                 pts.set(e.pointerId, [e.clientX, e.clientY]);
                 moved = 0; last = [e.clientX, e.clientY];
@@ -410,7 +434,7 @@
                     return;
                 }
                 const piece = hits.find(n => n.classList && n.classList.contains('piece') && !n.classList.contains('autoplay'));
-                if (piece) onOpen(+piece.dataset.i, piece);
+                if (piece) pieces[+piece.dataset.i].open();
             });
             room.addEventListener('pointercancel', release);
 
@@ -433,64 +457,60 @@
                     });
                 }
                 piece.addEventListener('keydown', e => {
-                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(i, piece); }
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pieces[i].open(); }
                 });
             });
 
-            return { reset };
+            room.addEventListener('wheel', () => cancelAnimationFrame(gliding), { passive: true });
+            return { glideTo };
         }
 
-        // Film wall. Clicking a film goes straight to its project page.
-        // Easter egg: a photo gallery link hidden far past the bottom-right of the cluster.
-        // It starts off screen, so you only find it by dragging the wall that way.
-        const EGG_X = W + 900, EGG_Y = H + 650;
-        const filmWall = hangWall({
-            room: document.getElementById('gallery-room'),
-            wall: document.getElementById('gallery-wall'),
-            pieces: films.map(f => ({ ...f, still: `assets/images/film-stills/${f.still}.jpg`, label: `<b>${f.title}</b><span>${f.year}</span>` })),
-            extra: `<a class="wall-egg" href="photos.html" style="left:${EGG_X}px;top:${EGG_Y}px">Photos</a>`,
-            extent: [EGG_X + 260, EGG_Y + 160],
-            onOpen: i => { window.location.href = films[i].url; }
-        });
-
-        // Video editing wall. The reels loop on their own, muted.
-        const editingWall = hangWall({
-            room: document.getElementById('editing-room'),
-            wall: document.getElementById('editing-wall'),
-            pieces: reels.map(r => ({ ...r, still: `assets/images/edit-stills/${r.still}.jpg`, label: `<b>${r.title}</b>`, autoplay: true })),
-            extra: `
-                <div class="wall-text" style="left:1720px;top:240px;width:420px">
-                    <p class="wall-text-title">Music video edits</p>
-                    ${credits.map(c => `<p>${c[0]}, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]} ↗</a><span>2025</span></p>`).join('')}
-                </div>`,
-            onOpen: () => {}
-        });
-
-        // Graphic design wall. Clicking a poster shows it large.
+        // Clicking a poster shows it large.
         const viewer = document.getElementById('wall-viewer');
         const viewerImg = document.getElementById('wall-viewer-img');
         const closeViewer = () => { viewer.hidden = true; viewerImg.removeAttribute('src'); };
         viewer.addEventListener('click', closeViewer);
         addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) closeViewer(); });
-        const designWall = hangWall({
-            room: document.getElementById('design-room'),
-            wall: document.getElementById('design-wall'),
-            pieces: posters.map(p => ({ ...p, still: `assets/images/graphics/${p.file}.jpg` })),
+
+        const at = (name, p) => ({ ...p, x: clusters[name].left + p.x });
+        const ed = clusters.editing.left, de = clusters.design.left;
+        // Easter egg: a photo gallery link hidden far past the bottom-right of the wall.
+        // It starts off screen, so you only find it by dragging the wall that way.
+        const EGG_X = WALL_W + 900, EGG_Y = H + 650;
+        const wall = hangWall({
+            room: document.getElementById('gallery-room'),
+            wall: document.getElementById('gallery-wall'),
+            pieces: [
+                // Films go straight to their project pages.
+                ...films.map(f => at('film', { ...f, still: `assets/images/film-stills/${f.still}.jpg`, label: `<b>${f.title}</b><span>${f.year}</span>`,
+                    open: () => { window.location.href = f.url; } })),
+                // The reels loop on their own, muted.
+                ...reels.map(r => at('editing', { ...r, still: `assets/images/edit-stills/${r.still}.jpg`, label: `<b>${r.title}</b>`, autoplay: true,
+                    open: () => {} })),
+                ...posters.map(p => at('design', { ...p, still: `assets/images/graphics/${p.file}.jpg`,
+                    open: () => { viewerImg.src = `assets/images/graphics/${p.file}.jpg`; viewerImg.alt = p.title; viewer.hidden = false; } }))
+            ],
             extra: `
-                <div class="wall-text" style="left:1400px;top:800px;width:440px">
+                <div class="wall-text" style="left:${ed + 1720}px;top:240px;width:420px">
+                    <p class="wall-text-title">Music video edits</p>
+                    ${credits.map(c => `<p>${c[0]}, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]} ↗</a><span>2025</span></p>`).join('')}
+                </div>
+                <div class="wall-text" style="left:${de + 1400}px;top:800px;width:440px">
                     <p class="wall-text-title">Noah Li</p>
                     <p><a href="mailto:znlxins@gmail.com">znlxins@gmail.com</a></p>
                     <p><a href="https://www.instagram.com/shuttledesigns/" target="_blank" rel="noopener">Instagram ↗</a></p>
                     <p class="wall-text-body">Sports graphics, posters and visual identity for athletes and athletic brands, made in Photoshop.</p>
-                </div>`,
-            onOpen: i => {
-                viewerImg.src = `assets/images/graphics/${posters[i].file}.jpg`;
-                viewerImg.alt = posters[i].title;
-                viewer.hidden = false;
+                </div>
+                <a class="wall-egg" href="photos.html" style="left:${EGG_X}px;top:${EGG_Y}px">Photos</a>`,
+            extent: [EGG_X + 260, EGG_Y + 160],
+            // The button for the cluster nearest the middle of the screen stays underlined as you drag.
+            onMove: x => {
+                if (!desktop.matches) return;
+                const near = Object.keys(clusters).reduce((a, b) =>
+                    Math.abs(clusters[a].left + clusters[a].centre - x) < Math.abs(clusters[b].left + clusters[b].centre - x) ? a : b);
+                markActive(near);
             }
         });
-
-        const walls = { film: filmWall, editing: editingWall, design: designWall };
 
         document.getElementById('film-list').innerHTML = films.map(f => `
             <a class="film-item" href="${f.url}">
