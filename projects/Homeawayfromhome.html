@@ -52,22 +52,22 @@
         ========================================= */
         .project-info {
             position: sticky;
-            top: 0;
-            height: 100vh;
-            padding: 32px;
+            top: 38px;                  /* Clear of the home link */
+            height: calc(100vh - 38px);
+            margin-top: 38px;
+            padding: 16px 32px 32px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             overflow-y: auto;
         }
 
-        /* Back Link */
-        .back-link {
-            display: inline-block;
-            text-decoration: none;
-            color: #111;
-            font-size: 0.8rem;
-            margin-bottom: 24px;
+        /* Home link: its look comes from home-link.css */
+        .home-link {
+            position: fixed;
+            top: 0;
+            left: 12px;
+            z-index: 20;
         }
 
         /* Paragraph Text */
@@ -247,8 +247,14 @@
 
             .project-info {
                 position: relative;
+                top: 0;
                 height: auto;
-                padding: 24px;
+                padding: 16px 24px 24px;
+            }
+
+            /* One column here, so the link scrolls away instead of covering the videos */
+            .home-link {
+                position: absolute;
             }
 
             .project-gallery {
@@ -260,18 +266,19 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../home-link.css">
     <link rel="stylesheet" href="../cursor.css?v=2">
 </head>
 <body>
+
+    <!-- Home link -->
+    <a href="../index.html" class="home-link">← HOME</a>
 
     <div class="project-layout">
         
         <!-- LEFT COLUMN: Sticky Text Section -->
         <aside class="project-info">
             <div class="info-content">
-                <!-- Dynamic Back Link matching your logic -->
-                <a href="../index.html" id="back-btn" class="back-link">← BACK</a>
-
                 <div class="description">
                     <p>As a student with my parents living abroad myself, I wanted to convey the feelings and struggles that international students face day to day.</p>
                 </div>
@@ -352,24 +359,6 @@ At the same time, living abroad on my own has also helped me gain confidence and
         </main>
 
     </div>
-
-    <!-- Back Button Dynamic Referrer Script -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const backBtn = document.getElementById("back-btn");
-            const referrer = document.referrer;
-
-            // Check if the user came from the Works page
-            if (referrer.includes("works.html")) {
-                backBtn.href = "../works.html";
-                backBtn.textContent = "← WORKS";
-            } else {
-                // Default fallback to Home
-                backBtn.href = "../index.html";
-                backBtn.textContent = "← HOME";
-            }
-        });
-    </script>
 
     <!-- Spotify-Style Lyric/Screenplay Auto-Scroll Script -->
     <script>

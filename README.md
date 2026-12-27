@@ -15,6 +15,8 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | Engineering portfolio | `engineering.html` |
 | Individual projects | `projects/*.html`, `projects/project-style.css` |
 
+The "← HOME" link in the top left corner is styled in one place, `home-link.css`, for All Work, the photo gallery and the film project pages.
+
 Media lives in `assets/`:
 
 - `assets/videos/<project>/` holds the project clips. Clips are 1080p H.264 with "fast start" enabled so they begin playing before they finish downloading.
