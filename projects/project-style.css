@@ -145,3 +145,26 @@ body {
     height: 100%;
     border: none;
 }
+
+/* Small screens: text above the videos, on pages whose layout has "stacks" */
+@media (max-width: 850px) {
+    .project-layout.stacks {
+        grid-template-columns: 100%;
+    }
+
+    .stacks .project-info {
+        position: relative;
+        top: 0;
+        height: auto;
+        padding: 16px 24px 24px;
+    }
+
+    /* One column here, so the link scrolls away instead of covering the videos */
+    .home-link:has(+ .stacks) {
+        position: absolute;
+    }
+
+    .stacks .project-gallery {
+        padding: 0 24px 24px 24px;
+    }
+}
