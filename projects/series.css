@@ -1,12 +1,9 @@
-/* A film series page: a wide banner, a Play button and a list of episodes, in the
-   same light colours as the other film pages.
-   Each episode is one row, so new ones only make the list longer. */
+/* A film series page, pared back like the film wall: a silent banner, a few lines of small
+   text and a grid of episodes. New episodes take the next place in the grid. */
 :root {
-    --ground: #f7f7f7;
     --ink: #111111;
-    --quiet: #666666;
-    --title: #ece683;       /* the yellow of the titles in the films */
-    --side: clamp(16px, 4vw, 60px);
+    --quiet: #767676;
+    --edge: 12px;           /* in line with the home link */
 }
 
 * {
@@ -17,7 +14,9 @@
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--ground);
+    font-size: 13px;
+    line-height: 1.5;
+    background: #ffffff;
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
 }
@@ -29,9 +28,23 @@ body {
 button {
     font: inherit;
     color: inherit;
+    text-align: left;
     background: none;
     border: 0;
     cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+video,
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 :focus-visible {
@@ -39,229 +52,96 @@ button {
     outline-offset: 3px;
 }
 
-.hero :focus-visible,
-.home-link:focus-visible,
 .player :focus-visible {
     outline-color: #ffffff;
+    outline-offset: -3px;
 }
 
-/* Home link: its size comes from home-link.css */
-a.home-link {
-    position: absolute;
-    top: 0;
-    left: 12px;
-    z-index: 20;
-    color: #ffffff;
+/* Home link: its look comes from home-link.css */
+.home-link {
+    margin-left: var(--edge);
+}
+
+#series {
+    padding: 0 var(--edge) 80px;
 }
 
 /* Banner */
 .hero {
-    position: relative;
-    height: min(56.25vw, 86vh);
-    min-height: 420px;
-    overflow: hidden;
-}
-
-.hero-video {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: min(56.25vw, 74vh);
+    background: #f2f2f2;
 }
 
-.hero::after {              /* darkens the banner behind the words so they always read */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 60%),
-        linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent 65%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 90px);
+/* Title, description and credits */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 24px;
+    padding: 16px 0 72px;
 }
 
-.hero-text {
-    position: absolute;
-    z-index: 1;
-    left: var(--side);
-    right: var(--side);
-    bottom: clamp(24px, 4vw, 56px);
+h1,
+h2,
+b {
+    font-size: inherit;
+    font-weight: 500;
 }
 
-.hero h1 {
-    font-size: clamp(2.3rem, 7vw, 6.5rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    color: var(--title);
+h1 span,
+dt,
+h2,
+.caption span {
+    font-weight: 400;
+    color: var(--quiet);
+}
+
+h1 span,
+.caption span {
+    margin-left: 6px;
 }
 
 .play {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 24px;
-    padding: 10px 28px 10px 20px;
-    border-radius: 4px;
-    background: #ffffff;
-    color: #111111;
-    font-size: 1.05rem;
-    font-weight: 600;
-    transition: background-color 0.2s;
+    margin-top: 4px;
+    padding: 4px 0;
 }
 
-.play:hover {
-    background: rgba(255, 255, 255, 0.8);
+.about p {
+    max-width: 58ch;
 }
 
-/* Description and credits */
-.about {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 24px 64px;
-    max-width: 1200px;
-    padding: 32px var(--side) 0;
-}
-
-.facts {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 14px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--quiet);
-}
-
-.blurb {
-    max-width: 62ch;
-    font-size: 1.05rem;
-    line-height: 1.55;
-}
-
-.credits {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-    font-size: 0.875rem;
-    line-height: 1.4;
-}
-
-.credits dt,
-.credits dd {
+dt,
+dd {
     display: inline;
 }
 
-.credits dt {
-    color: var(--quiet);
-}
-
 /* Episodes */
+h2 {
+    margin-bottom: 10px;
+}
+
 .episodes {
-    max-width: 1200px;
-    padding: 56px var(--side) 80px;
-}
-
-.episodes h2 {
-    margin-bottom: 16px;
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-
-.episodes ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 12px;
     list-style: none;
 }
 
-.episodes li {
-    border-top: 1px solid #dcdcdc;
-}
-
-.episodes li:last-child {
-    border-bottom: 1px solid #dcdcdc;
-}
-
-.episode {
-    display: grid;
-    grid-template-columns: 40px 220px minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
+.episodes .plays {
+    display: block;
     width: 100%;
-    padding: 20px 16px 20px 8px;
-    border-radius: 4px;
-    color: inherit;
-    text-align: left;
-    text-decoration: none;
-    transition: background-color 0.2s;
-}
-
-.episode:not(.soon):hover {
-    background: #ececec;
-}
-
-.number {
-    font-size: 1.5rem;
-    color: var(--quiet);
-    text-align: center;
 }
 
 .still {
-    position: relative;
     display: block;
     aspect-ratio: 16 / 9;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #e4e4e4;
+    background: #f2f2f2;
 }
 
-.still img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.still svg {
-    position: absolute;
-    inset: 0;
-    width: 44px;
-    height: 44px;
-    margin: auto;
-    padding: 6px;
-    border: 1px solid #ffffff;
-    border-radius: 50%;
-    background: rgba(20, 20, 20, 0.6);
-    color: #ffffff;
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-
-.episode:hover .still svg,
-.episode:focus-visible .still svg {
-    opacity: 1;
-}
-
-.line {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-.line h3 {
-    font: inherit;
-    font-weight: 600;
-}
-
-.line > span {
-    flex: none;
-}
-
-.note {
+.caption {
     display: block;
     margin-top: 8px;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: var(--quiet);
 }
 
 /* Player */
@@ -317,72 +197,32 @@ html.playing .cursor {
     display: none;
 }
 
-/* Touch screens can't hover, so the play mark is always there */
-@media (hover: none) {
-    .still svg {
-        opacity: 1;
+@media (max-width: 1000px) {
+    .episodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Phones: one column */
 @media (max-width: 760px) {
     .hero {
-        height: 62vh;
-        min-height: 380px;
-    }
-
-    .hero-text {
-        bottom: 24px;
-    }
-
-    .play {
-        display: flex;
-        width: 100%;
-        margin-top: 18px;
+        height: auto;
+        aspect-ratio: 4 / 5;
     }
 
     .about {
         grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 12px 0 48px;
     }
 
-    .blurb {
-        font-size: 0.95rem;
+    .play {
+        padding: 10px 0;
+        margin-top: 0;
     }
 
     .episodes {
-        padding-top: 40px;
-    }
-
-    .episode {
-        grid-template-columns: 130px minmax(0, 1fr);
-        gap: 14px;
-        padding: 14px 0;
-    }
-
-    .number {
-        display: none;
-    }
-
-    .line {
-        flex-direction: column;
-        gap: 2px;
-        font-size: 0.9rem;
-    }
-
-    .line > span,
-    .note {
-        margin-top: 0;
-        font-size: 0.8rem;
-        color: var(--quiet);
-    }
-
-    .still svg {
-        width: 34px;
-        height: 34px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
     }
 }
