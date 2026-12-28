@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WE'RESTILLHERE</title>
-    <meta name="description" content="WE'RESTILLHERE, a video series directed by Noah Li.">
+    <meta name="description" content="WE'RESTILLHERE, a video series shot and edited by Noah Li.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Noah Li">
     <meta property="og:title" content="WE'RESTILLHERE">
-    <meta property="og:description" content="WE'RESTILLHERE, a video series directed by Noah Li.">
+    <meta property="og:description" content="WE'RESTILLHERE, a video series shot and edited by Noah Li.">
     <meta property="og:url" content="https://noahliportfolio.com/projects/werestillhere.html">
     <meta property="og:image" content="https://noahliportfolio.com/assets/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -46,13 +46,14 @@
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">YEAR:</span>
-                        <span class="meta-value">[Year]</span>
+                        <span class="meta-value">2026</span>
                     </div>
                 </div>
 
                 <div class="roles">
                     <span class="meta-label">ROLE:</span>
-                    <p>[Your roles]</p>
+                    <p>VIDEOGRAPHER</p>
+                    <p>EDITOR</p>
                 </div>
 
                 <!-- The list of videos, filled in by the script below -->
@@ -77,9 +78,10 @@
         //   clips  files in assets/videos/werestillhere/ (.mp4 loops, .jpg or .png stills). The first
         //          is shown large and the rest sit in pairs under it. With no clips yet, an empty frame shows.
         //   instagram  link to a public reel, played in Instagram's own player until there are clips
-        //   size   optional shape of the clips; leave it out for normal 16:9, or [1920, 1440] for 4:3
+        //   size   optional shape of the clips; leave it out for normal 16:9, [1920, 1440] for 4:3
+        //          or [1080, 1920] for an upright video
         const videos = [
-            { title: '[Video 1 title]', instagram: 'https://www.instagram.com/reel/DhTbZN8SsDH/', clips: [] }
+            { title: 'zoshi pop-up / frames & flow', date: '2026', instagram: 'https://www.instagram.com/reel/DhTbZN8SsDH/', clips: [] }
         ];
 
         const FOLDER = '../assets/videos/werestillhere/';
@@ -100,7 +102,7 @@
                 </div>
                 <div class="series-clips">
                     ${v.clips.length
-                        ? v.clips.map(file => `<div class="media-item">${media(file, v.title, v.size || [1920, 1080])}</div>`).join('')
+                        ? v.clips.map(file => `<div class="media-item${v.size && v.size[1] > v.size[0] ? ' upright' : ''}">${media(file, v.title, v.size || [1920, 1080])}</div>`).join('')
                         : v.instagram ? `<div class="media-item">${reel(v.instagram)}</div>`
                         : '<div class="media-item series-empty"></div>'}
                 </div>

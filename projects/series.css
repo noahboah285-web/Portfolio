@@ -85,15 +85,30 @@ html {
     background: #e9e9e9;
 }
 
+/* The reel is positioned against its own block while it loads */
+.series-clips .media-item {
+    position: relative;
+}
+
 /* An Instagram reel keeps Instagram's own upright shape, so it isn't stretched to the column */
 .series-clips .instagram-media {
     width: 100%;
-    max-width: 480px;
-    font-size: 0.75rem;
+    min-width: 0 !important;    /* embed.js sets its own sizes on the element */
+    max-width: 480px !important;
 }
 
 .series-clips .instagram-media a {
+    font-size: 0.75rem;
+    font-weight: 500;
     color: inherit;
+}
+
+/* Upright clips are shown whole, as tall as the window, instead of cropped to the column */
+.media-item.upright video,
+.media-item.upright img {
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 /* Phones: the text sits above the videos */
