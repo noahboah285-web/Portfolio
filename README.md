@@ -65,6 +65,16 @@ For a home page preview, also make a `_low.mp4` copy next to it:
 ffmpeg -i output.mp4 -vf "scale=-2:540" -c:v libx264 -crf 27 -an -movflags +faststart output_low.mp4
 ```
 
+## Adding an episode to WE'RESTILLHERE
+
+The series page, `projects/werestillhere.html`, builds itself from the `episodes` list near the bottom of the file. Put the video and a `.jpg` picture with the same name in `assets/videos/werestillhere/`, then add a line to the end of the list:
+
+```js
+{ title: 'Episode title', film: '2.mp4', length: '2:10', about: 'A line about it.' }
+```
+
+`length` and `about` are optional. For a video that lives on Instagram or YouTube, use `watch: 'https://...'` and `still: '2.jpg'` in place of `film`. The numbering, episode count and layout update on their own. The look is in `projects/series.css`, and the banner is `banner.mp4` (a silent loop) and `banner.jpg`.
+
 ## Deploying
 
 The site is hosted on GitHub Pages with the custom domain in `CNAME`. Anything merged into `main` goes live within a minute or two.

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WE'RESTILLHERE</title>
+    <meta name="description" content="WE'RESTILLHERE, a series by Noah Li documenting the creative journey of William Adebiyi, a painter and music artist.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Noah Li">
+    <meta property="og:title" content="WE'RESTILLHERE">
+    <meta property="og:description" content="WE'RESTILLHERE, a series by Noah Li documenting the creative journey of William Adebiyi, a painter and music artist.">
+    <meta property="og:url" content="https://noahliportfolio.com/projects/werestillhere.html">
+    <meta property="og:image" content="https://noahliportfolio.com/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="series.css">
+    <link rel="stylesheet" href="../home-link.css">
+    <link rel="stylesheet" href="../cursor.css?v=2">
+</head>
+<body>
+
+    <!-- Home link -->
+    <a href="../index.html" class="home-link">← HOME</a>
+
+    <main id="series">
+        <!-- BANNER: a silent loop with the title over it -->
+        <section class="hero">
+            <video class="hero-video" src="../assets/videos/werestillhere/banner.mp4" poster="../assets/videos/werestillhere/banner.jpg" data-lazy muted loop playsinline preload="none" aria-hidden="true"></video>
+            <div class="hero-text">
+                <h1>WE'RESTILLHERE</h1>
+                <button class="play" id="play" type="button">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>Play
+                </button>
+            </div>
+        </section>
+
+        <section class="about">
+            <div>
+                <p class="facts"><span>2026</span><span id="count"></span></p>
+                <p class="blurb">WE'RESTILLHERE is a series documenting the creative journey of William Adebiyi, a painter and music artist. Each episode spends time with the people and moments that shape his art.</p>
+            </div>
+            <dl class="credits">
+                <div><dt>Artist:</dt> <dd>WILL WAS HERE</dd></div>
+                <div><dt>Created by:</dt> <dd>William Adebiyi</dd></div>
+                <div><dt>Shot and edited by:</dt> <dd>Noah Li</dd></div>
+            </dl>
+        </section>
+
+        <section class="episodes">
+            <h2>Episodes</h2>
+            <ol id="episodes"></ol>
+        </section>
+    </main>
+
+    <!-- PLAYER: covers the page while an episode plays -->
+    <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Episode player" hidden>
+        <video id="player-video" controls playsinline></video>
+        <div class="player-bar">
+            <button id="player-close" type="button">← Back</button>
+            <span id="player-title"></span>
+        </div>
+    </div>
+
+    <script>
+        // THE SERIES. To add the next episode, add a line to the end of this list. The numbering, the
+        // episode count and the layout all follow from it.
+        //   title   the episode's name
+        //   film    the video, in assets/videos/werestillhere/. A .jpg with the same name is its picture
+        //   length  optional running time, for example '1:34'
+        //   about   optional line or two under the title
+        //   watch   optional link that opens instead, for a video that lives on Instagram or YouTube
+        //   still   optional picture, for an episode with no film
+        // An episode with no film and no link shows as coming soon.
+        const episodes = [
+            { title: 'zoshi pop-up / frames & flow', film: '1.mp4', length: '1:34', about: 'Calgary, Alberta, 2026.' }
+        ];
+
+        const FOLDER = '../assets/videos/werestillhere/';
+        const $ = id => document.getElementById(id);
+        const stillOf = e => e.still || (e.film && e.film.replace(/\.mp4$/i, '.jpg'));
+
+        $('count').textContent = episodes.length === 1 ? '1 Episode' : `${episodes.length} Episodes`;
+        $('episodes').innerHTML = episodes.map((e, i) => {
+            const inside = `
+                <span class="number">${i + 1}</span>
+                <span class="still">
+                    ${stillOf(e) ? `<img src="${FOLDER + stillOf(e)}" width="1280" height="720" alt="" loading="lazy">` : ''}
+                    ${e.film || e.watch ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : ''}
+                </span>
+                <span class="words">
+                    <span class="line"><h3>${e.title}</h3><span>${e.film || e.watch ? e.length || '' : 'Coming soon'}</span></span>
+                    ${e.about ? `<span class="note">${e.about}</span>` : ''}
+                </span>`;
+            return '<li>' + (e.film ? `<button class="episode" type="button" data-i="${i}">${inside}</button>`
+                : e.watch ? `<a class="episode" href="${e.watch}" target="_blank" rel="noopener">${inside}</a>`
+                : `<div class="episode soon">${inside}</div>`) + '</li>';
+        }).join('');
+
+        // Player: opens over the page, moves on to the next episode by itself, and Esc closes it.
+        const hero = document.querySelector('.hero-video'), video = $('player-video');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (calm) hero.removeAttribute('data-lazy');   // the banner stays a still picture
+        let opener = null;
+
+        function openEpisode(i) {
+            if ($('player').hidden) opener = document.activeElement;
+            const e = episodes[i];
+            video.src = FOLDER + e.film;
+            video.dataset.i = i;
+            $('player-title').textContent = `${i + 1}. ${e.title}`;
+            $('player').hidden = false;
+            $('series').inert = true;
+            document.documentElement.classList.add('playing');
+            hero.pause();
+            $('player-close').focus({ preventScroll: true });
+            video.play().catch(() => {});
+        }
+        function closePlayer() {
+            if (document.fullscreenElement) document.exitFullscreen();
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+            $('player').hidden = true;
+            $('series').inert = false;
+            document.documentElement.classList.remove('playing');
+            if (opener) opener.focus({ preventScroll: true });
+            if (!calm && scrollY < innerHeight) hero.play().catch(() => {});
+        }
+
+        const first = episodes.findIndex(e => e.film);
+        $('play').hidden = first < 0;
+        $('play').addEventListener('click', () => openEpisode(first));
+        $('episodes').addEventListener('click', ev => {
+            const row = ev.target.closest('button.episode');
+            if (row) openEpisode(+row.dataset.i);
+        });
+        $('player-close').addEventListener('click', closePlayer);
+        addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('player').hidden) closePlayer(); });
+        video.addEventListener('ended', () => {
+            const next = episodes.findIndex((e, i) => i > +video.dataset.i && e.film);
+            if (next < 0) closePlayer();
+            else openEpisode(next);
+        });
+
+        window.CURSOR_LABEL = 'Play';   // what the square cursor says over an episode
+    </script>
+    <script src="../lazy-video.js"></script>
+    <script src="../cursor.js?v=5"></script>
+    <script src="../scribble.js"></script>
+</body>
+</html>
