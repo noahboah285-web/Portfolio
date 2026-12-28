@@ -76,15 +76,20 @@
         //   watch  optional link to the full video, for example on YouTube
         //   clips  files in assets/videos/werestillhere/ (.mp4 loops, .jpg or .png stills). The first
         //          is shown large and the rest sit in pairs under it. With no clips yet, an empty frame shows.
+        //   instagram  link to a public reel, played in Instagram's own player until there are clips
         //   size   optional shape of the clips; leave it out for normal 16:9, or [1920, 1440] for 4:3
         const videos = [
-            { title: 'Coming soon', clips: [] }
+            { title: '[Video 1 title]', instagram: 'https://www.instagram.com/reel/DhTbZN8SsDH/', clips: [] }
         ];
 
         const FOLDER = '../assets/videos/werestillhere/';
         const media = (file, title, [w, h]) => /\.mp4$/i.test(file)
             ? `<video src="${FOLDER + file}" width="${w}" height="${h}" data-lazy muted loop playsinline preload="none"></video>`
             : `<img src="${FOLDER + file}" width="${w}" height="${h}" alt="${title}" loading="lazy">`;
+
+        // Instagram's embed.js turns this into its player. The link stays if the player can't load.
+        const reel = url => `<blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
+            <a href="${url}" target="_blank" rel="noopener">Watch on Instagram ↗</a></blockquote>`;
 
         document.getElementById('series-feed').innerHTML = videos.map((v, i) => `
             <section class="series-video" id="video-${i + 1}">
@@ -96,9 +101,17 @@
                 <div class="series-clips">
                     ${v.clips.length
                         ? v.clips.map(file => `<div class="media-item">${media(file, v.title, v.size || [1920, 1080])}</div>`).join('')
+                        : v.instagram ? `<div class="media-item">${reel(v.instagram)}</div>`
                         : '<div class="media-item series-empty"></div>'}
                 </div>
             </section>`).join('');
+
+        if (document.querySelector('.instagram-media')) {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.instagram.com/embed.js';
+            document.body.append(script);
+        }
 
         document.getElementById('series-index').innerHTML = videos.map((v, i) =>
             `<li><a href="#video-${i + 1}">${i + 1}. ${v.title}</a></li>`).join('');

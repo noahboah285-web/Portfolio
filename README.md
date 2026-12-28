@@ -73,7 +73,7 @@ The series page, `projects/werestillhere.html`, builds itself from the `videos` 
 { title: 'Video title', date: 'JAN 2027', watch: 'https://...', clips: ['2_1.mp4', '2_2.mp4', '2_3.mp4'] }
 ```
 
-`date` and `watch` are optional. The numbering, the list on the left and the layout update on their own. The series layout is in `projects/series.css`.
+`date` and `watch` are optional. For a public Instagram reel, use `instagram: 'https://www.instagram.com/reel/.../'` with `clips: []`; once `clips` has files they replace the reel. The numbering, the list on the left and the layout update on their own. The series layout is in `projects/series.css`.
 
 ## Deploying
 
