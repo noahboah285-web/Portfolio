@@ -79,6 +79,10 @@ The series page, `projects/werestillhere.html`, builds itself from the `episodes
 
 `length` and `about` are optional. For a video that lives on Instagram or YouTube, use `watch: 'https://...'` and `still: '2.jpg'` in place of `film`. The numbering, episode count and layout update on their own. The look is in `projects/series.css`, and the banner is `banner.mp4` (a silent loop) and `banner.jpg`.
 
+## The photo behind the crooked frame
+
+On the All Work wall (not on phones) the Milkrun frame hangs crooked. The first click straightens it and a behind-the-scenes photo falls out; the next click opens the project. To change the photo, replace `assets/images/behind/milkrun.jpg` with a JPG about 1600px on its long side. To move the secret to another film, move `crooked` and `behind` to that film's line in the `films` list in `works.html`. `drop` is how far the photo falls, so pick a film with empty wall below it.
+
 ## Deploying
 
 The site is hosted on GitHub Pages with the custom domain in `CNAME`. Anything merged into `main` goes live within a minute or two.

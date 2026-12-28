@@ -393,6 +393,32 @@ body.gallery-mode .header > * {
     cursor: inherit;
 }
 
+/* A photo tucked behind a crooked frame (easter egg). It stays unseen until the frame is
+   straightened. The limits keep any shape of photo small enough to hide back there. */
+.gallery-wall .behind {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+    cursor: pointer;
+}
+
+.gallery-wall .behind.out {
+    visibility: visible;
+}
+
+.gallery-wall .behind img {
+    display: block;
+    max-width: 320px;
+    max-height: 230px;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.gallery-wall .behind:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 8px;
+}
+
 /* One small line under each film */
 .wall-label {
     position: absolute;

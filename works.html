@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=20">
+    <link rel="stylesheet" href="works-style.css?v=21">
     <link rel="stylesheet" href="home-link.css?v=2">
     <script src="home-link.js?v=2"></script>
     <link rel="stylesheet" href="cursor.css?v=2">
@@ -190,8 +190,8 @@
         </div>
     </section>
 
-    <!-- One poster, large. Opens when a poster on the design wall is clicked. -->
-    <div class="wall-viewer" id="wall-viewer" role="dialog" aria-modal="true" aria-label="Poster" hidden>
+    <!-- One picture, large. Opens when a poster, or a photo that fell from behind a frame, is clicked. -->
+    <div class="wall-viewer" id="wall-viewer" role="dialog" aria-modal="true" aria-label="Enlarged picture" hidden>
         <img id="wall-viewer-img" alt="">
     </div>
 
@@ -238,7 +238,9 @@
             { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 160, w: 440, h: 330 },
             { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 280, w: 640, h: 480 },
             { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 160, w: 480, h: 270 },
-            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 580, w: 380, h: 285 },
+            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 580, w: 380, h: 285,
+              // Easter egg: hangs crooked (degrees). The first click straightens it and this photo falls out from behind.
+              crooked: 3.5, behind: { src: 'assets/images/behind/milkrun.jpg', alt: 'Behind the scenes of Milkrun ‘25', drop: 355 } },
             { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 550, w: 440, h: 248 },
             { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 870, w: 460, h: 259 },
             // A series: its page holds every video, so it stays one piece on the wall.
@@ -269,9 +271,14 @@
         function hangWall({ room, wall, pieces, extra = '', extent, onMove }) {
             wall.style.width = WALL_W + 'px';
             wall.style.height = WALL_H + 'px';
-            wall.innerHTML = pieces.map((p, i) => `
+            // Photos tucked behind a frame come first, so the frames cover them.
+            wall.innerHTML = pieces.map((p, i) => p.behind ? `
+                <div class="behind" role="button" aria-label="${p.behind.alt}" data-i="${i}"
+                     style="left:${p.x + p.w / 2}px;top:${p.y + p.h / 2}px">
+                    <img src="${p.behind.src}" alt="" draggable="false" loading="lazy">
+                </div>` : '').join('') + pieces.map((p, i) => `
                 <div class="piece${p.autoplay ? ' autoplay' : ''}" ${p.autoplay ? '' : 'tabindex="0" role="button"'} aria-label="${p.title}" data-i="${i}"
-                     style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px">
+                     style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px${p.crooked ? `;transform:rotate(${p.crooked}deg)` : ''}">
                     <div class="frame">
                         <img src="${p.still}" alt="" draggable="false">
                         ${p.video ? `<video src="${p.video}" ${p.autoplay ? 'data-lazy ' : ''}muted loop playsinline preload="none"></video>` : ''}
@@ -335,7 +342,7 @@
             }, { passive: false });
 
             // Easter egg: shake the wall. Dragging quickly back and forth knocks the frames crooked;
-            // once the shaking stops they swing back level, one after another.
+            // once the shaking stops they swing back to how they hung, one after another.
             const SHAKE_STROKE = 50;   // px the pointer must travel one way for it to count
             const SHAKE_TIME = 320;    // ms: a slower stroke than this is ordinary dragging
             const SHAKE_TURNS = 3;     // quick changes of direction in a row before anything moves
@@ -343,7 +350,8 @@
             const calm = matchMedia('(prefers-reduced-motion: reduce)');
             const smallest = Math.min(...pieces.map(p => p.w));
             const tilts = els.map((el, i) => (
-                { el, max: MAX_TILT * Math.sqrt(smallest / pieces[i].w), angle: 0, speed: 0, rest: 0, levelAt: 0 }));
+                { el, max: MAX_TILT * Math.sqrt(smallest / pieces[i].w), home: pieces[i].crooked || 0,
+                    angle: pieces[i].crooked || 0, speed: 0, rest: 0, levelAt: 0 }));
             let swinging = 0, swungAt = 0;
 
             function swing(now) {
@@ -354,18 +362,23 @@
                 tilts.forEach(p => {
                     if (p.rest && now > p.levelAt) p.rest = 0;
                     for (let n = 0; n < steps; n++) {
-                        p.speed += ((p.rest - p.angle) * 110 - p.speed * 5) * 0.004;
+                        p.speed += (((p.rest || p.home) - p.angle) * 110 - p.speed * 5) * 0.004;
                         p.angle += p.speed * 0.004;
                     }
-                    if (p.rest || Math.abs(p.angle) > 0.02 || Math.abs(p.speed) > 0.2) {
+                    if (p.rest || Math.abs(p.angle - p.home) > 0.02 || Math.abs(p.speed) > 0.2) {
                         busy = true;
                         p.el.style.transform = `rotate(${p.angle.toFixed(3)}deg)`;
                     } else {
-                        p.angle = p.speed = 0;
-                        p.el.style.transform = '';
+                        p.angle = p.home;
+                        p.speed = 0;
+                        p.el.style.transform = p.home ? `rotate(${p.home}deg)` : '';
                     }
                 });
                 swinging = busy ? requestAnimationFrame(swing) : 0;
+            }
+
+            function startSwing() {
+                if (!swinging) { swungAt = performance.now(); swinging = requestAnimationFrame(swing); }
             }
 
             function knock() {
@@ -375,7 +388,38 @@
                     p.rest = p.max * (0.45 + Math.random() * 0.55) * (Math.random() < 0.5 ? -1 : 1);
                     p.levelAt = now + 700 + Math.random() * 700;
                 });
-                if (!swinging) { swungAt = now; swinging = requestAnimationFrame(swing); }
+                startSwing();
+            }
+
+            // Easter egg: the first click on a crooked frame straightens it, and the photo behind it
+            // falls out and lands below. After that the frame opens like any other.
+            const FALL = 1050;   // ms, landing included
+            let busyUntil = 0;   // so a double click doesn't leave the page before the photo lands
+            function openPiece(i) {
+                const p = tilts[i];
+                if (p.home) {
+                    p.home = p.rest = 0;
+                    if (calm.matches) { p.angle = p.speed = 0; p.el.style.transform = ''; }
+                    else { busyUntil = performance.now() + FALL; startSwing(); }
+                    if (pieces[i].behind) dropPhoto(i);
+                } else if (performance.now() > busyUntil) pieces[i].open();
+            }
+
+            function dropPhoto(i) {
+                const photo = wall.querySelector(`.behind[data-i="${i}"]`), drop = pieces[i].behind.drop;
+                const pose = (y, turn) => `translate(-50%, -50%) translateY(${y}px) rotate(${turn}deg)`;
+                photo.classList.add('out');
+                photo.tabIndex = 0;
+                photo.style.transform = pose(drop, -4);
+                if (calm.matches) return;
+                const fall = 'cubic-bezier(0.5, 0, 0.9, 0.6)', rise = 'cubic-bezier(0.2, 0.6, 0.5, 1)';
+                photo.animate([
+                    { transform: pose(0, 0), offset: 0 },
+                    { transform: pose(0, 0), offset: 0.12, easing: fall },   // the frame moves first
+                    { transform: pose(drop, -7), offset: 0.6, easing: rise },
+                    { transform: pose(drop - 22, -3), offset: 0.76, easing: fall },
+                    { transform: pose(drop, -4), offset: 1 }
+                ], FALL);
             }
 
             // Follows the drag along one axis and calls knock() on each quick turn once there are enough in a row.
@@ -439,8 +483,11 @@
                     else window.location.href = link.href;
                     return;
                 }
-                const piece = hits.find(n => n.classList && n.classList.contains('piece') && !n.classList.contains('autoplay'));
-                if (piece) pieces[+piece.dataset.i].open();
+                const piece = hits.find(n => n.matches('.piece:not(.autoplay), .behind.out'));
+                if (!piece) return;
+                const i = +piece.dataset.i;
+                if (piece.matches('.behind')) showLarge(pieces[i].behind.src, pieces[i].behind.alt);
+                else openPiece(i);
             });
             room.addEventListener('pointercancel', release);
 
@@ -463,17 +510,22 @@
                     });
                 }
                 piece.addEventListener('keydown', e => {
-                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pieces[i].open(); }
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPiece(i); }
                 });
             });
+            wall.querySelectorAll('.behind').forEach(photo => photo.addEventListener('keydown', e => {
+                const { src, alt } = pieces[+photo.dataset.i].behind;
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showLarge(src, alt); }
+            }));
 
             room.addEventListener('wheel', () => cancelAnimationFrame(gliding), { passive: true });
             return { glideTo };
         }
 
-        // Clicking a poster shows it large.
+        // Clicking a poster, or a photo that fell out from behind a frame, shows it large.
         const viewer = document.getElementById('wall-viewer');
         const viewerImg = document.getElementById('wall-viewer-img');
+        const showLarge = (src, alt) => { viewerImg.src = src; viewerImg.alt = alt; viewer.hidden = false; };
         const closeViewer = () => { viewer.hidden = true; viewerImg.removeAttribute('src'); };
         viewer.addEventListener('click', closeViewer);
         addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) closeViewer(); });
@@ -494,7 +546,7 @@
                 ...reels.map(r => at('editing', { ...r, still: `assets/images/edit-stills/${r.still}.jpg`, label: `<b>${r.title}</b>`, autoplay: true,
                     open: () => {} })),
                 ...posters.map(p => at('design', { ...p, still: `assets/images/graphics/${p.file}.jpg`,
-                    open: () => { viewerImg.src = `assets/images/graphics/${p.file}.jpg`; viewerImg.alt = p.title; viewer.hidden = false; } }))
+                    open: () => showLarge(`assets/images/graphics/${p.file}.jpg`, p.title) }))
             ],
             extra: `
                 <div class="wall-text" style="left:${ed.left + 1720}px;top:${ed.top + 240}px;width:420px">
