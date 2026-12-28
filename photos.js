@@ -34,7 +34,7 @@
         if (p.large) {
             const smallWidth = Math.round(p.w * Math.min(1, 1000 / Math.max(p.w, p.h)));
             const half = layout !== 'full';
-            img.sizes = half ? '(max-aspect-ratio: 9/10) 62vw, 25vw' : '(max-aspect-ratio: 9/10) 100vw, 50vw';
+            img.sizes = half ? '(max-width: 760px) 100vw, (max-aspect-ratio: 9/10) 62vw, 25vw' : '(max-width: 760px) 100vw, (max-aspect-ratio: 9/10) 100vw, 50vw';
             img.srcset = `${encodeURI(p.small)} ${smallWidth}w, ${encodeURI(p.large)} ${p.w}w`;
         }
         img.src = p.small;
@@ -51,7 +51,9 @@
         list.forEach((p, i) => {
             const side = i % 2, place = Math.floor(i / 2);
             const layouts = side ? RIGHT : LEFT;
-            pages[side].append(print(p, i + 1, layouts[place % layouts.length]));
+            const el = print(p, i + 1, layouts[place % layouts.length]);
+            el.style.order = i;    // phones show both pages as one list (photos-style.css)
+            pages[side].append(el);
         });
     }
 

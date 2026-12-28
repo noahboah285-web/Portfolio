@@ -261,12 +261,55 @@
                 padding: 0 24px 24px 24px;
             }
 
+            .project-info {
+                margin-top: 44px;
+            }
+
+            .description p {
+                max-width: none;
+                font-size: 1rem;
+                line-height: 1.55;
+            }
+
+            .project-title {
+                margin: 24px 0;
+                font-size: 1.35rem;
+            }
+
+            .meta-label {
+                font-size: 0.8rem;
+            }
+
+            .meta-value,
+            .roles p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            /* The whole interview as plain text, instead of a small box that scrolls by itself */
             .script-container {
-                height: 70vh;
+                height: auto;
+            }
+
+            .script-viewport {
+                overflow: visible;
+                padding: 24px 20px;
+            }
+
+            .script-line,
+            .script-line:hover,
+            .script-line.active {
+                color: #111111;
+                font-size: 1rem;
+                font-weight: 400;
+                line-height: 1.6;
+                white-space: pre-line;
+                transform: none;
+                user-select: text;
             }
         }
     </style>
-    <link rel="stylesheet" href="../home-link.css">
+    <link rel="stylesheet" href="../home-link.css?v=2">
     <script src="../home-link.js?v=2"></script>
     <link rel="stylesheet" href="../cursor.css?v=2">
 </head>

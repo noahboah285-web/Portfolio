@@ -17,6 +17,8 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 
 The "← BACK" link in the top left corner of All Work, the photo gallery and the film project pages is shared: `home-link.css` styles it, and `home-link.js` sends it to the page the visitor came from, or to the homepage if they opened the page directly.
 
+On phones the pages drop to plain layouts: the film pages put the text above the videos, and the photo gallery is one list instead of a book.
+
 The pen scribble that appears under clickable text on hover is `scribble.js`, loaded by every page except the photo tool. Its speed and thickness are set at the top of the file.
 
 Media lives in `assets/`:

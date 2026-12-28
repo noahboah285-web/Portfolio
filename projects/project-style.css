@@ -167,4 +167,29 @@ body {
     .stacks .project-gallery {
         padding: 0 24px 24px 24px;
     }
+
+    .stacks .project-info {
+        margin-top: 44px;
+    }
+
+    .stacks .description p {
+        max-width: none;
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .stacks .project-title {
+        margin: 24px 0;
+        font-size: 1.35rem;
+    }
+
+    .stacks .meta-label {
+        font-size: 0.8rem;
+    }
+
+    .stacks .meta-value,
+    .stacks .roles p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
 }
