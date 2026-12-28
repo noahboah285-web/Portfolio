@@ -127,3 +127,44 @@ body {
 .media-item video {
     height: auto;           /* Keeps each clip's shape while it loads */
 }
+
+/* YouTube player: always 16:9 */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Small screens: text above the videos, on pages whose layout has "stacks" */
+@media (max-width: 850px) {
+    .project-layout.stacks {
+        grid-template-columns: 100%;
+    }
+
+    .stacks .project-info {
+        position: relative;
+        top: 0;
+        height: auto;
+        padding: 16px 24px 24px;
+    }
+
+    /* One column here, so the link scrolls away instead of covering the videos */
+    .home-link:has(+ .stacks) {
+        position: absolute;
+    }
+
+    .stacks .project-gallery {
+        padding: 0 24px 24px 24px;
+    }
+}
