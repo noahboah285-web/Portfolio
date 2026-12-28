@@ -418,6 +418,16 @@ body.gallery-mode .header > * {
     text-underline-offset: 3px;
 }
 
+/* Tiny picture between the clusters (easter egg). Laid out large and scaled down to about
+   8px, so it stays sharp and keeps its shape when you zoom in on it. */
+.wall-speck {
+    position: absolute;
+    max-width: 640px;
+    max-height: 480px;
+    transform: translate(-50%, -50%) scale(0.0125);
+    pointer-events: none;
+}
+
 /* Hidden photo gallery link, far out on the wall */
 .wall-egg {
     position: absolute;

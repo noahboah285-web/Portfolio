@@ -69,6 +69,10 @@ For a home page preview, also make a `_low.mp4` copy next to it:
 ffmpeg -i output.mp4 -vf "scale=-2:540" -c:v libx264 -crf 27 -an -movflags +faststart output_low.mp4
 ```
 
+## The speck on the wall
+
+On the All Work wall (not on phones) there is a speck on the empty wall between the film, editing and design groups. It is a tiny picture that opens up when you zoom all the way in on it. To change it, replace `assets/images/speck.jpg` with a JPG about 1600px on its long side: a still, or a photo of a written note. Darker pictures are easier to spot on the white wall. `SPECK_X` and `SPECK_Y` in `works.html` set where it is.
+
 ## Adding an episode to WE'RESTILLHERE
 
 The series page, `projects/werestillhere.html`, builds itself from the `episodes` list near the bottom of the file. Put the video and a `.jpg` picture with the same name in `assets/videos/werestillhere/`, then add a line to the end of the list:

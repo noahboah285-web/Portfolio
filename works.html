@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=20">
+    <link rel="stylesheet" href="works-style.css?v=21">
     <link rel="stylesheet" href="home-link.css?v=2">
     <script src="home-link.js?v=2"></script>
     <link rel="stylesheet" href="cursor.css?v=2">
@@ -264,6 +264,10 @@
             { title: 'J. Lin', file: 'jlin', x: 1000, y: 700, w: 280, h: 350 }
         ];
 
+        // Easter egg: a speck on the empty wall between the three clusters. It is a tiny picture,
+        // and zooming all the way in on it opens it up. SPECK_X and SPECK_Y are its centre.
+        const SPECK_X = 3420, SPECK_Y = 2110;
+
         // Hangs pieces on the wall and makes it draggable, zoomable and shakeable.
         // extent is how far you can drag. Each piece's open() runs when it is clicked.
         function hangWall({ room, wall, pieces, extra = '', extent, onMove }) {
@@ -295,7 +299,21 @@
                 wall.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
                 onMove((innerWidth / 2 - tx) / s, (innerHeight / 2 - ty) / s);
             };
+            // Easter egg: only the speck lets you zoom in further than MAX_ZOOM. Past that point the zoom
+            // follows the speck instead of the pointer, and brings it to the middle of the screen as it opens up.
+            const SPECK_ZOOM = 100, SPECK_REACH = 240;   // px from the pointer that still counts as aiming at it
+            function zoomSpeck(f, cx, cy) {
+                const x = tx + SPECK_X * s, y = ty + SPECK_Y * s;
+                if (s < MAX_ZOOM || (s === MAX_ZOOM && (f <= 1 || Math.hypot(x - cx, y - cy) > SPECK_REACH))) return false;
+                const ns = Math.min(SPECK_ZOOM, Math.max(MAX_ZOOM, s * f));
+                const pull = ns > s ? Math.log(ns / s) / Math.log(SPECK_ZOOM / s) : 0;
+                tx = x + (innerWidth / 2 - x) * pull - SPECK_X * ns;
+                ty = y + (innerHeight / 2 - y) * pull - SPECK_Y * ns;
+                s = ns; apply();
+                return true;
+            }
             const zoomAt = (f, cx, cy) => {
+                if (zoomSpeck(f, cx, cy)) return;
                 const ns = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s * f));
                 tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
             };
@@ -321,7 +339,9 @@
                 const step = now => {
                     const k = Math.min(1, (now - start) / TIME);
                     const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-                    const zoom = (from.s + (end.s - from.s) * e) * (1 - dip * Math.sin(Math.PI * e));
+                    // Leaving the speck, zoom out evenly so the trip isn't spent on blank wall.
+                    const level = from.s > MAX_ZOOM ? from.s * Math.pow(end.s / from.s, e) : from.s + (end.s - from.s) * e;
+                    const zoom = level * (1 - dip * Math.sin(Math.PI * e));
                     place(zoom, from.cx + (end.cx - from.cx) * e, from.cy + (end.cy - from.cy) * e);
                     if (k < 1) gliding = requestAnimationFrame(step);
                 };
@@ -507,6 +527,7 @@
                     <p><a href="https://www.instagram.com/shuttledesigns/" target="_blank" rel="noopener">Instagram ↗</a></p>
                     <p class="wall-text-body">Sports graphics, posters and visual identity for athletes and athletic brands, made in Photoshop.</p>
                 </div>
+                <img class="wall-speck" src="assets/images/speck.jpg" alt="" draggable="false" loading="lazy" style="left:${SPECK_X}px;top:${SPECK_Y}px">
                 <a class="wall-egg" href="photos.html" style="left:${EGG_X}px;top:${EGG_Y}px">Photos</a>`,
             extent: [EGG_X + 260, EGG_Y + 160],
             // The button for the cluster nearest the middle of the screen stays underlined as you drag.
