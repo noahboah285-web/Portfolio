@@ -448,6 +448,19 @@ body.project-body {
     overflow-y: auto;
     overflow-x: hidden;
 }
+
+/* Project pages: a plain header above the page, so the menu isn't see-through
+   and the links in it can be clicked */
+.project-body .header {
+    z-index: 20;
+    mix-blend-mode: normal;
+}
+
+.project-body .logo h1,
+.project-body .dots-btn {
+    color: #111111;
+}
+
 /* =========================================
    TOUCH DEVICES: AUTO-CYCLING PREVIEWS
    On phones the previews play on their own; the project being
@@ -521,16 +534,6 @@ body.project-body {
     /* The open menu covers the text under it */
     .header {
         z-index: 20;
-    }
-
-    /* Project pages: a plain header, so the menu isn't see-through */
-    .project-body .header {
-        mix-blend-mode: normal;
-    }
-
-    .project-body .logo h1,
-    .project-body .dots-btn {
-        color: #111111;
     }
 
     .back-home-link {
