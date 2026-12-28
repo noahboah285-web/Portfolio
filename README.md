@@ -70,10 +70,10 @@ ffmpeg -i output.mp4 -vf "scale=-2:540" -c:v libx264 -crf 27 -an -movflags +fast
 The series page, `projects/werestillhere.html`, builds itself from the `videos` list near the bottom of the file. Put the clips in `assets/videos/werestillhere/`, then add a line to the end of the list:
 
 ```js
-{ title: 'Video title', date: 'JAN 2027', watch: 'https://...', clips: ['2_1.mp4', '2_2.mp4', '2_3.mp4'] }
+{ title: 'Video title', date: '2027', film: '2.mp4', clips: ['2_1.mp4', '2_2.mp4'] }
 ```
 
-`date` and `watch` are optional. For a public Instagram reel, use `instagram: 'https://www.instagram.com/reel/.../'` with `clips: []`; once `clips` has files they replace the reel. The numbering, the list on the left and the layout update on their own. The series layout is in `projects/series.css`.
+`film` is the full video with sound and play controls; `2.jpg` next to it is the picture shown before it plays. `clips` are short silent loops under it, or `[]` for none. `date` and `watch` (a link to the video elsewhere) are optional. For a public Instagram reel, use `instagram: 'https://www.instagram.com/reel/.../'` with `clips: []`; a `film` or `clips` replaces the reel. The numbering, the list on the left and the layout update on their own. The series layout is in `projects/series.css`.
 
 ## Deploying
 

@@ -74,19 +74,26 @@
         //   title  shown above the video and in the list on the left
         //   date   optional, for example 'JAN 2027'
         //   watch  optional link to the full video, for example on YouTube
+        //   film   optional full video with sound, shown large with play controls. A .jpg with the
+        //          same name is the picture before it plays
         //   clips  files in assets/videos/werestillhere/ (.mp4 loops, .jpg or .png stills). The first
-        //          is shown large and the rest sit in pairs under it. With no clips yet, an empty frame shows.
-        //   instagram  link to a public reel, played in Instagram's own player until there are clips
+        //          is shown large and the rest sit in pairs under it. With a film, they go below it.
+        //          With neither yet, an empty frame shows.
+        //   instagram  link to a public reel, played in Instagram's own player until there is a film or clips
         //   size   optional shape of the clips; leave it out for normal 16:9, [1920, 1440] for 4:3
         //          or [1080, 1920] for an upright video
         const videos = [
-            { title: 'zoshi pop-up / frames & flow', date: '2026', instagram: 'https://www.instagram.com/reel/DhTbZN8SsDH/', clips: [] }
+            { title: 'zoshi pop-up / frames & flow', date: '2026', film: '1.mp4', clips: [] }
         ];
 
         const FOLDER = '../assets/videos/werestillhere/';
         const media = (file, title, [w, h]) => /\.mp4$/i.test(file)
             ? `<video src="${FOLDER + file}" width="${w}" height="${h}" data-lazy muted loop playsinline preload="none"></video>`
             : `<img src="${FOLDER + file}" width="${w}" height="${h}" alt="${title}" loading="lazy">`;
+
+        const player = (file, title, [w, h]) =>
+            `<video src="${FOLDER + file}" poster="${FOLDER + file.replace(/\.mp4$/i, '.jpg')}" width="${w}" height="${h}" aria-label="${title}" controls playsinline preload="none"></video>`;
+        const frame = (v, inside) => `<div class="media-item${v.size && v.size[1] > v.size[0] ? ' upright' : ''}">${inside}</div>`;
 
         // Instagram's embed.js turns this into its player. The link stays if the player can't load.
         const reel = url => `<blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
@@ -100,8 +107,9 @@
                     ${v.watch ? `<a href="${v.watch}" target="_blank" rel="noopener">Watch ↗</a>` : ''}
                 </div>
                 <div class="series-clips">
-                    ${v.clips.length
-                        ? v.clips.map(file => `<div class="media-item${v.size && v.size[1] > v.size[0] ? ' upright' : ''}">${media(file, v.title, v.size || [1920, 1080])}</div>`).join('')
+                    ${v.film || v.clips.length
+                        ? [...(v.film ? [player(v.film, v.title, v.size || [1920, 1080])] : []),
+                           ...v.clips.map(file => media(file, v.title, v.size || [1920, 1080]))].map(m => frame(v, m)).join('')
                         : v.instagram ? `<div class="media-item">${reel(v.instagram)}</div>`
                         : '<div class="media-item series-empty"></div>'}
                 </div>
