@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WE'RESTILLHERE</title>
+    <meta name="description" content="WE'RESTILLHERE, a video series directed by Noah Li.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Noah Li">
+    <meta property="og:title" content="WE'RESTILLHERE">
+    <meta property="og:description" content="WE'RESTILLHERE, a video series directed by Noah Li.">
+    <meta property="og:url" content="https://noahliportfolio.com/projects/werestillhere.html">
+    <meta property="og:image" content="https://noahliportfolio.com/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="project-style.css?v=3">
+    <link rel="stylesheet" href="series.css">
+    <link rel="stylesheet" href="../home-link.css">
+    <link rel="stylesheet" href="../cursor.css?v=2">
+</head>
+<body>
+
+    <!-- Home link -->
+    <a href="../index.html" class="home-link">← HOME</a>
+
+    <div class="project-layout">
+        
+        <!-- LEFT COLUMN: Sticky Text Section -->
+        <aside class="project-info">
+            <div class="info-content">
+                <div class="description">
+                    <!-- PLACEHOLDER: replace with the series description -->
+                    <p>[Series description goes here]</p>
+                </div>
+
+                <h1 class="project-title">WE'RESTILLHERE</h1>
+
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">CLIENT:</span>
+                        <span class="meta-value">[Artist name]</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">YEAR:</span>
+                        <span class="meta-value">[Year]</span>
+                    </div>
+                </div>
+
+                <div class="roles">
+                    <span class="meta-label">ROLE:</span>
+                    <p>[Your roles]</p>
+                </div>
+
+                <!-- The list of videos, filled in by the script below -->
+                <nav class="series-index" aria-label="Videos in this series">
+                    <span class="meta-label">VIDEOS:</span>
+                    <ol id="series-index"></ol>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: one block per video, filled in by the script below -->
+        <main class="project-gallery series-feed" id="series-feed"></main>
+
+    </div>
+
+    <script>
+        // THE SERIES. To add the next video, add a line to the end of this list. The numbering, the
+        // list on the left and the page layout all follow from it.
+        //   title  shown above the video and in the list on the left
+        //   date   optional, for example 'JAN 2027'
+        //   watch  optional link to the full video, for example on YouTube
+        //   clips  files in assets/videos/werestillhere/ (.mp4 loops, .jpg or .png stills). The first
+        //          is shown large and the rest sit in pairs under it. With no clips yet, an empty frame shows.
+        //   size   optional shape of the clips; leave it out for normal 16:9, or [1920, 1440] for 4:3
+        const videos = [
+            { title: 'Coming soon', clips: [] }
+        ];
+
+        const FOLDER = '../assets/videos/werestillhere/';
+        const media = (file, title, [w, h]) => /\.mp4$/i.test(file)
+            ? `<video src="${FOLDER + file}" width="${w}" height="${h}" data-lazy muted loop playsinline preload="none"></video>`
+            : `<img src="${FOLDER + file}" width="${w}" height="${h}" alt="${title}" loading="lazy">`;
+
+        document.getElementById('series-feed').innerHTML = videos.map((v, i) => `
+            <section class="series-video" id="video-${i + 1}">
+                <div class="series-bar">
+                    <h2>${i + 1}. ${v.title}</h2>
+                    ${v.date ? `<span>${v.date}</span>` : ''}
+                    ${v.watch ? `<a href="${v.watch}" target="_blank" rel="noopener">Watch ↗</a>` : ''}
+                </div>
+                <div class="series-clips">
+                    ${v.clips.length
+                        ? v.clips.map(file => `<div class="media-item">${media(file, v.title, v.size || [1920, 1080])}</div>`).join('')
+                        : '<div class="media-item series-empty"></div>'}
+                </div>
+            </section>`).join('');
+
+        document.getElementById('series-index').innerHTML = videos.map((v, i) =>
+            `<li><a href="#video-${i + 1}">${i + 1}. ${v.title}</a></li>`).join('');
+
+        // The video in the middle of the screen is the dark one in the list.
+        const links = document.querySelectorAll('#series-index a');
+        const inView = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            links.forEach(a => a.classList.toggle('current', a.hash === '#' + target.id));
+        }), { rootMargin: '-45% 0px -45% 0px' });
+        document.querySelectorAll('.series-video').forEach(el => inView.observe(el));
+    </script>
+    <script src="../lazy-video.js"></script>
+    <script src="../cursor.js?v=4"></script>
+    <script src="../scribble.js"></script>
+</body>
+</html>

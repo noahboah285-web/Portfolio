@@ -1,0 +1,117 @@
+/* A project page that holds a growing series of videos. Loaded after project-style.css.
+   Every video is the same block, added below the last, so new ones never move the others. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Left column: the list of videos */
+.series-index {
+    margin-top: 28px;
+}
+
+.series-index ol {
+    list-style: none;
+}
+
+.series-index a {
+    display: inline-block;
+    padding: 3px 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #767676;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.series-index a:hover,
+.series-index a.current {
+    color: #111111;
+}
+
+/* Right column: one block per video */
+.series-feed {
+    gap: 56px;
+}
+
+.series-video {
+    scroll-margin-top: 24px;
+}
+
+.series-bar {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.series-bar h2 {
+    font: inherit;
+}
+
+.series-bar span {
+    color: #666666;
+}
+
+.series-bar a {
+    margin-left: auto;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* First clip large, the rest in pairs; one left over at the end takes the full width */
+.series-clips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.series-clips .media-item:first-child,
+.series-clips .media-item:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+}
+
+.media-item img {
+    height: auto;
+}
+
+.series-empty {
+    aspect-ratio: 16 / 9;
+    max-height: calc(100vh - 48px);
+    background: #e9e9e9;
+}
+
+/* Phones: the text sits above the videos */
+@media (max-width: 760px) {
+    .project-layout {
+        display: block;
+    }
+
+    .project-info {
+        position: static;
+        height: auto;
+        padding: 16px 12px 24px;
+    }
+
+    .project-gallery {
+        padding: 12px;
+    }
+
+    .series-feed {
+        gap: 40px;
+    }
+
+    .series-clips {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
