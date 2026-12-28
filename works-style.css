@@ -528,6 +528,36 @@ body.gallery-mode .header > * {
 
     .header {
         margin: -12px -12px 16px;
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .header > .nav-right {
+        padding: 13px 0;
+    }
+
+    .filter-nav {
+        padding-bottom: 4px;
+    }
+
+    .filter-btn {
+        padding: 10px 0;
+        font-size: 13px;
+        line-height: 18px;
+        letter-spacing: 0.02em;
+        color: #666666;
+    }
+
+    /* The whole row opens the video, not just the words */
+    .editing-table td a {
+        display: block;
+        margin: -11px 0;
+        padding: 11px 0;
+    }
+
+    .design-info-footer a {
+        display: inline-block;
+        padding: 8px 0;
     }
 
     /* Film: no wall, just the list */
@@ -564,14 +594,14 @@ body.gallery-mode .header > * {
     .film-cap {
         display: block;
         margin-top: 6px;
-        font-size: 11px;
-        line-height: 14px;
+        font-size: 14px;
+        line-height: 20px;
         color: #111111;
     }
 
     .film-cap span {
         margin-left: 8px;
-        color: #9a9a9a;
+        color: #666666;
     }
 
     /* Video Editing: one column, small text */
@@ -587,18 +617,18 @@ body.gallery-mode .header > * {
     }
 
     .editing-table {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .editing-table th,
     .editing-table td {
-        padding: 6px 8px 6px 0;
+        padding: 11px 10px 11px 0;
         font-weight: 400;
         vertical-align: top;
     }
 
     .editing-table th {
-        color: #9a9a9a;
+        color: #666666;
     }
 
     .editing-gallery-column {
@@ -606,7 +636,7 @@ body.gallery-mode .header > * {
     }
 
     .card-meta-bar {
-        font-size: 11px;
+        font-size: 14px;
         font-weight: 400;
         margin-bottom: 6px;
         color: #111111;
@@ -629,7 +659,7 @@ body.gallery-mode .header > * {
         gap: 16px;
         margin-top: 40px;
         padding-top: 16px;
-        font-size: 11px;
+        font-size: 14px;
         line-height: 1.5;
     }
 

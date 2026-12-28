@@ -311,7 +311,7 @@ body {
 /* =========================================
    TALL SCREENS: the book is turned, one page above the other
 ========================================= */
-@media (max-aspect-ratio: 9 / 10) {
+@media (min-width: 761px) and (max-aspect-ratio: 9 / 10) {
     .book {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
@@ -361,5 +361,76 @@ body {
 
     .book-empty {
         grid-template: 1fr 1fr / 1fr;
+    }
+}
+
+/* =========================================
+   PHONES: no book, just one list of photos to scroll
+========================================= */
+@media (max-width: 760px) {
+    .header {
+        background: #ffffff;
+        font-size: min(13px, 3.4vw);
+        line-height: 18px;
+    }
+
+    .header > * {
+        color: #111111 !important;   /* photos.js colours these to suit the photo underneath */
+    }
+
+    .header a {
+        padding: 13px 0;
+        font-size: inherit;
+    }
+
+    .places {
+        position: static;
+        gap: 8px;
+        padding-top: 13px;
+    }
+
+    .places button {
+        margin: -13px -4px;
+        padding: 13px 4px;
+    }
+
+    .book {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 44px 0 24px;
+        overflow-y: auto;
+    }
+
+    /* Both pages join into one list. photos.js numbers the photos to keep them in order. */
+    .page {
+        display: contents;
+    }
+
+    .hinge {
+        display: none;
+    }
+
+    #book .print {
+        flex: none;
+        width: 100%;
+        height: auto;
+        margin: 0;
+    }
+
+    #book .print img {
+        height: auto;
+    }
+
+    .book-empty {
+        grid-template: 1fr / 1fr;
+    }
+
+    .book-empty::before {
+        content: none;
+    }
+
+    .enlarged-bar {
+        font-size: 16px;
     }
 }

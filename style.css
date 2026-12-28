@@ -460,3 +460,126 @@ body.project-body {
 .auto-preview .work-item.is-previewing {
     opacity: 1;
 }
+
+/* =========================================
+   PHONES: easy to read and easy to tap
+========================================= */
+@media (max-width: 768px) {
+    /* As tall as the visible screen, and scrolls if the text doesn't fit */
+    body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .dots-btn {
+        margin: -14px -14px -14px 0;
+        padding: 14px;
+    }
+
+    .close-btn {
+        top: 0;
+        right: 0;
+        padding: 10px 16px;
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+
+    .contact-tab {
+        width: 270px;
+        gap: 0;
+    }
+
+    .contact-tab a {
+        display: block;
+        padding: 10px 0;
+        font-size: 1rem;
+    }
+
+    .contact-tab .portfolio-btn {
+        padding: 12px;
+    }
+
+    .label {
+        font-size: 0.875rem;
+    }
+
+    /* Home and Engineering: one project per line */
+    .works-list .work-item,
+    .eng-works-list .work-item {
+        display: block;
+        margin-right: 0;
+        padding: 7px 0;
+        line-height: 1.2;
+    }
+
+    .works-list .comma {
+        display: none;
+    }
+
+    /* The open menu covers the text under it */
+    .header {
+        z-index: 20;
+    }
+
+    /* Project pages: a plain header, so the menu isn't see-through */
+    .project-body .header {
+        mix-blend-mode: normal;
+    }
+
+    .project-body .logo h1,
+    .project-body .dots-btn {
+        color: #111111;
+    }
+
+    .back-home-link {
+        display: block;
+        margin: -12px 0;
+        padding: 12px 12px 12px 0;
+        color: #111111;
+    }
+
+    .back-home-link h1::before {
+        content: '← ';
+    }
+
+    .project-category {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .project-container model-viewer {
+        height: 380px !important;   /* the size is set on the element itself */
+    }
+}
+
+/* Phones and small tablets: white text on a slightly darkened video. Blending it
+   with the video, as on desktop, is hard to read over mid-tones. */
+@media (max-width: 768px) and (hover: none) {
+    body:not(.project-body) .header,
+    .works-container {
+        mix-blend-mode: normal;
+    }
+
+    .video-preview-container {
+        background: #111111;
+    }
+
+    .video-preview-container::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 110px),
+            linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+    }
+
+    .auto-preview .work-item[data-video] {
+        opacity: 0.75;
+    }
+
+    .auto-preview .work-item.is-previewing {
+        opacity: 1;
+    }
+}

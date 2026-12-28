@@ -11,3 +11,12 @@
     color: #111111;
     text-decoration: none;
 }
+
+/* Phones: larger, and easier to tap */
+@media (max-width: 760px) {
+    .home-link {
+        padding: 13px 16px 13px 0;
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
