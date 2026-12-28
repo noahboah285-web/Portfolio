@@ -1,143 +1,378 @@
-/* A project page that holds a growing series of videos. Loaded after project-style.css.
-   Every video is the same block, added below the last, so new ones never move the others. */
-html {
-    scroll-behavior: smooth;
+/* A film series page: a wide banner, a Play button and a list of episodes, on black.
+   Each episode is one row, so new ones only make the list longer. */
+:root {
+    --ground: #141414;
+    --quiet: #a9a9a9;
+    --title: #ece683;       /* the yellow of the titles in the films */
+    --side: clamp(16px, 4vw, 60px);
 }
 
-/* Left column: the list of videos */
-.series-index {
-    margin-top: 28px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.series-index ol {
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--ground);
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Home link: its size comes from home-link.css */
+a.home-link {
+    position: absolute;
+    top: 0;
+    left: 12px;
+    z-index: 20;
+    color: #ffffff;
+}
+
+/* Banner */
+.hero {
+    position: relative;
+    height: min(56.25vw, 86vh);
+    min-height: 420px;
+    overflow: hidden;
+}
+
+.hero-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero::after {              /* darkens the words' corner and melts into the page */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--ground) 0, rgba(20, 20, 20, 0.55) 22%, transparent 50%),
+        linear-gradient(to right, rgba(20, 20, 20, 0.7), transparent 60%),
+        linear-gradient(to bottom, rgba(20, 20, 20, 0.6), transparent 90px);
+}
+
+.hero-text {
+    position: absolute;
+    z-index: 1;
+    left: var(--side);
+    right: var(--side);
+    bottom: 11%;
+}
+
+.hero h1 {
+    font-size: clamp(2.3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--title);
+}
+
+.play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 10px 28px 10px 20px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #111111;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.play:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Description and credits */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px 64px;
+    max-width: 1200px;
+    padding: 8px var(--side) 0;
+}
+
+.facts {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--quiet);
+}
+
+.blurb {
+    max-width: 62ch;
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.credits {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.credits dt,
+.credits dd {
+    display: inline;
+}
+
+.credits dt {
+    color: var(--quiet);
+}
+
+/* Episodes */
+.episodes {
+    max-width: 1200px;
+    padding: 56px var(--side) 80px;
+}
+
+.episodes h2 {
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.episodes ol {
     list-style: none;
 }
 
-.series-index a {
-    display: inline-block;
-    padding: 3px 0;
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.35;
-    color: #767676;
-    text-decoration: none;
-    transition: color 0.2s ease;
+.episodes li {
+    border-top: 1px solid #404040;
 }
 
-.series-index a:hover,
-.series-index a.current {
-    color: #111111;
+.episodes li:last-child {
+    border-bottom: 1px solid #404040;
 }
 
-/* Right column: one block per video */
-.series-feed {
-    gap: 56px;
-}
-
-.series-video {
-    scroll-margin-top: 24px;
-}
-
-.series-bar {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 8px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.35;
-}
-
-.series-bar h2 {
-    font: inherit;
-}
-
-.series-bar span {
-    color: #666666;
-}
-
-.series-bar a {
-    margin-left: auto;
-    color: inherit;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-/* First clip large, the rest in pairs; one left over at the end takes the full width */
-.series-clips {
+.episode {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.series-clips .media-item:first-child,
-.series-clips .media-item:last-child:nth-child(even) {
-    grid-column: 1 / -1;
-}
-
-.media-item img {
-    height: auto;
-}
-
-.series-empty {
-    aspect-ratio: 16 / 9;
-    max-height: calc(100vh - 48px);
-    background: #e9e9e9;
-}
-
-/* The reel is positioned against its own block while it loads */
-.series-clips .media-item {
-    position: relative;
-}
-
-/* An Instagram reel keeps Instagram's own upright shape, so it isn't stretched to the column */
-.series-clips .instagram-media {
+    grid-template-columns: 40px 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
     width: 100%;
-    min-width: 0 !important;    /* embed.js sets its own sizes on the element */
-    max-width: 480px !important;
-}
-
-.series-clips a {
-    font-size: 0.75rem;
-    font-weight: 500;
+    padding: 20px 16px 20px 8px;
+    border-radius: 4px;
     color: inherit;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color 0.2s;
 }
 
-/* Upright clips are shown whole, as tall as the window, instead of cropped to the column */
-.media-item.upright video,
-.media-item.upright img {
-    width: auto;
-    max-width: 100%;
+.episode:not(.soon):hover {
+    background: #2a2a2a;
+}
+
+.number {
+    font-size: 1.5rem;
+    color: var(--quiet);
+    text-align: center;
+}
+
+.still {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #2a2a2a;
+}
+
+.still img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.still svg {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    height: 44px;
+    margin: auto;
+    padding: 6px;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.6);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.episode:hover .still svg,
+.episode:focus-visible .still svg {
+    opacity: 1;
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.line h3 {
+    font: inherit;
+    font-weight: 600;
+}
+
+.line > span {
+    flex: none;
+}
+
+.note {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--quiet);
+}
+
+/* Player */
+.player {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000000;
+}
+
+.player video {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
 
-/* Phones: the text sits above the videos */
+.player-bar {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px 40px 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+    pointer-events: none;
+}
+
+.player-bar button {
+    padding: 12px;
+    white-space: nowrap;
+    pointer-events: auto;
+}
+
+.player-bar span {
+    color: #d0d0d0;
+}
+
+html.playing {
+    overflow: hidden;
+}
+
+/* The normal pointer comes back over the player, so its controls work in full screen too */
+html.playing.has-cursor .player,
+html.playing.has-cursor .player * {
+    cursor: auto !important;
+}
+
+html.playing .cursor {
+    display: none;
+}
+
+/* Touch screens can't hover, so the play mark is always there */
+@media (hover: none) {
+    .still svg {
+        opacity: 1;
+    }
+}
+
 @media (max-width: 760px) {
-    .project-layout {
-        display: block;
+    .hero {
+        height: 62vh;
+        min-height: 380px;
     }
 
-    .project-info {
-        position: static;
-        height: auto;
-        padding: 16px 12px 24px;
+    .hero-text {
+        bottom: 24px;
     }
 
-    .project-gallery {
-        padding: 12px;
+    .play {
+        display: flex;
+        width: 100%;
+        margin-top: 18px;
     }
 
-    .series-feed {
-        gap: 40px;
+    .about {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .series-clips {
-        gap: 8px;
+    .blurb {
+        font-size: 0.95rem;
+    }
+
+    .episodes {
+        padding-top: 40px;
+    }
+
+    .episode {
+        grid-template-columns: 130px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px 0;
+    }
+
+    .number {
+        display: none;
+    }
+
+    .line {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.9rem;
+    }
+
+    .line > span,
+    .note {
+        margin-top: 0;
+        font-size: 0.8rem;
+        color: var(--quiet);
+    }
+
+    .still svg {
+        width: 34px;
+        height: 34px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+    * {
+        transition: none !important;
     }
 }
