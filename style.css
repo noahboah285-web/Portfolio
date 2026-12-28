@@ -562,8 +562,34 @@ body.project-body {
         mix-blend-mode: normal;
     }
 
+    /* iPhone Safari fills the area behind the clock with the page colour */
+    html:has(> body:not(.project-body)),
+    body:not(.project-body) {
+        background: #000000;
+    }
+
+    /* Clear of the notch when the phone is on its side */
+    body:not(.project-body) {
+        padding-left: max(24px, env(safe-area-inset-left));
+        padding-right: max(24px, env(safe-area-inset-right));
+    }
+
+    /* Safari cuts fixed layers off above its bottom toolbar, but draws the page itself
+       behind it. So the video is part of the page, and longer than the screen.
+       This needs viewport-fit=cover in the page's viewport tag. */
     .video-preview-container {
-        background: #111111;
+        position: absolute;
+        width: 100%;
+        height: calc(100vh + 80px);
+        height: calc(100lvh + 80px);
+    }
+
+    /* The extra length is only there to sit behind the toolbar, so don't scroll to it.
+       Very short screens still scroll, to reach the whole list. */
+    @media (min-height: 560px) {
+        .auto-preview {
+            touch-action: pinch-zoom;
+        }
     }
 
     .video-preview-container::after {
@@ -571,7 +597,7 @@ body.project-body {
         position: absolute;
         inset: 0;
         background:
-            linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 110px),
+            linear-gradient(to bottom, #000000, rgba(0, 0, 0, 0.45) 60px, transparent 140px),
             linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.35) 55%, transparent 85%);
     }
 
