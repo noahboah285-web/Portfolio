@@ -70,10 +70,10 @@ ffmpeg -i output.mp4 -vf "scale=-2:540" -c:v libx264 -crf 27 -an -movflags +fast
 The series page, `projects/werestillhere.html`, builds itself from the `episodes` list near the bottom of the file. Put the video and a `.jpg` picture with the same name in `assets/videos/werestillhere/`, then add a line to the end of the list:
 
 ```js
-{ title: 'Episode title', film: '2.mp4', length: '2:10' }
+{ title: 'Episode title', film: '2.mp4', length: '2:10', about: 'A line about it.' }
 ```
 
-`length` is optional. For a video that lives on Instagram or YouTube, use `watch: 'https://...'` and `still: '2.jpg'` in place of `film`. The numbering, episode count and layout update on their own. The look is in `projects/series.css`, and the banner is `banner.mp4` (a silent loop) and `banner.jpg`.
+`length` and `about` are optional. For a video that lives on Instagram or YouTube, use `watch: 'https://...'` and `still: '2.jpg'` in place of `film`. The numbering, episode count and layout update on their own. The look is in `projects/series.css`, and the banner is `banner.mp4` (a silent loop) and `banner.jpg`.
 
 ## Deploying
 
