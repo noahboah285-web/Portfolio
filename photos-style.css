@@ -276,14 +276,11 @@ body {
     max-height: calc(100dvh - 80px);
 }
 
-/* The hidden video stays small, with the gallery faintly visible behind it */
-#clip {
-    background: rgba(255, 255, 255, 0.8);
-}
-
+/* The hidden video: 80% of the space it could fill, with white around it */
 .enlarged video {
     display: block;
-    width: min(max(46vw, min(80vw, 560px)), 860px, calc(55vh * 16 / 9));
+    width: min(80%, calc((100vh - 80px) * 0.8 * 16 / 9));
+    width: min(80%, calc((100dvh - 80px) * 0.8 * 16 / 9));
     aspect-ratio: 16 / 9;
     background: #111111;
 }
