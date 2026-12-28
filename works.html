@@ -434,7 +434,8 @@
                 const hits = document.elementsFromPoint(e.clientX, e.clientY);
                 const link = hits.find(n => n.tagName === 'A');
                 if (link) {
-                    if (link.target === '_blank') window.open(link.href, '_blank', 'noopener');
+                    if (link.protocol === 'mailto:') link.click(); // copy-email.js takes it from here
+                    else if (link.target === '_blank') window.open(link.href, '_blank', 'noopener');
                     else window.location.href = link.href;
                     return;
                 }
@@ -537,5 +538,6 @@
     <script src="lazy-video.js"></script>
     <script src="cursor.js?v=4"></script>
     <script src="scribble.js"></script>
+    <script src="copy-email.js"></script>
 </body>
 </html>

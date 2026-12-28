@@ -21,6 +21,8 @@ On phones the pages drop to plain layouts: the film pages put the text above the
 
 The pen scribble that appears under clickable text on hover is `scribble.js`, loaded by every page except the photo tool. Its speed and thickness are set at the top of the file.
 
+Clicking an email address copies it and shows an "Email copied" notification. That is `copy-email.js`, loaded by every page that shows an email address.
+
 Media lives in `assets/`:
 
 - `assets/videos/<project>/` holds the project clips. Clips are 1080p H.264 with "fast start" enabled so they begin playing before they finish downloading.
