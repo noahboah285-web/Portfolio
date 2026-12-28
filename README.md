@@ -15,7 +15,7 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | Engineering portfolio | `engineering.html` |
 | Individual projects | `projects/*.html`, `projects/project-style.css` |
 
-The "← HOME" link in the top left corner is styled in one place, `home-link.css`, for All Work, the photo gallery and the film project pages.
+The "← BACK" link in the top left corner of All Work, the photo gallery and the film project pages is shared: `home-link.css` styles it, and `home-link.js` sends it to the page the visitor came from, or to the homepage if they opened the page directly.
 
 The pen scribble that appears under clickable text on hover is `scribble.js`, loaded by every page except the photo tool. Its speed and thickness are set at the top of the file.
 
