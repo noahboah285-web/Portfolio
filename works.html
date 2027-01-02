@@ -227,7 +227,7 @@
         // below, and the phone-only blocks in the markup).
         // Where each cluster sits on the wall (its top-left corner) and how big it is.
         const clusters = {
-            film: { left: 0, top: 1100, w: 2240, h: 1280 },
+            film: { left: 0, top: 1100, w: 2280, h: 1280 },
             editing: { left: 4200, top: 0, w: 2440, h: 1280 },
             design: { left: 2600, top: 3300, w: 2240, h: 1280 }
         };
@@ -235,14 +235,14 @@
         const WALL_H = Math.max(...Object.values(clusters).map(c => c.top + c.h));
         const centreOf = c => [c.left + c.w / 2, c.top + c.h / 2];
         const films = [
-            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 280, y: 160, w: 440, h: 330 },
-            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 780, y: 280, w: 640, h: 480 },
-            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1480, y: 160, w: 480, h: 270 },
-            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 340, y: 580, w: 380, h: 285 },
-            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1500, y: 550, w: 440, h: 248 },
-            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 870, y: 870, w: 460, h: 259 },
+            { title: 'Home Away from Home', medium: 'Short film', year: '2026', still: 'home', video: 'assets/videos/shortfilm/fall short film_1_1_1.mp4', url: 'projects/Homeawayfromhome.html', x: 480, y: 160, w: 440, h: 330 },
+            { title: 'Jandae SS2026', medium: 'Campaign film', year: '2026', still: 'jandae', video: 'assets/videos/jandae/jandae1_1_1.mp4', url: 'projects/jandae.html', x: 980, y: 280, w: 640, h: 480 },
+            { title: 'Her', medium: 'Music video', year: '2025', still: 'her', video: 'assets/videos/her/directed shot_1.mp4', url: 'projects/her.html', x: 1680, y: 160, w: 480, h: 270 },
+            { title: 'Milkrun ‘25', medium: 'Collection film', year: '2025', still: 'milkrun', video: 'assets/videos/milkrun/4_1_1.mp4', url: 'projects/milkrun.html', x: 540, y: 580, w: 380, h: 285 },
+            { title: 'Angel', medium: 'Music video', year: '2026', still: 'angel', video: 'assets/videos/angel/angel c1_1_1.mp4', url: 'projects/angel.html', x: 1700, y: 550, w: 440, h: 248 },
+            { title: 'Between Brothers', medium: 'Music video', year: '2025', still: 'brothers', video: 'assets/videos/betweenbrothers/1_1_1.mp4', url: 'projects/betweenbrothers.html', x: 1070, y: 870, w: 460, h: 259 },
             // A series: its page holds every video, so it stays one piece on the wall.
-            { title: "WE'RESTILLHERE", medium: 'Video series', year: 'Series', still: 'werestillhere', video: 'assets/videos/werestillhere/1_wall.mp4', url: 'projects/werestillhere.html', x: 1400, y: 880, w: 440, h: 248 }
+            { title: "WE'RESTILLHERE", medium: 'Video series', year: 'Series', still: 'werestillhere', video: 'assets/videos/werestillhere/1_wall.mp4', url: 'projects/werestillhere.html', x: 1600, y: 880, w: 440, h: 248 }
         ];
         const reels = [
             { title: 'VFX', still: 'heist', video: 'assets/videos/edits/HEIST FINAL CUT_1.mp4', x: 300, y: 180, w: 640, h: 360 },
@@ -479,7 +479,7 @@
         addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) closeViewer(); });
 
         const at = (name, p) => ({ ...p, x: clusters[name].left + p.x, y: clusters[name].top + p.y });
-        const ed = clusters.editing, de = clusters.design;
+        const fi = clusters.film, ed = clusters.editing, de = clusters.design;
         // Easter egg: a photo gallery link hidden far past the bottom-right of the wall.
         // It starts off screen, so you only find it by dragging the wall that way.
         const EGG_X = WALL_W + 900, EGG_Y = WALL_H + 650;
@@ -497,6 +497,10 @@
                     open: () => { viewerImg.src = `assets/images/graphics/${p.file}.jpg`; viewerImg.alt = p.title; viewer.hidden = false; } }))
             ],
             extra: `
+                <div class="wall-text" style="left:${fi.left + 120}px;top:${fi.top + 154}px;width:300px">
+                    <p class="wall-text-title">Film</p>
+                    ${films.map(f => `<p><a href="${f.url}">${f.title}</a><span>${f.year}</span></p>`).join('')}
+                </div>
                 <div class="wall-text" style="left:${ed.left + 1720}px;top:${ed.top + 240}px;width:420px">
                     <p class="wall-text-title">Music video edits</p>
                     ${credits.map(c => `<p>${c[0]}, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]} ↗</a><span>2025</span></p>`).join('')}
