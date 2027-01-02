@@ -1,0 +1,149 @@
+/* Milkrun page: the clips scroll down the middle of a white page, at different sizes,
+   while all the words stay still around them. */
+body {
+    background: #ffffff;
+}
+
+/* The clips */
+.reel {
+    --edge: max(56px, calc((100vh - 46.5vw) / 2)); /* centres the first and last clip in the window */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14vw;
+    padding: var(--edge) 0;
+}
+
+.reel video {
+    display: block;
+    width: min(var(--w), calc((100vh - 80px) * 4 / 3));
+    height: auto;
+    background: #eeeeee;
+}
+
+/* The words: one small size, one weight */
+a.home-link {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.still {
+    position: fixed;
+    z-index: 10;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.still h1 {
+    font: inherit;
+}
+
+.about {
+    left: 12px;
+    top: 50%;
+    width: min(15vw, 210px);
+    transform: translateY(-50%);
+}
+
+.about p {
+    margin-top: 10px;
+    color: #666666;
+}
+
+.year {
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.client {
+    left: 12px;
+    bottom: 12px;
+}
+
+.roles {
+    right: 12px;
+    bottom: 12px;
+    text-align: right;
+}
+
+/* Phones: the words stay in a strip above and a strip below, and the clips pass between them */
+@media (max-width: 850px) {
+    .still {
+        font-size: 11px;
+    }
+
+    .words {
+        position: fixed;
+        z-index: 10;
+        inset: auto 0 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 16px;
+        padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+        background: #ffffff;
+    }
+
+    .words .still {
+        position: static;
+        width: auto;
+        transform: none;
+    }
+
+    .about {
+        grid-column: 1 / -1;
+    }
+
+    .about p {
+        margin-top: 8px;
+    }
+
+    .year {
+        grid-area: 2 / 2;
+        text-align: right;
+    }
+
+    .client {
+        grid-area: 2 / 1;
+    }
+
+    .roles {
+        grid-area: 3 / 1 / auto / -1;
+        text-align: left;
+    }
+
+    a.home-link {
+        font-size: 11px;
+        left: 0;
+        right: 0;
+        padding-left: 12px;
+        background: #ffffff;
+    }
+
+    .reel {
+        gap: 72px;
+        padding: 64px 0 220px;
+    }
+
+    .reel video {
+        width: var(--pw);
+    }
+}
+
+/* A phone on its side has no room for still words, so there they scroll with the page */
+@media (max-width: 850px) and (max-height: 520px) {
+    .words {
+        position: static;
+        padding-top: 52px;
+    }
+
+    a.home-link {
+        position: absolute;
+    }
+
+    .reel {
+        padding: 24px 0;
+    }
+}
