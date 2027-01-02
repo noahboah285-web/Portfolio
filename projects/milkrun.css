@@ -4,7 +4,7 @@
    arrangement at any size. Phones have their own arrangement at the bottom. */
 .collage {
     position: relative;
-    height: calc(138 * var(--u));
+    height: calc(144 * var(--u));
     overflow: hidden;
     --u: 1vw;
 }
@@ -17,14 +17,13 @@
     transform: rotate(var(--r, 0deg));
 }
 
-.piece-at img,
 .piece-at video {
     display: block;
     width: 100%;
     height: auto;
 }
 
-/* Prints: the clips and the stills. Each one opens its clip. */
+/* Prints: the six clips. Each one opens large. */
 .print {
     padding: 0;
     border: 0;
@@ -112,7 +111,7 @@ html.clip-open {
 @media (min-width: 851px) and (max-width: 1080px) {
     .collage {
         --u: 0.64vw;
-        height: calc(376 * var(--u));
+        height: calc(354 * var(--u));
     }
 
     .words {
@@ -167,7 +166,7 @@ html.clip-open {
 
     .collage {
         height: auto;
-        padding-bottom: calc(376 * var(--u));
+        padding-bottom: calc(354 * var(--u));
     }
 
     /* The words take the height they need, and the pieces are placed below them */
