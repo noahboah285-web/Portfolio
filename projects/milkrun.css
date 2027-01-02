@@ -45,12 +45,6 @@
     }
 }
 
-/* Cutouts: people cut out of the clips, laid over the prints */
-.cutout {
-    pointer-events: none;
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
-}
-
 /* Words */
 .words {
     position: absolute;
@@ -118,7 +112,7 @@ html.clip-open {
 @media (min-width: 851px) and (max-width: 1080px) {
     .collage {
         --u: 0.64vw;
-        height: calc(412 * var(--u));
+        height: calc(376 * var(--u));
     }
 
     .words {
@@ -173,7 +167,7 @@ html.clip-open {
 
     .collage {
         height: auto;
-        padding-bottom: calc(412 * var(--u));
+        padding-bottom: calc(376 * var(--u));
     }
 
     /* The words take the height they need, and the pieces are placed below them */
