@@ -393,6 +393,19 @@ body.gallery-mode .header > * {
     cursor: inherit;
 }
 
+/* Hovering a film in the list: that film plays and the rest fade back */
+.gallery-wall .piece {
+    transition: opacity 0.35s;
+}
+
+.gallery-wall.spotlight .piece:not(.lit) {
+    opacity: 0.4;
+}
+
+.film-line {
+    width: fit-content; /* only the words count as hovering */
+}
+
 /* One small line under each film */
 .wall-label {
     position: absolute;
@@ -506,6 +519,7 @@ body.gallery-mode .header > * {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .gallery-wall .piece,
     .gallery-wall .frame video {
         transition: none;
     }

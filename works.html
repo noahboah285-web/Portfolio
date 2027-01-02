@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="works-style.css?v=20">
+    <link rel="stylesheet" href="works-style.css?v=21">
     <link rel="stylesheet" href="home-link.css?v=2">
     <script src="home-link.js?v=2"></script>
     <link rel="stylesheet" href="cursor.css?v=2">
@@ -450,17 +450,34 @@
                 if (piece.classList.contains('autoplay')) return;
                 const video = piece.querySelector('video');
                 if (video) {
-                    piece.addEventListener('pointerenter', e => {
-                        if (e.pointerType !== 'mouse') return;
+                    const play = () => {
                         video.preload = 'auto';
                         video.play().then(() => piece.classList.add('playing')).catch(() => {});
-                    });
-                    piece.addEventListener('pointerleave', () => {
+                    };
+                    const stop = () => {
                         piece.classList.remove('playing');
                         video.pause();
                         video.muted = true;
                         video.currentTime = 0;
-                    });
+                    };
+                    piece.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
+                    piece.addEventListener('pointerleave', stop);
+
+                    // Hovering (or tabbing to) a film's line in the list plays it and fades the other pieces.
+                    const line = wall.querySelector(`.film-line[data-i="${i}"]`);
+                    if (line) {
+                        const spotlight = on => {
+                            wall.classList.toggle('spotlight', on);
+                            piece.classList.toggle('lit', on);
+                            if (on) play(); else stop();
+                        };
+                        line.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') spotlight(true); });
+                        line.addEventListener('pointerleave', () => spotlight(false));
+                        line.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) spotlight(true); });
+                        line.addEventListener('focusout', () => spotlight(false));
+                        // Coming back from a film page with the browser's back button starts clean.
+                        addEventListener('pageshow', e => { if (e.persisted) spotlight(false); });
+                    }
                 }
                 piece.addEventListener('keydown', e => {
                     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pieces[i].open(); }
@@ -499,7 +516,7 @@
             extra: `
                 <div class="wall-text" style="left:${fi.left + 120}px;top:${fi.top + 154}px;width:300px">
                     <p class="wall-text-title">Film</p>
-                    ${films.map(f => `<p><a href="${f.url}">${f.title}</a><span>${f.year}</span></p>`).join('')}
+                    ${films.map((f, i) => `<p class="film-line" data-i="${i}"><a href="${f.url}">${f.title}</a><span>${f.year}</span></p>`).join('')}
                 </div>
                 <div class="wall-text" style="left:${ed.left + 1720}px;top:${ed.top + 240}px;width:420px">
                     <p class="wall-text-title">Music video edits</p>
