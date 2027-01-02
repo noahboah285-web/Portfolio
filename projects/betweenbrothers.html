@@ -30,7 +30,10 @@
 
     <!-- The film: a silent loop until Play is pressed, then the full film -->
     <main class="film">
-        <video src="../assets/videos/betweenbrothers/opening.mp4" poster="../assets/videos/betweenbrothers/opening.jpg" muted loop playsinline preload="auto"></video>
+        <video poster="../assets/videos/betweenbrothers/opening_1080.jpg" muted loop playsinline preload="auto">
+            <source src="../assets/videos/betweenbrothers/opening_720.mp4" type="video/mp4" media="(max-width: 850px)">
+            <source src="../assets/videos/betweenbrothers/opening_1080.mp4" type="video/mp4">
+        </video>
         <a class="play" href="https://www.youtube.com/watch?v=sAnhYpftdeA" target="_blank" rel="noopener"><span>Play</span></a>
     </main>
 
@@ -40,7 +43,7 @@
         <p class="credits">Alen Jeynrod, Oct 26, 2025<br>Director, videographer, editor</p>
     </div>
 
-    <script src="film.js?v=1"></script>
+    <script src="film.js?v=2"></script>
     <script src="../cursor.js?v=4"></script>
     <script src="../scribble.js"></script>
 </body>
