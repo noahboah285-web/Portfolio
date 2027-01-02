@@ -1,6 +1,6 @@
 /* Milkrun page: one picture collage.
-   Every piece is placed by hand. --x and --y are its top left corner, --w its width and
-   --r its tilt. The units are hundredths of the page width, so the collage keeps its
+   Every piece is placed by hand. --x and --y are its top left corner, --w its width.
+   The units are hundredths of the page width, so the collage keeps its
    arrangement at any size. Phones have their own arrangement at the bottom. */
 .collage {
     position: relative;
@@ -14,7 +14,6 @@
     left: calc(var(--x) * var(--u));
     top: calc(var(--y) * var(--u));
     width: calc(var(--w) * var(--u));
-    transform: rotate(var(--r, 0deg));
 }
 
 .piece-at video {
@@ -40,7 +39,7 @@
 
 @media (hover: hover) {
     .print:hover {
-        transform: rotate(0deg) scale(1.025);
+        transform: scale(1.025);
     }
 }
 
