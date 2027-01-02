@@ -1,0 +1,193 @@
+/* Milkrun page: one picture collage.
+   Every piece is placed by hand. --x and --y are its top left corner, --w its width and
+   --r its tilt. The units are hundredths of the page width, so the collage keeps its
+   arrangement at any size. Phones have their own arrangement at the bottom. */
+.collage {
+    position: relative;
+    height: calc(138 * var(--u));
+    overflow: hidden;
+    --u: 1vw;
+}
+
+.piece-at {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    transform: rotate(var(--r, 0deg));
+}
+
+.piece-at img,
+.piece-at video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Prints: the clips and the stills. Each one opens its clip. */
+.print {
+    padding: 0;
+    border: 0;
+    background: #e4e4e4;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 10px 28px rgba(0, 0, 0, 0.16);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.print:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .print:hover {
+        transform: rotate(0deg) scale(1.025);
+    }
+}
+
+/* Cutouts: people cut out of the clips, laid over the prints */
+.cutout {
+    pointer-events: none;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+}
+
+/* Words */
+.words {
+    position: absolute;
+    z-index: 1;
+    left: 32px;
+    top: 54px;
+    width: calc(27 * var(--u));
+}
+
+.words .project-title {
+    margin: 0 0 20px;
+    font-size: clamp(1.35rem, 2.1vw, 2.2rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.words .description p {
+    max-width: 44ch;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+}
+
+.words .meta-grid {
+    margin-top: 20px;
+}
+
+/* One clip, large */
+.clip-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    background: #f7f7f7;
+    cursor: zoom-out;
+}
+
+.clip-viewer[hidden] {
+    display: none;
+}
+
+.clip-viewer video {
+    display: block;
+    width: min(calc(100vw - 80px), calc((100vh - 96px) * 4 / 3));
+    height: auto;
+    background: #e4e4e4;
+}
+
+.clip-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 14px 16px;
+    border: 0;
+    background: none;
+    font: 500 13px/18px 'Inter', sans-serif;
+    color: #111111;
+    cursor: pointer;
+}
+
+html.clip-open {
+    overflow: hidden;
+}
+
+/* Small laptops and tablets: the words on the left, the phone arrangement beside them */
+@media (min-width: 851px) and (max-width: 1080px) {
+    .collage {
+        --u: 0.64vw;
+        height: calc(412 * var(--u));
+    }
+
+    .words {
+        width: 29vw;
+    }
+
+    .pieces {
+        position: absolute;
+        left: 34vw;
+        top: 24px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .piece-at {
+        left: calc(var(--px) * var(--u));
+        top: calc(var(--py) * var(--u));
+        width: calc(var(--pw) * var(--u));
+    }
+}
+
+@media (max-width: 850px) {
+    .home-link {
+        position: absolute;
+    }
+
+    .words {
+        position: static;
+        width: auto;
+        padding: 60px 24px 32px;
+    }
+
+    .words .project-title {
+        font-size: 1.7rem;
+    }
+
+    .words .description p {
+        max-width: none;
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .words .meta-label {
+        font-size: 0.8rem;
+    }
+
+    .words .meta-value,
+    .words .roles p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .collage {
+        height: auto;
+        padding-bottom: calc(412 * var(--u));
+    }
+
+    /* The words take the height they need, and the pieces are placed below them */
+    .pieces {
+        position: relative;
+    }
+
+    .clip-viewer video {
+        width: 100vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .print {
+        transition: none;
+    }
+}
