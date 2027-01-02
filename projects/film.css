@@ -1,0 +1,250 @@
+/* Her, Between Brothers and Angel: the full film is the page. Before it plays, a silent loop of it
+   fills the window with a few small words on top. Once it plays, everything else gets out of the way. */
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000000;
+    color: #ffffff;
+}
+
+.film,
+.film video,
+.film iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.film video {
+    object-fit: cover;
+}
+
+.film.playing video {
+    object-fit: contain;            /* the whole frame, never cropped */
+}
+
+/* YouTube writes its own title along the top, so its player starts below the back link */
+.film iframe {
+    top: 40px;
+    height: calc(100% - 40px);
+}
+
+.film::after {                      /* shade, so the words stay readable */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#0005, transparent 18%, transparent 55%, #000b);
+    pointer-events: none;
+}
+
+.film.playing::after {
+    display: none;
+}
+
+/* Play: the whole picture can be clicked */
+.play {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: end center;
+    width: 100%;
+    padding: 0 0 max(13vh, 100px);
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font: 400 14px/18px 'Inter', -apple-system, sans-serif;
+    text-decoration: none;
+    text-shadow: 0 0 10px #000a, 0 0 2px #0008;
+    cursor: pointer;
+}
+
+.play span {
+    padding: 12px;
+}
+
+.play span::before {                /* play triangle */
+    content: '';
+    display: inline-block;
+    width: 0.72em;
+    height: 0.82em;
+    margin-right: 0.5em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.playing .play {
+    display: none;
+}
+
+/* The words */
+a.home-link {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+    transition: opacity 0.4s;
+}
+
+.words {
+    position: fixed;
+    inset: auto 12px 12px;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 420px) 1fr;
+    align-items: end;
+    font-size: 10px;
+    line-height: 1.45;
+    pointer-events: none;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.words h1 {
+    font: inherit;
+}
+
+.words .credits {
+    text-align: right;
+}
+
+.film.playing ~ .words {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Controls along the bottom while the film plays */
+.bar {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 12px;
+    background: linear-gradient(transparent, #0009);
+    font-size: 11px;
+    transition: opacity 0.4s;
+}
+
+.bar[hidden] {
+    display: none;
+}
+
+.bar button {
+    min-width: 34px;
+    padding: 14px 0;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.bar .time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.bar input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.bar input::-webkit-slider-runnable-track {
+    height: 1px;
+    background: linear-gradient(90deg, #fff var(--at, 0%), #fff6 0);
+}
+
+.bar input::-moz-range-track {
+    height: 1px;
+    background: linear-gradient(90deg, #fff var(--at, 0%), #fff6 0);
+}
+
+.bar input::-webkit-slider-thumb {
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #ffffff;
+    -webkit-appearance: none;
+}
+
+.bar input::-moz-range-thumb {
+    width: 7px;
+    height: 7px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+/* Nothing has moved for a moment: leave only the film */
+.idle .bar,
+.idle .home-link,
+.idle .cursor {
+    opacity: 0;
+}
+
+.idle .film {
+    cursor: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -4px;
+}
+
+/* Phones */
+@media (max-width: 850px) {
+    a.home-link {
+        font-size: 12px;
+    }
+
+    .words {
+        display: block;
+        font-size: 12px;
+    }
+
+    .words p {
+        margin-top: 10px;
+    }
+
+    .words .credits {
+        text-align: left;
+    }
+
+    .film::after {
+        background: linear-gradient(#0005, transparent 18%, transparent 35%, #000c 70%);
+    }
+
+    .play {
+        padding: 0 0 205px;         /* just above the words */
+        font-size: 16px;
+    }
+
+    .bar {
+        font-size: 12px;
+    }
+}
+
+/* A phone on its side: only the title and credits fit */
+@media (max-height: 520px) {
+    .words p:not(.credits) {
+        display: none;
+    }
+
+    .play {
+        padding: 0;
+    }
+}

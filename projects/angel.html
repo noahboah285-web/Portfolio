@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="project-style.css?v=5">
+    <link rel="stylesheet" href="film.css?v=1">
     <link rel="stylesheet" href="../home-link.css?v=2">
     <script src="../home-link.js?v=2"></script>
     <link rel="stylesheet" href="../cursor.css?v=2">
@@ -26,55 +27,26 @@
 
     <!-- Back link -->
     <a href="../index.html" class="home-link">← BACK</a>
-    
 
-    <div class="project-layout stacks">
-        
-        <!-- LEFT COLUMN: Sticky Text Section -->
-        <aside class="project-info">
-            <div class="info-content">
-                <div class="description">
-                    <p>For Angel, I set out to create a film that felt less like a traditional music video and more like a sequence of scenes pulled from a feature film. The creative direction centered on quiet, contemplative moments that invite viewers to look beyond the performance and reflect on the lives unfolding within the frame.</p>
-                </div>
+    <!-- The film: a silent loop until Play is pressed, then the full film -->
+    <main class="film">
+        <video src="../assets/videos/angel/opening.mp4" poster="../assets/videos/angel/opening.jpg" muted loop playsinline preload="auto"></video>
+        <a class="play" href="../assets/videos/angel/full.mp4"><span>Play</span></a>
+        <div class="bar" hidden>
+            <button type="button">Pause</button>
+            <input type="range" min="0" max="1000" value="0" aria-label="Move through the film">
+            <span class="time"></span>
+            <button type="button">Full screen</button>
+        </div>
+    </main>
 
-                <h1 class="project-title">Angel MV</h1>
-
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">CLIENT:</span>
-                        <span class="meta-value">Daniel Caceres</span>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">YEAR:</span>
-                        <span class="meta-value">FEB 4, 2026</span>
-                    </div>
-                </div>
-
-                <div class="roles">
-                    <span class="meta-label">ROLE:</span>
-                    <p>DIRECTOR</p>
-                    <p>VIDEOGRAPHER</p>
-                    <p>EDITOR</p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- RIGHT COLUMN: Scrolling Video/Image Feed -->
-        <main class="project-gallery">
-            <div class="media-item">
-                <video src="../assets/videos/angel/angel c1_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/angel/angel c2_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/angel/angel c3_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-        </main>
-
+    <div class="words">
+        <h1>Angel</h1>
+        <p>For Angel, I set out to create a film that felt less like a traditional music video and more like a sequence of scenes pulled from a feature film. The creative direction centered on quiet, contemplative moments that invite viewers to look beyond the performance and reflect on the lives unfolding within the frame.</p>
+        <p class="credits">Daniel Caceres, Feb 4, 2026<br>Director, videographer, editor</p>
     </div>
 
-    <script src="../lazy-video.js"></script>
+    <script src="film.js?v=1"></script>
     <script src="../cursor.js?v=4"></script>
     <script src="../scribble.js"></script>
 </body>
