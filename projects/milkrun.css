@@ -44,7 +44,9 @@ body {
 
 .about p {
     margin-top: 14px;
-    font: 300 11px/1.45 'DM Mono', ui-monospace, monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.45;
     text-transform: none;
 }
 
