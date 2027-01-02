@@ -196,6 +196,23 @@ body {
     color: #ffffff;
 }
 
+/* Home, on anything wider than a phone: the whole list on one line. It only gets smaller
+   when the window is too narrow to fit it. */
+@media (min-width: 769px) {
+    .works-container {
+        max-width: none;
+    }
+
+    .works-list {
+        white-space: nowrap;
+    }
+
+    .works-list .work-item {
+        font-size: min(2.2rem, calc((100vw - 48px) / 39));
+        margin-right: 0.17em;
+    }
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .logo h1, .logo h2 {
