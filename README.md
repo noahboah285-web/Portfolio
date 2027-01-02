@@ -69,6 +69,10 @@ For a home page preview, also make a `_low.mp4` copy next to it:
 ffmpeg -i output.mp4 -vf "scale=-2:540" -c:v libx264 -crf 27 -an -movflags +faststart output_low.mp4
 ```
 
+## The rolling script on Home Away From Home
+
+`projects/Homeawayfromhome.html` shows one shot full screen while the interview rolls over it. Each `<section>` names its shot in `data-shot`, which matches a video's `data-name` near the top of the page. The shots are in `assets/videos/shortfilm/shots/`, trimmed at the bottom to remove the subtitles. "Watch the film" opens the YouTube player. The look is in `projects/rolling-script.css`.
+
 ## Adding an episode to WE'RESTILLHERE
 
 The series page, `projects/werestillhere.html`, builds itself from the `episodes` list near the bottom of the file. Put the video and a `.jpg` picture with the same name in `assets/videos/werestillhere/`, then add a line to the end of the list:

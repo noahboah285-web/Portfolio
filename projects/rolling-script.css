@@ -1,0 +1,225 @@
+/* Home Away From Home: the film fills the window while the interview rolls up over it. */
+body {
+    background: #111111;
+    color: #ffffff;
+    word-break: keep-all;           /* Korean breaks between words, not inside them */
+    overflow-wrap: break-word;
+}
+
+/* The film, still behind everything */
+.stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+.stage video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+    opacity: 0;
+}
+
+.stage video.on {
+    opacity: 1;
+}
+
+.stage::after {                     /* shade, so the words stay readable */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(#0005, transparent 18%, transparent 55%, #000a),
+        linear-gradient(90deg, #0007, transparent 50%);
+}
+
+/* The corners */
+a.home-link {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.watch {
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.watch::before {                    /* play triangle */
+    content: '';
+    display: inline-block;
+    width: 0.72em;
+    height: 0.82em;
+    margin-right: 0.5em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* In the middle of the opening and of the last screen */
+.watch.middle {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    padding: 16px;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+/* In the corner while the script rolls */
+.watch.corner {
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 20;
+    padding: 10px 12px 14px;
+    font-size: 11px;
+    line-height: 14px;
+    transition: opacity 0.3s;
+}
+
+.at-end .watch.corner {
+    opacity: 0;
+    visibility: hidden;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* The script */
+main {
+    position: relative;
+    z-index: 2;
+}
+
+.opening,
+.ending {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+}
+
+.opening {
+    margin-bottom: 12vh;
+}
+
+.about {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    width: 230px;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.about h1 {
+    font: inherit;
+}
+
+.about p {
+    margin-top: 10px;
+}
+
+.passage {
+    width: min(34vw, 380px);
+    margin: 0 12px 26vh;
+    font-size: 13px;
+    line-height: 1.55;
+    opacity: 0.35;
+    transition: opacity 0.5s;
+}
+
+.passage p + p {
+    margin-top: 12px;
+}
+
+.passage.on {
+    opacity: 1;
+}
+
+.passage.past {
+    opacity: 0;
+}
+
+/* The film itself, opened over the page */
+.player {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: #000000;
+}
+
+.player[hidden] {
+    display: none;
+}
+
+.player iframe {
+    width: min(100vw, calc((100vh - 96px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.player button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 14px 12px;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font: 500 14px/18px 'Inter', sans-serif;
+    cursor: pointer;
+}
+
+/* Phones */
+@media (max-width: 850px) {
+    .stage video {
+        object-position: 60% 50%;
+    }
+
+    .stage::after {
+        background: #0005;
+    }
+
+    a.home-link {
+        font-size: 12px;
+    }
+
+    .watch.middle {
+        font-size: 15px;
+    }
+
+    .watch.corner {
+        padding: 13px 12px;
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .about {
+        right: 12px;
+        width: auto;
+        font-size: 12px;
+    }
+
+    .passage {
+        width: auto;
+        font-size: 15px;
+    }
+}
+
+/* A phone on its side: keep the button clear of the words below it */
+@media (max-height: 520px) {
+    .watch.middle {
+        top: 30%;
+    }
+}
