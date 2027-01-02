@@ -60,33 +60,30 @@ a.home-link {
     clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-/* Large, in the middle of the opening and of the last screen */
-.watch.big {
+/* In the middle of the opening and of the last screen */
+.watch.middle {
     position: absolute;
     left: 50%;
     top: 46%;
     transform: translate(-50%, -50%);
     padding: 16px;
-    font-size: clamp(24px, 2.5vw, 40px);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: 14px;
+    line-height: 18px;
 }
 
-/* Small, in the corner while the script rolls */
-.watch.small {
+/* In the corner while the script rolls */
+.watch.corner {
     position: fixed;
     right: 0;
     top: 0;
     z-index: 20;
-    padding: 12px;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 18px;
+    padding: 10px 12px 14px;
+    font-size: 11px;
+    line-height: 14px;
     transition: opacity 0.3s;
 }
 
-.at-end .watch.small {
+.at-end .watch.corner {
     opacity: 0;
     visibility: hidden;
 }
@@ -198,6 +195,16 @@ main {
         font-size: 12px;
     }
 
+    .watch.middle {
+        font-size: 15px;
+    }
+
+    .watch.corner {
+        padding: 13px 12px;
+        font-size: 13px;
+        line-height: 18px;
+    }
+
     .about {
         right: 12px;
         width: auto;
@@ -212,7 +219,7 @@ main {
 
 /* A phone on its side: keep the button clear of the words below it */
 @media (max-height: 520px) {
-    .watch.big {
+    .watch.middle {
         top: 30%;
     }
 }
