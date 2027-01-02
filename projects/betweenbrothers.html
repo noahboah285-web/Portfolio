@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="project-style.css?v=5">
+    <link rel="stylesheet" href="film.css?v=1">
     <link rel="stylesheet" href="../home-link.css?v=2">
     <script src="../home-link.js?v=2"></script>
     <link rel="stylesheet" href="../cursor.css?v=2">
@@ -27,64 +28,19 @@
     <!-- Back link -->
     <a href="../index.html" class="home-link">← BACK</a>
 
-    <div class="project-layout stacks">
-        
-        <!-- LEFT COLUMN: Sticky Text Section -->
-        <aside class="project-info">
-            <div class="info-content">
-                <div class="description">
-                    <p>Between Brothers was conceived as a quiet tribute to the artist's late uncle, a film shaped by the experience of grief, remembrance, and the conversations that can no longer take place. Rather than portraying loss directly, the visual narrative focuses on the emotional space it leaves behind, finding meaning in silence, absence, and the memories that continue to endure.</p>
-                </div>
+    <!-- The film: a silent loop until Play is pressed, then the full film -->
+    <main class="film">
+        <video src="../assets/videos/betweenbrothers/opening.mp4" poster="../assets/videos/betweenbrothers/opening.jpg" muted loop playsinline preload="auto"></video>
+        <a class="play" href="https://www.youtube.com/watch?v=sAnhYpftdeA" target="_blank" rel="noopener"><span>Play</span></a>
+    </main>
 
-                <h1 class="project-title">Between Brothers MV</h1>
-
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">CLIENT:</span>
-                        <span class="meta-value">Alen Jeynrod</span>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">YEAR:</span>
-                        <span class="meta-value">OCT 26, 2025</span>
-                    </div>
-                </div>
-
-                <div class="roles">
-                    <span class="meta-label">ROLE:</span>
-                    <p>DIRECTOR</p>
-                    <p>VIDEOGRAPHER</p>
-                    <p>EDITOR</p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- RIGHT COLUMN: Scrolling Video/Image Feed -->
-        <main class="project-gallery">
-            <!-- YouTube Embed Video Item -->
-            <div class="media-item">
-                <div class="video-wrapper">
-                    <iframe 
-                        src="https://www.youtube.com/embed/sAnhYpftdeA" 
-                        title="Between Brothers Music Video" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/betweenbrothers/1_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/betweenbrothers/2_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/betweenbrothers/3_1_1.mp4" width="1920" height="1080" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-        </main>
-
+    <div class="words">
+        <h1>Between Brothers</h1>
+        <p>Between Brothers was conceived as a quiet tribute to the artist's late uncle, a film shaped by the experience of grief, remembrance, and the conversations that can no longer take place. Rather than portraying loss directly, the visual narrative focuses on the emotional space it leaves behind, finding meaning in silence, absence, and the memories that continue to endure.</p>
+        <p class="credits">Alen Jeynrod, Oct 26, 2025<br>Director, videographer, editor</p>
     </div>
 
-    <script src="../lazy-video.js"></script>
+    <script src="film.js?v=1"></script>
     <script src="../cursor.js?v=4"></script>
     <script src="../scribble.js"></script>
 </body>
