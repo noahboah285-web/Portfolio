@@ -196,30 +196,20 @@ body {
     color: #ffffff;
 }
 
-/* Home, on anything wider than a phone: the list runs the full width of the page in
-   tight lines, and grows with the window. The vh limit keeps it low on short windows. */
+/* Home, on anything wider than a phone: the whole list on one line. It only gets smaller
+   when the window is too narrow to fit it. */
 @media (min-width: 769px) {
     .works-container {
         max-width: none;
-        margin-bottom: 0;
     }
 
     .works-list {
-        font-size: min(4.7vw, 12vh);
-        line-height: 1.04;
+        white-space: nowrap;
     }
 
     .works-list .work-item {
-        font-size: inherit;
-        letter-spacing: -0.04em;
-        margin-right: 0;
-    }
-
-    /* Raised numbers that don't push the lines apart */
-    .works-list sup {
-        font-size: 0.55em;
-        line-height: 0;
-        vertical-align: 0.62em;
+        font-size: min(2.2rem, calc((100vw - 48px) / 39));
+        margin-right: 0.17em;
     }
 }
 
