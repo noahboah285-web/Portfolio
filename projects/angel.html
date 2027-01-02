@@ -30,8 +30,11 @@
 
     <!-- The film: a silent loop until Play is pressed, then the full film -->
     <main class="film">
-        <video src="../assets/videos/angel/opening.mp4" poster="../assets/videos/angel/opening.jpg" muted loop playsinline preload="auto"></video>
-        <a class="play" href="../assets/videos/angel/full.mp4"><span>Play</span></a>
+        <video poster="../assets/videos/angel/opening_1080.jpg" muted loop playsinline preload="auto">
+            <source src="../assets/videos/angel/opening_720.mp4" type="video/mp4" media="(max-width: 850px)">
+            <source src="../assets/videos/angel/opening_1080.mp4" type="video/mp4">
+        </video>
+        <a class="play" href="../assets/videos/angel/full_1080.mp4" data-phone="../assets/videos/angel/full_720.mp4"><span>Play</span></a>
         <div class="bar" hidden>
             <button type="button">Pause</button>
             <input type="range" min="0" max="1000" value="0" aria-label="Move through the film">
@@ -46,7 +49,7 @@
         <p class="credits">Daniel Caceres, Feb 4, 2026<br>Director, videographer, editor</p>
     </div>
 
-    <script src="film.js?v=1"></script>
+    <script src="film.js?v=2"></script>
     <script src="../cursor.js?v=4"></script>
     <script src="../scribble.js"></script>
 </body>

@@ -75,7 +75,7 @@
         });
         ['pointermove', 'pointerup', 'keydown', 'focusin'].forEach(e => addEventListener(e, wake));
 
-        video.src = play.href;
+        video.src = innerWidth <= 850 ? play.dataset.phone : play.href;     // phones get a lighter copy
         video.loop = false;
         video.muted = false;
         bar.hidden = false;
