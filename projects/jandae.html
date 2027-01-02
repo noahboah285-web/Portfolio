@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="project-style.css?v=5">
+    <link rel="stylesheet" href="reel.css?v=1">
     <link rel="stylesheet" href="../home-link.css?v=2">
     <script src="../home-link.js?v=2"></script>
     <link rel="stylesheet" href="../cursor.css?v=2">
@@ -27,53 +28,24 @@
     <!-- Back link -->
     <a href="../index.html" class="home-link">← BACK</a>
 
-    <div class="project-layout stacks">
-        
-        <!-- LEFT COLUMN: Sticky Text Section -->
-        <aside class="project-info">
-            <div class="info-content">
-                <div class="description">
-                    <p>Jandae approached me to create a campaign film for the release of their SS2026 collection. Rather than focusing on traditional product imagery, the goal was to build a visual atmosphere that embodied the character of the collection through rhythm, movement, and mood.</p>
-                </div>
-
-                <h1 class="project-title">Jandae - SS2026</h1>
-
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">CLIENT:</span>
-                        <span class="meta-value">JANDAE</span>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">YEAR:</span>
-                        <span class="meta-value">JUN 6, 2026</span>
-                    </div>
-                </div>
-
-                <div class="roles">
-                    <span class="meta-label">ROLE:</span>
-                    <p>CINEMATOGRAPHY</p>
-                    <p>VISUAL IDENTITY</p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- RIGHT COLUMN: Scrolling Video/Image Feed -->
-        <main class="project-gallery">
-            <div class="media-item">
-                <video src="../assets/videos/jandae/jandae1_1_1.mp4" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/jandae/jandae2_1_1.mp4" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/jandae/jandae3_1.mp4" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-            <div class="media-item">
-                <video src="../assets/videos/jandae/jandae4_1_1.mp4" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
-            </div>
-        </main>
-
+    <!-- The words: these stay still -->
+    <div class="words">
+        <div class="still about">
+            <h1>Jandae - SS2026</h1>
+            <p>Jandae approached me to create a campaign film for the release of their SS2026 collection. Rather than focusing on traditional product imagery, the goal was to build a visual atmosphere that embodied the character of the collection through rhythm, movement, and mood.</p>
+        </div>
+        <div class="still year">Jun 6, 2026</div>
+        <div class="still client">Client: Jandae</div>
+        <div class="still roles">Cinematography, visual identity</div>
     </div>
+
+    <!-- The clips: these scroll. w is a clip's width on computers, pw on phones. -->
+    <main class="reel">
+        <video src="../assets/videos/jandae/jandae1_1_1.mp4" poster="../assets/images/jandae/clip-1.jpg" style="--w:62vw;--pw:100vw" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
+        <video src="../assets/videos/jandae/jandae2_1_1.mp4" poster="../assets/images/jandae/clip-2.jpg" style="--w:44vw;--pw:72vw" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
+        <video src="../assets/videos/jandae/jandae3_1.mp4" poster="../assets/images/jandae/clip-3.jpg" style="--w:54vw;--pw:88vw" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
+        <video src="../assets/videos/jandae/jandae4_1_1.mp4" poster="../assets/images/jandae/clip-4.jpg" style="--w:62vw;--pw:100vw" width="1920" height="1440" data-lazy muted loop playsinline preload="none"></video>
+    </main>
 
     <script src="../lazy-video.js"></script>
     <script src="../cursor.js?v=4"></script>
